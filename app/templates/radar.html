@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Лента радара{% endblock %}
+{% block content %}
+<h1 class="view-title">Лента радара <span class="subtle">Выпуск от {{ feed.generated_at or 'дата неизвестна' }}</span></h1>
+<div class="kpis">
+  <article class="kpi"><div class="kpi-label">Кандидаты в выпуске</div><div class="kpi-value">{{ feed['items']|length }}</div></article>
+  <article class="kpi"><div class="kpi-label">Активные досье</div><div class="kpi-value">{{ feed['items']|selectattr('has_dossier')|list|length }}</div></article>
+  <article class="kpi"><div class="kpi-label">Срезы</div><div class="kpi-value">{{ feed.slices|length }}</div></article>
+  <article class="kpi"><div class="kpi-label">Изменения</div><div class="kpi-value">{{ feed.run.diff.changed_molecules if feed.run.diff else '—' }}</div></article>
+</div>
+<form class="toolbar" id="radar-filter" hx-get="/fragments/radar" hx-trigger="input changed delay:350ms, change" hx-target="#radar-results" hx-swap="innerHTML">
+  <label class="search"><span>⌕</span><input type="search" name="q" placeholder="Поиск молекулы, кода или показания" value="{{ filters.q }}" aria-label="Поиск"></label>
+  <select name="area" aria-label="Направление"><option value="">Все направления</option>{% for code,label in area_labels.items() %}<option value="{{ code }}" {% if filters.area == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <select name="phase" aria-label="Фаза"><option value="">Все фазы</option>{% for code,label in phase_labels.items() %}<option value="{{ code }}" {% if filters.phase == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <label class="check"><input type="checkbox" name="rpj" value="1" {% if filters.rpj %}checked{% endif %}>Демо-фильтр РПЖ</label>
+  <noscript><button class="button small" type="submit">Применить</button></noscript>
+</form>
+<section class="panel"><div class="panel-head">Кандидаты <span class="muted-light">Фильтры обновляются сервером</span></div><div id="radar-results">{% include "partials/radar_table.html" %}</div></section>
+<section class="panel spaced"><div class="panel-head">Распределение исследований по направлениям <span class="muted-light">Срез {{ feed.slices[-1].cutoff if feed.slices else '—' }}</span></div><div class="panel-body bar-list">{% for code,count in coverage.items()|sort(attribute='1',reverse=true) %}{% if loop.index <= 10 %}<div class="bar-row"><a href="/radar?area={{ code }}">{{ area_labels.get(code, code) }}</a><span class="bar-track"><i style="width:{{ count / max_coverage * 100 }}%"></i></span><b>{{ count }}</b></div>{% endif %}{% else %}<div class="empty">Нет данных о распределении по направлениям.</div>{% endfor %}</div></section>
+<p class="footer-note">Демо-фильтр РПЖ ограничен кандидатами текущего выпуска. Данные направлений и фаз получены из опубликованного среза.</p>
+{% endblock %}

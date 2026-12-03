@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Досье{% endblock %}
+{% block content %}
+<h1 class="view-title">Досье кандидата</h1>
+{% if dossiers %}<form class="selector-label" method="get" action="/dossier"><label for="dossier-candidate">Кандидат</label><select class="candidate-select" id="dossier-candidate" name="molecule_id" hx-get="/fragments/dossier" hx-trigger="change" hx-target="#dossier-content" hx-swap="innerHTML">{% for item in dossiers %}<option value="{{ item.molecule_id }}" {% if dossier and dossier.molecule_id == item.molecule_id %}selected{% endif %}>{{ item.name }} · {{ item.molecule_id }}</option>{% endfor %}</select><button class="button small" type="submit">Открыть</button></form><div id="dossier-content">{% include "partials/dossier_report.html" %}</div>
+{% else %}<section class="panel"><div class="empty">Готовые досье пока отсутствуют.</div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Радар молекул{% endblock %} · МУСЯТА ФАРМА</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/vendor/htmx-2.0.11.min.js" defer></script>
+</head>
+<body>
+  <header class="brandbar"><a class="brand" href="/radar"><span class="logo">✳</span>МУСЯТА ФАРМА <span class="dot">·</span> РАДАР МОЛЕКУЛ</a><span class="status">Прототип · локальные данные</span></header>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Основная навигация">
+      <a class="nav-btn {% if section == 'radar' %}active{% endif %}" href="/radar"><span class="nav-icon">◉</span>Радар</a>
+      <a class="nav-btn {% if section == 'slices' %}active{% endif %}" href="/slices"><span class="nav-icon">▤</span>Срезы</a>
+      <a class="nav-btn {% if section == 'dossier' %}active{% endif %}" href="/dossier"><span class="nav-icon">▣</span>Досье</a>
+      <a class="nav-btn {% if section == 'economy' %}active{% endif %}" href="/economy"><span class="nav-icon">₽</span>Экономика</a>
+    </nav>
+    <main class="workarea">{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>
