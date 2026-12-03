@@ -30,7 +30,7 @@ class WebTemplateTests(unittest.TestCase):
         self.assertIn(b"hx-get=", response.body)
 
     def test_filter_fragment_filters_candidates(self):
-        response = main.radar_fragment(self.request, q="not-a-real-candidate")
+        response = main.catalog_fragment(self.request, q="not-a-real-candidate")
         self.assertEqual(response.status_code, 200)
         self.assertIn("не найдены".encode(), response.body)
 
@@ -59,19 +59,42 @@ class WebTemplateTests(unittest.TestCase):
         self.assertIn("Рак предстательной железы".encode(), response.body)
         self.assertIn("Монотерапия".encode(), response.body)
 
-    def test_two_axes_page(self):
-        response = main.economics_page(self.request)
+    def test_radar_page(self):
+        response = main.radar_page(self.request)
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Две независимые оценки".encode(), response.body)
-        self.assertIn("Olaparib".encode(), response.body)
-        self.assertIn("скрининг".encode(), response.body)
+        self.assertIn("Рекомендуемое решение".encode(), response.body)
+        self.assertIn("Кандидаты".encode(), response.body)
+        self.assertIn("Радар".encode(), response.body)
 
-    def test_economics_quadrant_filter(self):
-        response = main.economics_fragment(self.request, quadrant="low_both")
+    def test_radar_points_link_to_dossier(self):
+        body = main.radar_page(self.request).body
+        self.assertIn(b'class="radar-point"', body)
+        self.assertIn(b'href="/dossier/', body)
+        self.assertIn("Подписаться на изменения".encode(), body)
+
+    def test_card_text_is_dark_on_white(self):
+        css = (main.STATIC / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".card-table td{color:#28251d}", css)
+
+    def test_radar_search_selects_any_molecule(self):
+        from radar import ondemand
+        mid = next(r["molecule_id"] for r in ondemand.search("olaparib") if r["display_name"] == "Olaparib")
+        found = main.radar_page(self.request, q="olaparib").body
+        self.assertIn("Найденные молекулы".encode(), found)
+        selected = main.radar_page(self.request, molecule_id=mid).body
+        self.assertIn("Рекомендуемое решение · Olaparib".encode(), selected)
+
+    def test_market_works_for_any_molecule(self):
+        from radar import ondemand
+        mid = next(r["molecule_id"] for r in ondemand.search("olaparib") if r["display_name"] == "Olaparib")
+        response = main.economy_page(self.request, molecule_id=mid, price=None, share=None, launch_year=None)
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Olaparib".encode(), response.body)
-        empty = main.economics_fragment(self.request, quadrant="economics_only")
-        self.assertIn("кандидатов нет".encode(), empty.body)
+        self.assertIn("Допущения модели".encode(), response.body)
+
+    def test_radar_candidates_fragment(self):
+        response = main.radar_axis_fragment(self.request)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("candidate".encode(), response.body)
 
     def test_quality_page(self):
         response = main.quality_page(self.request)
@@ -85,7 +108,7 @@ class WebTemplateTests(unittest.TestCase):
         self.assertIn("text/csv".encode(), response.headers["content-type"].encode())
 
     def test_catalog_search_finds_molecule_outside_feed(self):
-        response = main.radar_page(self.request, q="olaparib")
+        response = main.catalog_page(self.request, q="olaparib")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Olaparib".encode(), response.body)
         self.assertNotIn("не найдены".encode(), response.body)

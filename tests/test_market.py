@@ -48,6 +48,31 @@ class MarketTests(unittest.TestCase):
         self.assertFalse(out["ok"])
         self.assertIn("population_patients", out["missing"])
 
+    def test_template_card_example(self):
+        """Пример из «Карточка препарата Пример.xlsx»: 120 × 30% × 13 × 350 000."""
+        out = compute(
+            {
+                "population_patients": 120,
+                "eligible_fraction": 1.0,
+                "access_rate": 1.0,
+                "share": 0.3,
+                "months": 12,
+                "packs_per_month": 13 / 12,
+                "price_per_pack_rub": 350000,
+                "launch_year": 2029,
+            },
+            {
+                "low": {"access_rate": 1.0, "share": 0.5, "price": 1.0},
+                "base": {"access_rate": 1.0, "share": 1.0, "price": 1.0},
+                "high": {"access_rate": 1.0, "share": 1.5, "price": 1.0},
+            },
+        )
+        self.assertEqual(out["scenarios"]["base"]["patients_treated"], 36)
+        self.assertEqual(out["scenarios"]["base"]["packs"], 468)
+        self.assertEqual(out["scenarios"]["base"]["revenue_rub"], 163_800_000)
+        self.assertEqual(out["scenarios"]["low"]["revenue_mln_rub"], 81.9)
+        self.assertEqual(out["scenarios"]["high"]["revenue_mln_rub"], 245.7)
+
     def test_sensitivity_per_share_point(self):
         out = compute(self.base(), MULT)
         # 1 п.п. = 500 * 0.6 * 0.01 = 3 пациента; 3 * 6 * 40000 = 720 000

@@ -164,7 +164,7 @@ CLI (radar/cli.py)
 
 | Файл | Функционал |
 |---|---|
-| `main.py` | FastAPI: страницы `/radar`, `/slices`, `/dossier`, `/watchlist`, `/economy`, `/economics`, `/prostate`, `/quality`; API `/api/*`; PDF/XLSX/CSV и печать |
+| `main.py` | FastAPI: страницы `/catalog`, `/radar`, `/dossier`, `/economy`, `/watchlist`, `/prostate`, `/quality`; `/economics` — редирект; API `/api/*`; PDF/XLSX/CSV и печать |
 | `templates/` | Jinja2: база с навигацией, каталог, срезы, досье (4 вкладки, включая карточку), две оси, рынок, РПЖ, подписки, качество |
 | `static/app.css`, `static/vendor/` | оформление и локальная HTMX 2.0 без внешней сети |
 | `tests/test_web.py` | Серверный рендеринг: каталог, карточка, PDF/XLSX, подписки, досье, экономика, РПЖ, две оси, качество, CSV |

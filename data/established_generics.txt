@@ -180,3 +180,5 @@ cannabidiol
 cbd-os
 cbd
 crofelemer
+rapamycin
+sirolimus

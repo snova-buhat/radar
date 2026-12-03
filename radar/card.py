@@ -14,10 +14,10 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-TEAL = "01696F"
-TEAL_DARK = "1B474D"
-TEAL_TEXT = "0C4E54"
-CREAM = "EAF3F3"
+TEAL = "82AFD9"
+TEAL_DARK = "94D3F5"
+TEAL_TEXT = "0C2340"
+CREAM = "E8F4FB"
 SAND = "F7F6F2"
 INK = "28251D"
 LINE = "D9C5BF"
@@ -130,7 +130,9 @@ def build_card(
     months = assumptions.get("months")
     packs_month = assumptions.get("packs_per_month")
 
-    patients_peak = round(cohort * share) if cohort and share is not None else None
+    access = assumptions.get("access_rate")
+    pool = cohort * access if cohort and access is not None else cohort
+    patients_peak = round(pool * share) if pool and share is not None else None
     packs_year = None
     if patients_peak and months and packs_month:
         packs_year = round(patients_peak * months * packs_month)
@@ -205,8 +207,8 @@ def build_card(
         },
         {
             "n": 7,
-            "label": "7) Пул пациентов нозологии (молекула), пик",
-            "value": _num(cohort, " чел."),
+            "label": "7) Пул пациентов нозологии (с учётом доступа), пик",
+            "value": _num(pool, " чел."),
         },
         {
             "n": 8,
@@ -312,13 +314,13 @@ def render_xlsx(card: dict[str, Any]) -> bytes:
             ws.merge_cells(merge)
 
     cell("B1", card["title"], bold=True, size=20, color=TEAL_TEXT, merge="B1:E1")
-    cell("B2", card["name"], bold=True, size=16, color="FFFFFF", fill=TEAL, merge="B2:E2")
+    cell("B2", card["name"], bold=True, size=16, color=TEAL_TEXT, fill=TEAL, merge="B2:E2")
     cell("B3", card["subtitle"], bold=True, size=11, color=TEAL_TEXT, fill=CREAM, merge="B3:E3")
     cell("B4", card["patent"], size=11, color=INK)
 
     row = 5
     for section in card["sections"]:
-        cell(f"B{row}", section["title"], bold=True, size=11, color="FFFFFF", fill=TEAL_DARK, merge=f"B{row}:E{row}")
+        cell(f"B{row}", section["title"], bold=True, size=11, color=TEAL_TEXT, fill=TEAL_DARK, merge=f"B{row}:E{row}")
         row += 1
         for item in section["rows"]:
             cell(f"B{row}", item["label"], bold=True, size=10, color=TEAL_TEXT, fill=SAND,
@@ -327,7 +329,7 @@ def render_xlsx(card: dict[str, Any]) -> bytes:
             row += 1
         row += 1
 
-    cell(f"B{row}", card["conclusion_title"], bold=True, size=11, color="FFFFFF", fill=TEAL_DARK, merge=f"B{row}:E{row}")
+    cell(f"B{row}", card["conclusion_title"], bold=True, size=11, color=TEAL_TEXT, fill=TEAL_DARK, merge=f"B{row}:E{row}")
     row += 1
     cell(f"B{row}", card["conclusion"], bold=True, size=10, color=INK, fill=CREAM, merge=f"B{row}:E{row}")
 
@@ -361,16 +363,16 @@ def render_pdf(card: dict[str, Any]) -> bytes:
         pdf.multi_cell(0, 5, str(value), new_x="LMARGIN", new_y="NEXT")
 
     pdf.set_font("DejaVu", "B", 18)
-    pdf.set_text_color(12, 78, 84)
+    pdf.set_text_color(12, 35, 64)
     pdf.cell(0, 10, card["title"], new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_fill_color(1, 105, 111)
-    pdf.set_text_color(255, 255, 255)
+    pdf.set_fill_color(130, 175, 217)
+    pdf.set_text_color(12, 35, 64)
     pdf.set_font("DejaVu", "B", 14)
     pdf.multi_cell(0, 9, card["name"], fill=True, new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_fill_color(234, 243, 243)
-    pdf.set_text_color(12, 78, 84)
+    pdf.set_fill_color(232, 244, 251)
+    pdf.set_text_color(12, 35, 64)
     pdf.set_font("DejaVu", "B", 9)
     pdf.multi_cell(0, 6, card["subtitle"], fill=True, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1)
@@ -378,15 +380,15 @@ def render_pdf(card: dict[str, Any]) -> bytes:
 
     for section in card["sections"]:
         pdf.ln(2)
-        pdf.set_fill_color(27, 71, 77)
-        pdf.set_text_color(255, 255, 255)
+        pdf.set_fill_color(148, 211, 245)
+        pdf.set_text_color(12, 35, 64)
         pdf.set_font("DejaVu", "B", 10)
         pdf.multi_cell(0, 6, section["title"], fill=True, new_x="LMARGIN", new_y="NEXT")
         for item in section["rows"]:
             if pdf.get_y() > 265:
                 pdf.add_page()
             y = pdf.get_y()
-            pdf.set_text_color(12, 78, 84)
+            pdf.set_text_color(12, 35, 64)
             pdf.set_font("DejaVu", "B", 8)
             pdf.set_xy(15, y)
             pdf.multi_cell(52, 4.5, item["label"])
@@ -398,11 +400,11 @@ def render_pdf(card: dict[str, Any]) -> bytes:
             pdf.set_y(max(label_bottom, pdf.get_y()) + 1)
 
     pdf.ln(2)
-    pdf.set_fill_color(27, 71, 77)
-    pdf.set_text_color(255, 255, 255)
+    pdf.set_fill_color(148, 211, 245)
+    pdf.set_text_color(12, 35, 64)
     pdf.set_font("DejaVu", "B", 10)
     pdf.multi_cell(0, 6, card["conclusion_title"], fill=True, new_x="LMARGIN", new_y="NEXT")
-    pdf.set_fill_color(234, 243, 243)
+    pdf.set_fill_color(232, 244, 251)
     pdf.set_text_color(40, 37, 29)
     pdf.set_font("DejaVu", "B", 8)
     pdf.multi_cell(0, 4.5, card["conclusion"], fill=True, new_x="LMARGIN", new_y="NEXT")

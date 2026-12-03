@@ -2,7 +2,7 @@
 {% block title %}Качество{% endblock %}
 {% block content %}
 <h1 class="view-title">Проверка качества <span class="subtle">{{ audit.generated_at or 'аудит не собран' }}</span></h1>
-<p class="subline">Критические проверки и рекомендательные замечания. Пропуск — это пробел, а не ноль.</p>
+<p class="subline">Это аудит данных, а не оценка качества препарата: пропуски полей, дубли, пересечения когорт и покрытие источников. Пропуск — пробел, а не ноль.</p>
 {% if audit %}
 <div class="kpis">
   <article class="kpi"><div class="kpi-label">Событий</div><div class="kpi-value">{{ audit.totals.events }}</div></article>

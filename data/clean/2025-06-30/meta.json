@@ -2,7 +2,7 @@
   "slice_id": "2025-06-30",
   "label": "Срез A",
   "cutoff": "2025-06-30",
-  "built_at": "2026-12-03T17:26:26+00:00",
+  "built_at": "2026-12-03T20:56:46+00:00",
   "window_start": "2024-07-01",
   "window_end": "2026-11-29",
   "sources": [
@@ -20,7 +20,7 @@
       "geography": "JP",
       "status": "manual_export",
       "records": 0,
-      "fetched_at": "2026-12-03T17:26:14+00:00",
+      "fetched_at": "2026-12-03T20:56:20+00:00",
       "note": "Прочитан ручной экспорт: 0 записей",
       "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
     },
@@ -29,14 +29,14 @@
       "geography": "CN",
       "status": "unavailable",
       "records": 0,
-      "fetched_at": "2026-12-03T17:26:14+00:00",
+      "fetched_at": "2026-12-03T20:56:20+00:00",
       "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
       "url": "https://www.chinadrugtrials.org.cn"
     }
   ],
   "counts": {
     "events": 2023,
-    "molecules": 1566,
+    "molecules": 1564,
     "raw_records": 2635
   },
   "raw_files": [],

@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -21,6 +22,8 @@ from radar import card as card_mod, economics, ondemand, prostate, watchlist
 from radar.config import CLEAN, OUT, ROOT, load_config
 from radar.market import compute
 from radar.models import AREA_LABELS, MODALITY_LABELS, PHASE_LABELS, STATUS_LABELS
+from radar.normalize import normalize_name
+from radar.pipeline import load_established
 from radar.prostate import assumptions as prostate_assumptions
 from radar.prostate import cohort as prostate_cohort
 from radar.prostate import econ as prostate_econ
@@ -41,7 +44,7 @@ def _read(name: str, default: Any) -> Any:
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def index(request: Request) -> HTMLResponse:
-    return radar_page(request)
+    return catalog_page(request)
 
 
 @app.get("/api/feed")
@@ -395,8 +398,8 @@ def _change_rows() -> list[dict[str, Any]]:
     return rows
 
 
-@app.get("/radar", response_class=HTMLResponse, include_in_schema=False)
-def radar_page(
+@app.get("/catalog", response_class=HTMLResponse, include_in_schema=False)
+def catalog_page(
     request: Request,
     q: str = "",
     area: str = "",
@@ -412,7 +415,7 @@ def radar_page(
     return _page(
         request,
         "radar.html",
-        section="radar",
+        section="catalog",
         feed=payload,
         items=items,
         total_catalog=len(ondemand.catalog()),
@@ -425,8 +428,8 @@ def radar_page(
     )
 
 
-@app.get("/fragments/radar", response_class=HTMLResponse, include_in_schema=False)
-def radar_fragment(
+@app.get("/fragments/catalog", response_class=HTMLResponse, include_in_schema=False)
+def catalog_fragment(
     request: Request,
     q: str = "",
     area: str = "",
@@ -622,18 +625,22 @@ def _market_for(dossier: dict[str, Any], price: float | None, share: float | Non
 def economy_page(
     request: Request,
     molecule_id: str | None = None,
+    q: str = "",
     price: float | None = Query(default=None, ge=1000, le=1_000_000),
     share: float | None = Query(default=None, ge=0, le=1),
     launch_year: int | None = Query(default=None, ge=2020, le=2100),
 ) -> HTMLResponse:
-    dossiers = _dossiers()
-    dossier = _get_dossier(molecule_id or (dossiers[0]["molecule_id"] if dossiers else None))
+    built = _dossiers()
+    dossier = _dossier_any(molecule_id or (built[0]["molecule_id"] if built else None))
     market_data, assumptions = _market_for(dossier, price, share, launch_year) if dossier else ({}, {})
     return _page(
         request,
         "economy.html",
         section="economy",
-        dossiers=dossiers,
+        dossiers=built,
+        choices=_dossier_choices(20),
+        matches=_catalog_items(q, limit=20) if q else [],
+        q=q,
         dossier=dossier,
         market=market_data,
         assumptions=assumptions,
@@ -649,9 +656,9 @@ def economy_fragment(
     share: float | None = Query(default=None, ge=0, le=1),
     launch_year: int | None = Query(default=None, ge=2020, le=2100),
 ) -> HTMLResponse:
-    dossier = _get_dossier(molecule_id)
+    dossier = _dossier_any(molecule_id)
     if not dossier:
-        raise HTTPException(status_code=404, detail="Досье не построено")
+        raise HTTPException(status_code=404, detail="Молекула не найдена в каталоге")
     market_data, assumptions = _market_for(dossier, price, share, launch_year)
     if not market_data.get("ok"):
         raise HTTPException(status_code=422, detail="Недостаточно данных для экономического расчёта")
@@ -676,17 +683,22 @@ def _economics_rows(payload: dict[str, Any], quadrant: str) -> list[dict[str, An
 
 
 def _economics_points(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Круглый радар: угол — наука, радиус — экономика."""
+    cx, cy, radius = 160.0, 160.0, 132.0
     points = []
     for row in payload.get("rows", []):
         science = (row.get("science") or {}).get("score")
         econ = (row.get("economics") or {}).get("score")
         if science is None or econ is None:
             continue
+        angle = math.radians(-90 + 3.6 * float(science))
+        r = radius * float(econ) / 100
         points.append(
             {
+                "id": row.get("molecule_id"),
                 "name": row.get("name"),
-                "x": round(30 + science * 2.8, 1),
-                "y": round(230 - econ * 1.8, 1),
+                "x": round(cx + r * math.cos(angle), 1),
+                "y": round(cy + r * math.sin(angle), 1),
                 "science": science,
                 "economics": econ,
                 "quadrant": row.get("quadrant"),
@@ -700,28 +712,114 @@ def prostate_page(request: Request) -> HTMLResponse:
     return _page(request, "prostate.html", section="prostate", payload=_prostate_payload())
 
 
-@app.get("/economics", response_class=HTMLResponse, include_in_schema=False)
-def economics_page(request: Request, quadrant: str = "") -> HTMLResponse:
+DECISION_LABELS = {
+    "собственная разработка": "Разработка",
+    "лицензирование": "Лицензирование",
+    "производство": "Производство",
+    "наблюдать": "Наблюдать",
+    "снизить приоритет": "Снизить приоритет",
+}
+
+
+def _decision_row(row: dict[str, Any]) -> dict[str, Any]:
+    dossier = _dossier_any(row["molecule_id"])
+    recommendation = (dossier or {}).get("recommendation") or {}
+    action = recommendation.get("action") or "нет данных"
+    conclusion = ""
+    if dossier:
+        try:
+            conclusion = card_mod.build_card(dossier).get("conclusion", "")
+        except (KeyError, ValueError, TypeError):
+            conclusion = ""
+    return {
+        **row,
+        "decision": {
+            "action": action,
+            "label": DECISION_LABELS.get(action, action),
+            "rationale": recommendation.get("rationale", ""),
+            "risk": recommendation.get("main_risk", ""),
+            "conclusion": conclusion,
+            "triggers": recommendation.get("revision_triggers", []),
+            "maturity": "draft",
+        },
+    }
+
+
+def _dss_rows(limit: int = 10) -> list[dict[str, Any]]:
     payload = _economics_payload()
+    feed = _feed_ids()
+    established = load_established()
+    ranked = sorted(
+        (row for row in payload.get("rows", []) if (row.get("science") or {}).get("score") is not None),
+        key=lambda row: (row["molecule_id"] in feed, row["science"]["score"]),
+        reverse=True,
+    )
+    result = []
+    for row in ranked:
+        if len(result) >= limit:
+            break
+        if normalize_name(row.get("name") or "") in established:
+            continue
+        result.append(_decision_row(row))
+    return result
+
+
+def _selected_decision(molecule_id: str | None) -> dict[str, Any] | None:
+    if not molecule_id:
+        return None
+    payload = _economics_payload()
+    row = next((item for item in payload.get("rows", []) if item.get("molecule_id") == molecule_id), None)
+    if row:
+        return _decision_row(row)
+    catalog_row = next((item for item in ondemand.catalog() if item["molecule_id"] == molecule_id), None)
+    if not catalog_row:
+        return None
+    return _decision_row(
+        {
+            "molecule_id": catalog_row["molecule_id"],
+            "name": catalog_row.get("display_name"),
+            "condition": catalog_row.get("therapeutic_area"),
+            "science": {
+                "score": catalog_row.get("score"),
+                "phase": catalog_row.get("max_phase"),
+                "area": catalog_row.get("therapeutic_area"),
+                "name": catalog_row.get("display_name"),
+                "verdict": None,
+            },
+            "economics": {"status": "not_assessed", "score": None, "mode": None},
+            "quadrant": "econ_not_assessed",
+        }
+    )
+
+
+@app.get("/radar", response_class=HTMLResponse, include_in_schema=False)
+def radar_page(
+    request: Request, quadrant: str = "", molecule_id: str | None = None, q: str = ""
+) -> HTMLResponse:
+    payload = _economics_payload()
+    rows = _dss_rows(10)
+    selected = _selected_decision(molecule_id) or (rows[0] if rows else None)
     return _page(
         request,
         "economics.html",
-        section="economics",
+        section="radar",
         payload=payload,
-        rows=_economics_rows(payload, quadrant),
+        rows=rows,
+        selected=selected,
+        matches=_catalog_items(q, limit=20) if q else [],
+        q=q,
         points=_economics_points(payload),
         quadrant=quadrant,
         labels=QUADRANT_LABELS,
     )
 
 
-@app.get("/fragments/economics", response_class=HTMLResponse, include_in_schema=False)
-def economics_fragment(request: Request, quadrant: str = "") -> HTMLResponse:
-    payload = _economics_payload()
+@app.get("/fragments/radar", response_class=HTMLResponse, include_in_schema=False)
+def radar_axis_fragment(request: Request, quadrant: str = "") -> HTMLResponse:
     return _page(
         request,
-        "partials/economics_table.html",
-        rows=_economics_rows(payload, quadrant),
+        "partials/radar_candidates.html",
+        rows=_dss_rows(10),
         quadrant=quadrant,
         labels=QUADRANT_LABELS,
     )
@@ -731,6 +829,16 @@ def economics_fragment(request: Request, quadrant: str = "") -> HTMLResponse:
 def quality_page(request: Request) -> HTMLResponse:
     audit = _read("quality_audit.json", {})
     return _page(request, "quality.html", section="quality", audit=audit)
+
+
+@app.get("/economics", include_in_schema=False)
+def economics_redirect() -> RedirectResponse:
+    return RedirectResponse("/radar", status_code=308)
+
+
+@app.get("/fragments/economics", include_in_schema=False)
+def economics_fragment_redirect() -> RedirectResponse:
+    return RedirectResponse("/fragments/radar", status_code=308)
 
 
 def _csv_response(filename: str, rows: list[list[Any]]) -> StreamingResponse:
@@ -781,9 +889,9 @@ def export_economy_csv(
     share: float | None = Query(default=None, ge=0, le=1),
     launch_year: int | None = Query(default=None, ge=2020, le=2100),
 ) -> StreamingResponse:
-    dossier = _get_dossier(molecule_id)
+    dossier = _dossier_any(molecule_id)
     if not dossier:
-        raise HTTPException(status_code=404, detail="Досье не построено")
+        raise HTTPException(status_code=404, detail="Молекула не найдена в каталоге")
     market_data, assumptions = _market_for(dossier, price, share, launch_year)
     rows: list[list[Any]] = [["Кандидат", dossier.get("name")], ["Срез", _latest_cutoff()], [], ["Параметр", "Значение"]]
     rows.extend([[key, value] for key, value in assumptions.items()])

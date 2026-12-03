@@ -1,0 +1,9 @@
+{% for row in rows %}<details class="candidate">
+  <summary><span class="candidate-name">{{ row.name }}</span><span class="candidate-meta">наука {{ row.science.score }} · экономика {{ row.economics.score if row.economics.score is not none else '—' }} · {{ (labels.get(row.quadrant) or (row.quadrant, ''))[0] }}</span><span class="tag">{{ row.decision.label }}</span></summary>
+  <div class="candidate-body">
+    <p>{{ row.decision.rationale or 'Основание не сформировано.' }}</p>
+    <p class="subtle">Основной риск: {{ row.decision.risk or 'не определён' }}</p>
+    {% if row.decision.triggers %}<p class="subtle">Пересмотреть при: {{ row.decision.triggers|join('; ') }}</p>{% endif %}
+    <div class="actions"><a class="button small" href="/dossier/{{ row.molecule_id }}">Открыть досье</a><a class="button small ghost" href="/exports/dossier/{{ row.molecule_id }}.pdf">Карточка PDF</a></div>
+  </div>
+</details>{% else %}<div class="empty">Нет кандидатов.</div>{% endfor %}

@@ -330,13 +330,13 @@
       },
       "scenarios": {
         "low": {
-          "access_rate": 0.42,
+          "access_rate": 0.6,
           "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 945,
-          "packs": 5670,
-          "revenue_rub": 181440000,
-          "revenue_mln_rub": 181.4
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 1350,
+          "packs": 8100,
+          "revenue_rub": 324000000,
+          "revenue_mln_rub": 324.0
         },
         "base": {
           "access_rate": 0.6,
@@ -348,13 +348,13 @@
           "revenue_mln_rub": 648.0
         },
         "high": {
-          "access_rate": 0.72,
+          "access_rate": 0.6,
           "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 4860,
-          "packs": 29160,
-          "revenue_rub": 1341360000,
-          "revenue_mln_rub": 1341.4
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 4050,
+          "packs": 24300,
+          "revenue_rub": 972000000,
+          "revenue_mln_rub": 972.0
         }
       },
       "sensitivity": {
@@ -590,13 +590,13 @@
       },
       "scenarios": {
         "low": {
-          "access_rate": 0.42,
+          "access_rate": 0.6,
           "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 11760,
-          "packs": 70560,
-          "revenue_rub": 2257920000,
-          "revenue_mln_rub": 2257.9
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 16800,
+          "packs": 100800,
+          "revenue_rub": 4032000000,
+          "revenue_mln_rub": 4032.0
         },
         "base": {
           "access_rate": 0.6,
@@ -608,13 +608,13 @@
           "revenue_mln_rub": 8064.0
         },
         "high": {
-          "access_rate": 0.72,
+          "access_rate": 0.6,
           "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 60480,
-          "packs": 362880,
-          "revenue_rub": 16692480000,
-          "revenue_mln_rub": 16692.5
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 50400,
+          "packs": 302400,
+          "revenue_rub": 12096000000,
+          "revenue_mln_rub": 12096.0
         }
       },
       "sensitivity": {
@@ -875,13 +875,13 @@
       },
       "scenarios": {
         "low": {
-          "access_rate": 0.42,
+          "access_rate": 0.6,
           "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 4620,
-          "packs": 27720,
-          "revenue_rub": 887040000,
-          "revenue_mln_rub": 887.0
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 6600,
+          "packs": 39600,
+          "revenue_rub": 1584000000,
+          "revenue_mln_rub": 1584.0
         },
         "base": {
           "access_rate": 0.6,
@@ -893,13 +893,13 @@
           "revenue_mln_rub": 3168.0
         },
         "high": {
-          "access_rate": 0.72,
+          "access_rate": 0.6,
           "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 23760,
-          "packs": 142560,
-          "revenue_rub": 6557760000,
-          "revenue_mln_rub": 6557.8
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 19800,
+          "packs": 118800,
+          "revenue_rub": 4752000000,
+          "revenue_mln_rub": 4752.0
         }
       },
       "sensitivity": {
@@ -978,8 +978,8 @@
           ]
         },
         "differentiation": {
-          "value": 0.453,
-          "rationale": "Плотность на фазе 2 в направлении: 52; биомаркеры: не указаны; модальность: small_molecule",
+          "value": 0.454,
+          "rationale": "Плотность на фазе 2 в направлении: 51; биомаркеры: не указаны; модальность: small_molecule",
           "evidence": []
         },
         "competition_gap": {
@@ -1018,7 +1018,7 @@
     "recommendation": {
       "action": "собственная разработка",
       "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
-      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 52; биомаркеры: не указаны; модальность: small_molecule",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 51; биомаркеры: не указаны; модальность: small_molecule",
       "revision_triggers": [
         "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
         "публикация итоговых результатов текущей фазы",
@@ -1144,13 +1144,13 @@
       },
       "scenarios": {
         "low": {
-          "access_rate": 0.42,
+          "access_rate": 0.6,
           "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 2793,
-          "packs": 16758,
-          "revenue_rub": 536256000,
-          "revenue_mln_rub": 536.3
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 3990,
+          "packs": 23940,
+          "revenue_rub": 957600000,
+          "revenue_mln_rub": 957.6
         },
         "base": {
           "access_rate": 0.6,
@@ -1162,13 +1162,13 @@
           "revenue_mln_rub": 1915.2
         },
         "high": {
-          "access_rate": 0.72,
+          "access_rate": 0.6,
           "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 14364,
-          "packs": 86184,
-          "revenue_rub": 3964464000,
-          "revenue_mln_rub": 3964.5
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 11970,
+          "packs": 71820,
+          "revenue_rub": 2872800000,
+          "revenue_mln_rub": 2872.8
         }
       },
       "sensitivity": {
@@ -1425,13 +1425,13 @@
       },
       "scenarios": {
         "low": {
-          "access_rate": 0.42,
+          "access_rate": 0.6,
           "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 2268,
-          "packs": 13608,
-          "revenue_rub": 435456000,
-          "revenue_mln_rub": 435.5
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 3240,
+          "packs": 19440,
+          "revenue_rub": 777600000,
+          "revenue_mln_rub": 777.6
         },
         "base": {
           "access_rate": 0.6,
@@ -1443,13 +1443,13 @@
           "revenue_mln_rub": 1555.2
         },
         "high": {
-          "access_rate": 0.72,
+          "access_rate": 0.6,
           "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 11664,
-          "packs": 69984,
-          "revenue_rub": 3219264000,
-          "revenue_mln_rub": 3219.3
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 9720,
+          "packs": 58320,
+          "revenue_rub": 2332800000,
+          "revenue_mln_rub": 2332.8
         }
       },
       "sensitivity": {

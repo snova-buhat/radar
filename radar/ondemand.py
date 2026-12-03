@@ -125,10 +125,14 @@ def search(
 
 
 @lru_cache(maxsize=4)
-def _events_cached(slice_id: str, mid: str, mtime: float) -> tuple[Event, ...]:
-    path = CLEAN / slice_id / "events.csv"
-    df = pd.read_csv(path)
-    df = df[df["molecule_id"] == mid]
+def _events_frame(slice_id: str, mtime: float) -> pd.DataFrame:
+    return pd.read_csv(CLEAN / slice_id / "events.csv")
+
+
+def events_for(molecule_id: str, slice_id: str | None = None) -> list[Event]:
+    sid = slice_id or latest_slice()
+    df = _events_frame(sid, _mtime(sid))
+    df = df[df["molecule_id"] == molecule_id]
     events = []
     for raw in df.to_dict(orient="records"):
         raw["conditions"] = _split(raw.get("conditions"))
@@ -141,12 +145,7 @@ def _events_cached(slice_id: str, mid: str, mtime: float) -> tuple[Event, ...]:
         if pd.notna(raw.get("enrollment")):
             raw["enrollment"] = int(raw["enrollment"])
         events.append(Event(**{key: raw.get(key) for key in Event.__dataclass_fields__}))
-    return tuple(events)
-
-
-def events_for(molecule_id: str, slice_id: str | None = None) -> list[Event]:
-    sid = slice_id or latest_slice()
-    return list(_events_cached(sid, molecule_id, _mtime(sid)))
+    return events
 
 
 def _market_seed() -> dict[str, Any]:

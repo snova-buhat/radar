@@ -1,6 +1,6 @@
 {
   "module": "prostate",
-  "generated_at": "2026-12-03T17:28:36+00:00",
+  "generated_at": "2026-12-03T21:56:39+00:00",
   "candidate": {
     "inn": "олапариб",
     "brand_ru": "Линпарза",
@@ -595,7 +595,7 @@
     "meta": {
       "source_file": "Prostate_Cancer_Trial_Registry.xlsx",
       "sha256": "f0276d29d45e2f19",
-      "imported_at": "2026-12-03T17:28:36+00:00",
+      "imported_at": "2026-12-03T21:56:39+00:00",
       "version": "21.11.2026",
       "counts": {
         "trials": 35,

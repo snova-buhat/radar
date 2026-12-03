@@ -2,14 +2,14 @@
   "slice_a": "2025-06-30",
   "slice_b": "2026-11-29",
   "summary": {
-    "molecules_a": 1566,
-    "molecules_b": 9338,
-    "new_molecules": 7772,
-    "changed_molecules": 577,
+    "molecules_a": 1564,
+    "molecules_b": 9331,
+    "new_molecules": 7767,
+    "changed_molecules": 578,
     "disappeared_molecules": 0,
-    "new_events": 13929,
+    "new_events": 13928,
     "events_a": 2023,
-    "events_b": 15952
+    "events_b": 15951
   },
   "new_molecules": [
     {
@@ -474,7 +474,7 @@
       "last_event_date": "2026-11-27",
       "changes": {
         "new_trials": 101,
-        "negative_status": "WITHDRAWN",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Israel",
           "Pakistan",
@@ -499,7 +499,7 @@
           "to": "2/3"
         },
         "new_trials": 85,
-        "negative_status": "TERMINATED",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Brazil",
           "France",
@@ -590,7 +590,7 @@
           "to": "2"
         },
         "new_trials": 58,
-        "negative_status": "WITHDRAWN",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Canada",
           "China",
@@ -728,7 +728,7 @@
       "last_event_date": "2026-11-25",
       "changes": {
         "new_trials": 36,
-        "negative_status": "WITHDRAWN",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Australia",
           "Brazil",
@@ -770,7 +770,7 @@
           "to": "2/3"
         },
         "new_trials": 31,
-        "negative_status": "WITHDRAWN",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Australia",
           "Austria",
@@ -874,6 +874,28 @@
       }
     },
     {
+      "molecule_id": "mol_86b49243738d3e6a",
+      "name": "Dexmedetomidine",
+      "area": "other",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 30,
+      "last_event_date": "2026-11-16",
+      "changes": {
+        "new_trials": 22,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "China",
+          "France",
+          "Iraq",
+          "Pakistan",
+          "Saudi Arabia",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
       "molecule_id": "mol_c92c3fe1e86a9a08",
       "name": "Ketamine",
       "area": "psychiatry",
@@ -908,7 +930,7 @@
           "to": "2/3"
         },
         "new_trials": 24,
-        "negative_status": "TERMINATED",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Australia",
           "Canada",
@@ -930,33 +952,11 @@
       "last_event_date": "2026-11-25",
       "changes": {
         "new_trials": 26,
-        "negative_status": "WITHDRAWN",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "Canada",
           "Puerto Rico",
           "Spain"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_86b49243738d3e6a",
-      "name": "Dexmedetomidine",
-      "area": "other",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 29,
-      "last_event_date": "2026-11-16",
-      "changes": {
-        "new_trials": 21,
-        "negative_status": "WITHDRAWN",
-        "new_countries": [
-          "Australia",
-          "China",
-          "France",
-          "Iraq",
-          "Saudi Arabia",
-          "United States"
         ],
         "changed": true
       }
@@ -1291,7 +1291,7 @@
       "last_event_date": "2026-11-27",
       "changes": {
         "new_trials": 15,
-        "negative_status": "TERMINATED",
+        "negative_status": "SUSPENDED",
         "new_countries": [
           "China",
           "Puerto Rico",
@@ -2346,8 +2346,8 @@
     "mol_99527e432d52c2b3": 24,
     "mol_3aada7e3c3609a8a": 24,
     "mol_22a52487ad9fce60": 23,
+    "mol_86b49243738d3e6a": 22,
     "mol_b3863dbfefd8b683": 22,
-    "mol_e0fb13751760c828": 21,
-    "mol_aeeeed7a6f7c51ae": 21
+    "mol_e0fb13751760c828": 21
   }
 }

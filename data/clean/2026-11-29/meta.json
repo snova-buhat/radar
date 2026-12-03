@@ -2,7 +2,7 @@
   "slice_id": "2026-11-29",
   "label": "Срез B",
   "cutoff": "2026-11-29",
-  "built_at": "2026-12-03T17:28:23+00:00",
+  "built_at": "2026-12-03T21:56:24+00:00",
   "window_start": "2024-07-01",
   "window_end": "2026-11-29",
   "sources": [
@@ -20,7 +20,7 @@
       "geography": "JP",
       "status": "manual_export",
       "records": 0,
-      "fetched_at": "2026-12-03T17:26:28+00:00",
+      "fetched_at": "2026-12-03T20:56:50+00:00",
       "note": "Прочитан ручной экспорт: 0 записей",
       "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
     },
@@ -29,19 +29,19 @@
       "geography": "CN",
       "status": "unavailable",
       "records": 0,
-      "fetched_at": "2026-12-03T17:26:28+00:00",
+      "fetched_at": "2026-12-03T20:56:50+00:00",
       "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
       "url": "https://www.chinadrugtrials.org.cn"
     }
   ],
   "counts": {
-    "events": 15952,
-    "molecules": 9338,
+    "events": 15951,
+    "molecules": 9331,
     "raw_records": 19328
   },
   "raw_files": [],
   "coverage": {
-    "studies": 15952,
+    "studies": 15951,
     "with_us_site": 6130,
     "with_jp_site": 477,
     "with_cn_site": 4644,
@@ -57,7 +57,7 @@
       "South Korea": 629,
       "Italy": 551,
       "Japan": 477,
-      "Poland": 397
+      "Poland": 396
     },
     "by_area": {
       "oncology": 7235,
@@ -65,7 +65,7 @@
       "endocrinology": 810,
       "immunology": 767,
       "infectious": 638,
-      "neurology": 627,
+      "neurology": 626,
       "cardiology": 513,
       "psychiatry": 381,
       "respiratory": 347,
@@ -83,7 +83,7 @@
     "by_modality": {
       "small_molecule": 10826,
       "biologic": 3276,
-      "cell_therapy": 894,
+      "cell_therapy": 893,
       "oligonucleotide": 422,
       "vaccine": 279,
       "gene_therapy": 170,

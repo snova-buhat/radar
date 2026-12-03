@@ -13347,7 +13347,8 @@
    "canonical": "Preventive Intrathecal Thiotepa",
    "first_seen": "2026-12-02T20:50:53+00:00",
    "aliases": [
-    "preventive intrathecal thiotepa"
+    "preventive intrathecal thiotepa",
+    "preventive thiotepa"
    ],
    "area": "oncology"
   },
@@ -18393,7 +18394,8 @@
    "canonical": "Amivantamab+ systemic/ intrathecal Pemetrexed",
    "first_seen": "2026-12-02T20:51:03+00:00",
    "aliases": [
-    "amivantamab+ systemic/ intrathecal pemetrexed"
+    "amivantamab+ systemic/ intrathecal pemetrexed",
+    "amivantamab+ systemic/ pemetrexed"
    ],
    "area": "oncology"
   },
@@ -32714,7 +32716,8 @@
    "canonical": "Intravitreal Injection of Ultevursen",
    "first_seen": "2026-12-02T20:51:34+00:00",
    "aliases": [
-    "intravitreal of ultevursen"
+    "intravitreal of ultevursen",
+    "of ultevursen"
    ],
    "area": "ophthalmology"
   },
@@ -68026,7 +68029,8 @@
    "canonical": "Intrathecal injection of thiotepa",
    "first_seen": "2026-12-02T20:52:49+00:00",
    "aliases": [
-    "intrathecal of thiotepa"
+    "intrathecal of thiotepa",
+    "of thiotepa"
    ],
    "area": "oncology"
   },
@@ -76476,6 +76480,22 @@
     "aftx-201"
    ],
    "area": "cardiology"
+  },
+  "mol_6a34eb6b56910082": {
+   "canonical": "Intranasal",
+   "first_seen": "2026-12-03T20:58:33+00:00",
+   "aliases": [
+    "intranasal"
+   ],
+   "area": "other"
+  },
+  "mol_9293065be8a9064d": {
+   "canonical": "RJK002",
+   "first_seen": "2026-12-03T20:59:30+00:00",
+   "aliases": [
+    "rjk002"
+   ],
+   "area": "neurology"
   }
  },
  "merge_log": [

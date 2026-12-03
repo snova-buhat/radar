@@ -3,7 +3,7 @@
     "slice_id": "2026-11-29",
     "label": "Срез B",
     "cutoff": "2026-11-29",
-    "built_at": "2026-12-03T17:28:23+00:00",
+    "built_at": "2026-12-03T21:56:24+00:00",
     "window_start": "2024-07-01",
     "window_end": "2026-11-29",
     "sources": [
@@ -21,7 +21,7 @@
         "geography": "JP",
         "status": "manual_export",
         "records": 0,
-        "fetched_at": "2026-12-03T17:26:28+00:00",
+        "fetched_at": "2026-12-03T20:56:50+00:00",
         "note": "Прочитан ручной экспорт: 0 записей",
         "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
       },
@@ -30,19 +30,19 @@
         "geography": "CN",
         "status": "unavailable",
         "records": 0,
-        "fetched_at": "2026-12-03T17:26:28+00:00",
+        "fetched_at": "2026-12-03T20:56:50+00:00",
         "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
         "url": "https://www.chinadrugtrials.org.cn"
       }
     ],
     "counts": {
-      "events": 15952,
-      "molecules": 9338,
+      "events": 15951,
+      "molecules": 9331,
       "raw_records": 19328
     },
     "raw_files": [],
     "coverage": {
-      "studies": 15952,
+      "studies": 15951,
       "with_us_site": 6130,
       "with_jp_site": 477,
       "with_cn_site": 4644,
@@ -58,7 +58,7 @@
         "South Korea": 629,
         "Italy": 551,
         "Japan": 477,
-        "Poland": 397
+        "Poland": 396
       },
       "by_area": {
         "oncology": 7235,
@@ -66,7 +66,7 @@
         "endocrinology": 810,
         "immunology": 767,
         "infectious": 638,
-        "neurology": 627,
+        "neurology": 626,
         "cardiology": 513,
         "psychiatry": 381,
         "respiratory": 347,
@@ -84,7 +84,7 @@
       "by_modality": {
         "small_molecule": 10826,
         "biologic": 3276,
-        "cell_therapy": 894,
+        "cell_therapy": 893,
         "oligonucleotide": 422,
         "vaccine": 279,
         "gene_therapy": 170,
@@ -93,8 +93,8 @@
     }
   },
   "totals": {
-    "events": 15952,
-    "molecules": 9338
+    "events": 15951,
+    "molecules": 9331
   },
   "by_area": {
     "oncology": 7235,
@@ -102,7 +102,7 @@
     "endocrinology": 810,
     "immunology": 767,
     "infectious": 638,
-    "neurology": 627,
+    "neurology": 626,
     "cardiology": 513,
     "psychiatry": 381,
     "respiratory": 347,
@@ -118,7 +118,7 @@
     "rare_genetic": 32
   },
   "by_phase": {
-    "2": 7319,
+    "2": 7318,
     "1": 5683,
     "1/2": 2262,
     "2/3": 688
@@ -126,7 +126,7 @@
   "by_modality": {
     "small_molecule": 10826,
     "biologic": 3276,
-    "cell_therapy": 894,
+    "cell_therapy": 893,
     "oligonucleotide": 422,
     "vaccine": 279,
     "gene_therapy": 170,
@@ -144,28 +144,28 @@
     "South Korea": 629,
     "Italy": 551,
     "Japan": 477,
-    "Poland": 397
+    "Poland": 396
   },
   "molecules_by_max_phase": [
     {
       "phase": "1",
       "label": "I",
-      "molecules": 3400
+      "molecules": 3398
     },
     {
       "phase": "1/2",
       "label": "I/II",
-      "molecules": 1416
+      "molecules": 1415
     },
     {
       "phase": "2",
       "label": "II",
-      "molecules": 3945
+      "molecules": 3942
     },
     {
       "phase": "2/3",
       "label": "II/III",
-      "molecules": 577
+      "molecules": 576
     }
   ],
   "graph": {
@@ -209,7 +209,7 @@
         "id": "area:neurology",
         "label": "Неврология",
         "type": "area",
-        "value": 627
+        "value": 626
       },
       {
         "id": "area:cardiology",
@@ -306,13 +306,6 @@
         "phase": "2/3"
       },
       {
-        "id": "mol:mol_42fc53a23150d061",
-        "label": "Intraosseous Vancomycin",
-        "type": "molecule",
-        "value": 81.9,
-        "phase": "2/3"
-      },
-      {
         "id": "mol:mol_2228b31bb2279dba",
         "label": "Eplontersen",
         "type": "molecule",
@@ -374,6 +367,13 @@
         "type": "molecule",
         "value": 81.0,
         "phase": "2"
+      },
+      {
+        "id": "mol:mol_8dd6cdbad80a6b10",
+        "label": "RC1416",
+        "type": "molecule",
+        "value": 80.6,
+        "phase": "2"
       }
     ],
     "edges": [
@@ -405,7 +405,7 @@
       {
         "source": "root",
         "target": "area:neurology",
-        "value": 627
+        "value": 626
       },
       {
         "source": "root",
@@ -478,11 +478,6 @@
         "value": 1
       },
       {
-        "source": "area:musculoskeletal",
-        "target": "mol:mol_42fc53a23150d061",
-        "value": 1
-      },
-      {
         "source": "area:other",
         "target": "mol:mol_2228b31bb2279dba",
         "value": 1
@@ -526,8 +521,13 @@
         "source": "area:respiratory",
         "target": "mol:mol_c81f9074b34ecdc9",
         "value": 1
+      },
+      {
+        "source": "area:respiratory",
+        "target": "mol:mol_8dd6cdbad80a6b10",
+        "value": 1
       }
     ]
   },
-  "markdown": "# Отчёт по общей статистике\n\nСрез: Срез B · 2026-11-29\n\nСобытий: 15952 · молекул: 9338\n\n## Направления\n| Направление | События |\n|---|---|\n| Онкология | 7235 |\n| Прочее / не классифицировано | 3042 |\n| Эндокринология | 810 |\n| Иммунология | 767 |\n| Инфекционные болезни | 638 |\n| Неврология | 627 |\n| Кардиология | 513 |\n| Психиатрия | 381 |\n| Пульмонология | 347 |\n| Дерматология | 267 |\n| Нефрология | 242 |\n| Гастроэнтерология | 235 |\n| Опорно-двигательный аппарат | 204 |\n| Гематология | 181 |\n| Офтальмология | 143 |\n| Ревматология | 133 |\n| Гинекология | 101 |\n| Урология | 54 |\n| Редкие генетические заболевания | 32 |\n\n## Фазы\n| Фаза | События |\n|---|---|\n| II | 7319 |\n| I | 5683 |\n| I/II | 2262 |\n| II/III | 688 |\n\n## Модальности\n| Модальность | События |\n|---|---|\n| Малая молекула | 10826 |\n| Биопрепарат (антитело/белок) | 3276 |\n| Клеточная терапия | 894 |\n| Олигонуклеотид | 422 |\n| Вакцина | 279 |\n| Генная терапия | 170 |\n| Медицинское изделие | 85 |\n\n## Воронка молекул по максимальной фазе\n| Фаза | Молекул |\n|---|---|\n| I | 3400 |\n| I/II | 1416 |\n| II | 3945 |\n| II/III | 577 |\n\n## Топ стран проведения\n- United States: 6130\n- China: 4644\n- Australia: 1007\n- Spain: 835\n- Canada: 802\n- France: 769\n- United Kingdom: 715\n- Germany: 702\n- South Korea: 629\n- Italy: 551\n- Japan: 477\n- Poland: 397\n\nДанные для графа: `out/statistics.json → graph` (узлы: направления и топ-20 молекул, рёбра: вложенность)."
+  "markdown": "# Отчёт по общей статистике\n\nСрез: Срез B · 2026-11-29\n\nСобытий: 15951 · молекул: 9331\n\n## Направления\n| Направление | События |\n|---|---|\n| Онкология | 7235 |\n| Прочее / не классифицировано | 3042 |\n| Эндокринология | 810 |\n| Иммунология | 767 |\n| Инфекционные болезни | 638 |\n| Неврология | 626 |\n| Кардиология | 513 |\n| Психиатрия | 381 |\n| Пульмонология | 347 |\n| Дерматология | 267 |\n| Нефрология | 242 |\n| Гастроэнтерология | 235 |\n| Опорно-двигательный аппарат | 204 |\n| Гематология | 181 |\n| Офтальмология | 143 |\n| Ревматология | 133 |\n| Гинекология | 101 |\n| Урология | 54 |\n| Редкие генетические заболевания | 32 |\n\n## Фазы\n| Фаза | События |\n|---|---|\n| II | 7318 |\n| I | 5683 |\n| I/II | 2262 |\n| II/III | 688 |\n\n## Модальности\n| Модальность | События |\n|---|---|\n| Малая молекула | 10826 |\n| Биопрепарат (антитело/белок) | 3276 |\n| Клеточная терапия | 893 |\n| Олигонуклеотид | 422 |\n| Вакцина | 279 |\n| Генная терапия | 170 |\n| Медицинское изделие | 85 |\n\n## Воронка молекул по максимальной фазе\n| Фаза | Молекул |\n|---|---|\n| I | 3398 |\n| I/II | 1415 |\n| II | 3942 |\n| II/III | 576 |\n\n## Топ стран проведения\n- United States: 6130\n- China: 4644\n- Australia: 1007\n- Spain: 835\n- Canada: 802\n- France: 769\n- United Kingdom: 715\n- Germany: 702\n- South Korea: 629\n- Italy: 551\n- Japan: 477\n- Poland: 396\n\nДанные для графа: `out/statistics.json → graph` (узлы: направления и топ-20 молекул, рёбра: вложенность)."
 }

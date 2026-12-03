@@ -363,8 +363,8 @@
           ]
         },
         "differentiation": {
-          "value": 0.453,
-          "rationale": "Плотность на фазе 2 в направлении: 52; биомаркеры: не указаны; модальность: small_molecule",
+          "value": 0.454,
+          "rationale": "Плотность на фазе 2 в направлении: 51; биомаркеры: не указаны; модальность: small_molecule",
           "evidence": []
         },
         "competition_gap": {

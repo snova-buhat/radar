@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T17:28:30+00:00",
-  "runtime_sec": 135.4,
+  "generated_at": "2026-12-03T21:56:32+00:00",
+  "runtime_sec": 3612.1,
   "slices": [
     {
       "id": "2025-06-30",
@@ -8,10 +8,10 @@
       "cutoff": "2025-06-30",
       "counts": {
         "events": 2023,
-        "molecules": 1566,
+        "molecules": 1564,
         "raw_records": 2635
       },
-      "built_at": "2026-12-03T17:26:26+00:00",
+      "built_at": "2026-12-03T20:56:46+00:00",
       "sources": [
         {
           "source": "clinicaltrials_gov",
@@ -27,7 +27,7 @@
           "geography": "JP",
           "status": "manual_export",
           "records": 0,
-          "fetched_at": "2026-12-03T17:26:14+00:00",
+          "fetched_at": "2026-12-03T20:56:20+00:00",
           "note": "Прочитан ручной экспорт: 0 записей",
           "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
         },
@@ -36,7 +36,7 @@
           "geography": "CN",
           "status": "unavailable",
           "records": 0,
-          "fetched_at": "2026-12-03T17:26:14+00:00",
+          "fetched_at": "2026-12-03T20:56:20+00:00",
           "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
           "url": "https://www.chinadrugtrials.org.cn"
         }
@@ -97,11 +97,11 @@
       "label": "Срез B",
       "cutoff": "2026-11-29",
       "counts": {
-        "events": 15952,
-        "molecules": 9338,
+        "events": 15951,
+        "molecules": 9331,
         "raw_records": 19328
       },
-      "built_at": "2026-12-03T17:28:23+00:00",
+      "built_at": "2026-12-03T21:56:24+00:00",
       "sources": [
         {
           "source": "clinicaltrials_gov",
@@ -117,7 +117,7 @@
           "geography": "JP",
           "status": "manual_export",
           "records": 0,
-          "fetched_at": "2026-12-03T17:26:28+00:00",
+          "fetched_at": "2026-12-03T20:56:50+00:00",
           "note": "Прочитан ручной экспорт: 0 записей",
           "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
         },
@@ -126,13 +126,13 @@
           "geography": "CN",
           "status": "unavailable",
           "records": 0,
-          "fetched_at": "2026-12-03T17:26:28+00:00",
+          "fetched_at": "2026-12-03T20:56:50+00:00",
           "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
           "url": "https://www.chinadrugtrials.org.cn"
         }
       ],
       "coverage": {
-        "studies": 15952,
+        "studies": 15951,
         "with_us_site": 6130,
         "with_jp_site": 477,
         "with_cn_site": 4644,
@@ -148,7 +148,7 @@
           "South Korea": 629,
           "Italy": 551,
           "Japan": 477,
-          "Poland": 397
+          "Poland": 396
         },
         "by_area": {
           "oncology": 7235,
@@ -156,7 +156,7 @@
           "endocrinology": 810,
           "immunology": 767,
           "infectious": 638,
-          "neurology": 627,
+          "neurology": 626,
           "cardiology": 513,
           "psychiatry": 381,
           "respiratory": 347,
@@ -174,7 +174,7 @@
         "by_modality": {
           "small_molecule": 10826,
           "biologic": 3276,
-          "cell_therapy": 894,
+          "cell_therapy": 893,
           "oligonucleotide": 422,
           "vaccine": 279,
           "gene_therapy": 170,
@@ -184,7 +184,7 @@
     }
   ],
   "dedup": {
-    "molecules_in_registry": 9338,
+    "molecules_in_registry": 9340,
     "merges": 33,
     "last_merges": [
       {
@@ -230,14 +230,14 @@
     ]
   },
   "diff_summary": {
-    "molecules_a": 1566,
-    "molecules_b": 9338,
-    "new_molecules": 7772,
-    "changed_molecules": 577,
+    "molecules_a": 1564,
+    "molecules_b": 9331,
+    "new_molecules": 7767,
+    "changed_molecules": 578,
     "disappeared_molecules": 0,
-    "new_events": 13929,
+    "new_events": 13928,
     "events_a": 2023,
-    "events_b": 15952
+    "events_b": 15951
   },
   "quality": {
     "checks": {
@@ -260,11 +260,11 @@
     "Патентный статус не загружен: свобода операций не подтверждена."
   ],
   "quality_audit": {
-    "generated_at": "2026-12-03T17:28:33+00:00",
+    "generated_at": "2026-12-03T21:56:36+00:00",
     "target_cohort": null,
     "totals": {
-      "events": 15952,
-      "molecules": 9338
+      "events": 15951,
+      "molecules": 9331
     },
     "duplicates": {
       "event_level": {
