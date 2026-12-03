@@ -1,6 +1,955 @@
 [
   {
-    "molecule_id": "mol_262cc09d74977c58",
+    "molecule_id": "mol_33c9a705a95582c7",
+    "name": "Visugromab RDE",
+    "aliases": [
+      "ctl-002",
+      "visugromab",
+      "visugromab rde"
+    ],
+    "area": "Онкология",
+    "area_code": "oncology",
+    "modality": "Биопрепарат (антитело/белок)",
+    "max_phase": "II/III",
+    "score": 83.4,
+    "score_breakdown": {
+      "components": {
+        "clinical_maturity": {
+          "value": 0.97,
+          "rationale": "Максимальная фаза 2/3, исследований: 4",
+          "evidence": [
+            "NCT07098988",
+            "NCT07112196",
+            "NCT07219459",
+            "NCT07246863"
+          ]
+        },
+        "evidence_quality": {
+          "value": 0.85,
+          "rationale": "рандомизация, ослепление, клинически значимая конечная точка",
+          "evidence": [
+            "NCT07219459"
+          ]
+        },
+        "differentiation": {
+          "value": 0.439,
+          "rationale": "Плотность на фазе 2/3 в направлении: 170; биомаркеры: не указаны; модальность: biologic",
+          "evidence": []
+        },
+        "competition_gap": {
+          "value": 1.0,
+          "rationale": "Молекул на той же нозологии: 1",
+          "evidence": []
+        },
+        "ru_access_gap": {
+          "value": null,
+          "rationale": "Нет данных по РФ",
+          "evidence": []
+        },
+        "manufacturability": {
+          "value": 0.65,
+          "rationale": "Требуется биофарма-площадка и аналитическое сопровождение",
+          "evidence": []
+        }
+      },
+      "weights_applied": {
+        "clinical_maturity": 0.25,
+        "evidence_quality": 0.15,
+        "differentiation": 0.15,
+        "competition_gap": 0.15,
+        "manufacturability": 0.1
+      },
+      "penalty": {
+        "factor": 1.0,
+        "reason": ""
+      },
+      "delta_boost": {
+        "points": 2.0,
+        "reason": "новая молекула в срезе"
+      },
+      "formula": "score = min(100, 100 * Σ(w_i * v_i) / Σ(w_i) * penalty + boost)"
+    },
+    "recommendation": {
+      "action": "собственная разработка",
+      "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2/3 в направлении: 170; биомаркеры: не указаны; модальность: biologic",
+      "revision_triggers": [
+        "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
+        "публикация итоговых результатов текущей фазы",
+        "старт или остановка исследования III фазы",
+        "появление зарегистрированной альтернативы в РФ",
+        "изменение цены или доли назначений более чем на 20%",
+        "раскрытие патентного статуса и территории прав"
+      ],
+      "weakest_component": "differentiation"
+    },
+    "cohort": {
+      "definition": "Пациенты с Unresectable or Metastatic Hepatocellular Carcinoma, Child-Pugh A Hepatocellular Carcinoma, Failure of First-Line Treatment That Included an Approved Anti PD-(L)1 Compound; фаза II; набор/статус: Набор",
+      "area": "Онкология",
+      "conditions": [
+        "Adult Solid Tumor",
+        "Cancer-associated Cachexia",
+        "Child-Pugh A Hepatocellular Carcinoma",
+        "Failure of First-Line Treatment That Included an Approved Anti PD-(L)1 Compound",
+        "Metastatic Non-Squamous Non-Small Cell Lung Cancer",
+        "Unresectable or Metastatic Hepatocellular Carcinoma"
+      ],
+      "biomarkers": [
+        "ALK",
+        "EGFR",
+        "PD-L1"
+      ],
+      "line_of_therapy": [
+        "adjuvant",
+        "first_line",
+        "neoadjuvant",
+        "second_line"
+      ]
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07219459",
+        "title": "Visugromab, Nivolumab and Lenvatinib Compared to Double Placebo and Lenvatinib in Unresectable or Metastatic Hepatocellular Carcinoma Post Anti-PD-(L)1 Failure",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 104,
+        "countries": [
+          "France",
+          "Germany",
+          "Italy",
+          "Spain",
+          "Taiwan",
+          "United Kingdom"
+        ],
+        "start_date": "2026-03-19",
+        "event_date": "2026-11-23",
+        "posted_date": "2025-10-21",
+        "source_url": "https://clinicaltrials.gov/study/NCT07219459",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "progression_free",
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "Nivolumab",
+          "Lenvatinib"
+        ]
+      },
+      {
+        "registry_id": "NCT07112196",
+        "title": "Visugromab in Cachexia International Trial",
+        "phase": "2/3",
+        "status": "RECRUITING",
+        "enrollment": 518,
+        "countries": [
+          "Bulgaria",
+          "Canada",
+          "Czechia",
+          "France",
+          "Germany",
+          "Ireland"
+        ],
+        "start_date": "2026-04-16",
+        "event_date": "2026-11-23",
+        "posted_date": "2025-08-08",
+        "source_url": "https://clinicaltrials.gov/study/NCT07112196",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "weight_loss"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": []
+      },
+      {
+        "registry_id": "NCT07246863",
+        "title": "Trial Investigating Visugromab and Nivolumab With or Without Docetaxel in 2L Treatment of Participants With Metastatic NSCLC",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 131,
+        "countries": [
+          "Germany",
+          "Italy",
+          "Poland",
+          "Romania",
+          "Spain",
+          "Switzerland"
+        ],
+        "start_date": "2025-10-07",
+        "event_date": "2026-10-26",
+        "posted_date": "2025-11-24",
+        "source_url": "https://clinicaltrials.gov/study/NCT07246863",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "response_rate",
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "Visugromab",
+          "Nivolumab",
+          "Docetaxel"
+        ]
+      },
+      {
+        "registry_id": "NCT07098988",
+        "title": "Trial Investigating Visugromab in Combination With Immunochemotherapy in 1L Treatment of Participants With Metastatic NSCLC",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 107,
+        "countries": [
+          "Germany",
+          "Italy",
+          "Poland",
+          "Romania",
+          "Spain",
+          "Switzerland"
+        ],
+        "start_date": "2025-08-01",
+        "event_date": "2026-10-19",
+        "posted_date": "2025-08-01",
+        "source_url": "https://clinicaltrials.gov/study/NCT07098988",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "response_rate",
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "Matching placebo",
+          "Pembrolizumab Q3W",
+          "Pemetrexed /m^2",
+          "Carboplatin AUC 5"
+        ]
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Nivolumab",
+        "mentions": 2,
+        "trials": [
+          "NCT07219459",
+          "NCT07246863"
+        ]
+      },
+      {
+        "name": "Lenvatinib",
+        "mentions": 1,
+        "trials": [
+          "NCT07219459"
+        ]
+      },
+      {
+        "name": "Matching placebo",
+        "mentions": 1,
+        "trials": [
+          "NCT07098988"
+        ]
+      },
+      {
+        "name": "Pembrolizumab Q3W",
+        "mentions": 1,
+        "trials": [
+          "NCT07098988"
+        ]
+      },
+      {
+        "name": "Pemetrexed /m^2",
+        "mentions": 1,
+        "trials": [
+          "NCT07098988"
+        ]
+      },
+      {
+        "name": "Carboplatin AUC 5",
+        "mentions": 1,
+        "trials": [
+          "NCT07098988"
+        ]
+      },
+      {
+        "name": "Visugromab",
+        "mentions": 1,
+        "trials": [
+          "NCT07246863"
+        ]
+      },
+      {
+        "name": "Docetaxel",
+        "mentions": 1,
+        "trials": [
+          "NCT07246863"
+        ]
+      }
+    ],
+    "ru_practice": {
+      "registered_alternatives": null,
+      "note": "нет данных",
+      "source": "нет выгрузки",
+      "kind": "grls_export",
+      "as_of": null,
+      "gap": true
+    },
+    "market": {
+      "ok": true,
+      "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
+      "cohort_patients": 22500,
+      "assumptions": {
+        "population_patients": 90000,
+        "eligible_fraction": 0.25,
+        "access_rate": 0.6,
+        "share": 0.2,
+        "months": 6,
+        "packs_per_month": 1,
+        "price_per_pack_rub": 40000,
+        "launch_year": 2028
+      },
+      "scenarios": {
+        "low": {
+          "access_rate": 0.42,
+          "share": 0.1,
+          "price_per_pack_rub": 32000.0,
+          "patients_treated": 945,
+          "packs": 5670,
+          "revenue_rub": 181440000,
+          "revenue_mln_rub": 181.4
+        },
+        "base": {
+          "access_rate": 0.6,
+          "share": 0.2,
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 2700,
+          "packs": 16200,
+          "revenue_rub": 648000000,
+          "revenue_mln_rub": 648.0
+        },
+        "high": {
+          "access_rate": 0.72,
+          "share": 0.3,
+          "price_per_pack_rub": 46000.0,
+          "patients_treated": 4860,
+          "packs": 29160,
+          "revenue_rub": 1341360000,
+          "revenue_mln_rub": 1341.4
+        }
+      },
+      "sensitivity": {
+        "revenue_per_1pp_share_rub": 32400000,
+        "packs_per_1pp_share": 810
+      },
+      "notes": [
+        "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
+        "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
+        "Выручка считается как «достижимая» при указанной цене и доле назначений."
+      ]
+    },
+    "patents": {
+      "status": "нет данных",
+      "detail": "Патентный статус не загружен: требуется выгрузка Роспатент/ЕАПВ и анализ формулы. Без этого нельзя утверждать свободу операций.",
+      "gap": true
+    },
+    "data_gaps": [
+      "нет данных о зарегистрированных альтернативах в РФ",
+      "нет данных по альтернативам в РФ",
+      "патентный статус не проверен"
+    ],
+    "sources": [
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07098988",
+        "2026-10-19",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07112196",
+        "2026-11-23",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07219459",
+        "2026-11-23",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07246863",
+        "2026-10-26",
+        "2026-11-29T18:39:59+00:00"
+      ]
+    ],
+    "delta": {
+      "kind": "new_molecule",
+      "vs": "2025-06-30"
+    },
+    "file": "out/dossiers/visugromab-rde.md"
+  },
+  {
+    "molecule_id": "mol_bc483ed50f103770",
+    "name": "SYH2062",
+    "aliases": [
+      "syh2062"
+    ],
+    "area": "Кардиология",
+    "area_code": "cardiology",
+    "modality": "Малая молекула",
+    "max_phase": "II",
+    "score": 83.1,
+    "score_breakdown": {
+      "components": {
+        "clinical_maturity": {
+          "value": 0.74,
+          "rationale": "Максимальная фаза 2, исследований: 2",
+          "evidence": [
+            "NCT06842537",
+            "NCT07940075"
+          ]
+        },
+        "evidence_quality": {
+          "value": 0.7,
+          "rationale": "рандомизация, ослепление",
+          "evidence": [
+            "NCT07940075"
+          ]
+        },
+        "differentiation": {
+          "value": 0.526,
+          "rationale": "Плотность на фазе 2 в направлении: 169; биомаркеры: EGFR; модальность: small_molecule",
+          "evidence": []
+        },
+        "competition_gap": {
+          "value": 1.0,
+          "rationale": "Молекул на той же нозологии: 1",
+          "evidence": []
+        },
+        "ru_access_gap": {
+          "value": null,
+          "rationale": "Нет данных по РФ",
+          "evidence": []
+        },
+        "manufacturability": {
+          "value": 0.9,
+          "rationale": "Химический синтез, зрелая производственная база",
+          "evidence": []
+        }
+      },
+      "weights_applied": {
+        "clinical_maturity": 0.25,
+        "evidence_quality": 0.15,
+        "differentiation": 0.15,
+        "competition_gap": 0.15,
+        "manufacturability": 0.1
+      },
+      "penalty": {
+        "factor": 1.0,
+        "reason": ""
+      },
+      "delta_boost": {
+        "points": 7.0,
+        "reason": "рост фазы, новых исследований: 1"
+      },
+      "formula": "score = min(100, 100 * Σ(w_i * v_i) / Σ(w_i) * penalty + boost)"
+    },
+    "recommendation": {
+      "action": "собственная разработка",
+      "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 169; биомаркеры: EGFR; модальность: small_molecule",
+      "revision_triggers": [
+        "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
+        "публикация итоговых результатов текущей фазы",
+        "старт или остановка исследования III фазы",
+        "появление зарегистрированной альтернативы в РФ",
+        "изменение цены или доли назначений более чем на 20%",
+        "раскрытие патентного статуса и территории прав"
+      ],
+      "weakest_component": "differentiation"
+    },
+    "cohort": {
+      "definition": "Пациенты с Mild to Moderate Primary Hypertension; фаза II; набор/статус: Набор",
+      "area": "Кардиология",
+      "conditions": [
+        "Healthy Chinese Volunteers",
+        "Mild to Moderate Primary Hypertension"
+      ],
+      "biomarkers": [
+        "EGFR"
+      ],
+      "line_of_therapy": []
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07940075",
+        "title": "SYH2062 Injection in Participants With Mild to Moderate Essential Hypertension .",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 360,
+        "countries": [
+          "China"
+        ],
+        "start_date": "2026-08-11",
+        "event_date": "2026-11-16",
+        "posted_date": "2026-11-16",
+        "source_url": "https://clinicaltrials.gov/study/NCT07940075",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": []
+      },
+      {
+        "registry_id": "NCT06842537",
+        "title": "Study of SYH2062 Injection in Healthy Chinese Volunteers",
+        "phase": "1",
+        "status": "RECRUITING",
+        "enrollment": 46,
+        "countries": [
+          "China"
+        ],
+        "start_date": "2025-03-01",
+        "event_date": "2025-04-30",
+        "posted_date": "2025-02-24",
+        "source_url": "https://clinicaltrials.gov/study/NCT06842537",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "SYH2062-Matching placebo"
+        ]
+      }
+    ],
+    "competitors": [
+      {
+        "name": "SYH2062-Matching placebo",
+        "mentions": 1,
+        "trials": [
+          "NCT06842537"
+        ]
+      }
+    ],
+    "ru_practice": {
+      "registered_alternatives": null,
+      "note": "нет данных",
+      "source": "нет выгрузки",
+      "kind": "grls_export",
+      "as_of": null,
+      "gap": true
+    },
+    "market": {
+      "ok": true,
+      "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
+      "cohort_patients": 280000,
+      "assumptions": {
+        "population_patients": 3500000,
+        "eligible_fraction": 0.08,
+        "access_rate": 0.6,
+        "share": 0.2,
+        "months": 6,
+        "packs_per_month": 1,
+        "price_per_pack_rub": 40000,
+        "launch_year": 2028
+      },
+      "scenarios": {
+        "low": {
+          "access_rate": 0.42,
+          "share": 0.1,
+          "price_per_pack_rub": 32000.0,
+          "patients_treated": 11760,
+          "packs": 70560,
+          "revenue_rub": 2257920000,
+          "revenue_mln_rub": 2257.9
+        },
+        "base": {
+          "access_rate": 0.6,
+          "share": 0.2,
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 33600,
+          "packs": 201600,
+          "revenue_rub": 8064000000,
+          "revenue_mln_rub": 8064.0
+        },
+        "high": {
+          "access_rate": 0.72,
+          "share": 0.3,
+          "price_per_pack_rub": 46000.0,
+          "patients_treated": 60480,
+          "packs": 362880,
+          "revenue_rub": 16692480000,
+          "revenue_mln_rub": 16692.5
+        }
+      },
+      "sensitivity": {
+        "revenue_per_1pp_share_rub": 403200000,
+        "packs_per_1pp_share": 10080
+      },
+      "notes": [
+        "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
+        "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
+        "Выручка считается как «достижимая» при указанной цене и доле назначений."
+      ]
+    },
+    "patents": {
+      "status": "нет данных",
+      "detail": "Патентный статус не загружен: требуется выгрузка Роспатент/ЕАПВ и анализ формулы. Без этого нельзя утверждать свободу операций.",
+      "gap": true
+    },
+    "data_gaps": [
+      "нет данных о зарегистрированных альтернативах в РФ",
+      "нет данных по альтернативам в РФ",
+      "патентный статус не проверен"
+    ],
+    "sources": [
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT06842537",
+        "2025-04-30",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07940075",
+        "2026-11-16",
+        "2026-11-29T18:39:59+00:00"
+      ]
+    ],
+    "delta": {
+      "phase_up": {
+        "from": "1",
+        "to": "2"
+      },
+      "new_trials": 1,
+      "changed": true
+    },
+    "file": "out/dossiers/syh2062.md"
+  },
+  {
+    "molecule_id": "mol_8dd6cdbad80a6b10",
+    "name": "RC1416",
+    "aliases": [
+      "rc1416"
+    ],
+    "area": "Пульмонология",
+    "area_code": "respiratory",
+    "modality": "Малая молекула",
+    "max_phase": "II",
+    "score": 80.6,
+    "score_breakdown": {
+      "components": {
+        "clinical_maturity": {
+          "value": 0.78,
+          "rationale": "Максимальная фаза 2, исследований: 3",
+          "evidence": [
+            "NCT06911866",
+            "NCT07402551",
+            "NCT07403487"
+          ]
+        },
+        "evidence_quality": {
+          "value": 0.85,
+          "rationale": "рандомизация, ослепление, клинически значимая конечная точка",
+          "evidence": [
+            "NCT07403487"
+          ]
+        },
+        "differentiation": {
+          "value": 0.443,
+          "rationale": "Плотность на фазе 2 в направлении: 133; биомаркеры: не указаны; модальность: small_molecule",
+          "evidence": []
+        },
+        "competition_gap": {
+          "value": 1.0,
+          "rationale": "Молекул на той же нозологии: 1",
+          "evidence": []
+        },
+        "ru_access_gap": {
+          "value": null,
+          "rationale": "Нет данных по РФ",
+          "evidence": []
+        },
+        "manufacturability": {
+          "value": 0.9,
+          "rationale": "Химический синтез, зрелая производственная база",
+          "evidence": []
+        }
+      },
+      "weights_applied": {
+        "clinical_maturity": 0.25,
+        "evidence_quality": 0.15,
+        "differentiation": 0.15,
+        "competition_gap": 0.15,
+        "manufacturability": 0.1
+      },
+      "penalty": {
+        "factor": 1.0,
+        "reason": ""
+      },
+      "delta_boost": {
+        "points": 2.0,
+        "reason": "новая молекула в срезе"
+      },
+      "formula": "score = min(100, 100 * Σ(w_i * v_i) / Σ(w_i) * penalty + boost)"
+    },
+    "recommendation": {
+      "action": "собственная разработка",
+      "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 133; биомаркеры: не указаны; модальность: small_molecule",
+      "revision_triggers": [
+        "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
+        "публикация итоговых результатов текущей фазы",
+        "старт или остановка исследования III фазы",
+        "появление зарегистрированной альтернативы в РФ",
+        "изменение цены или доли назначений более чем на 20%",
+        "раскрытие патентного статуса и территории прав"
+      ],
+      "weakest_component": "differentiation"
+    },
+    "cohort": {
+      "definition": "Пациенты с Moderate to Severe Asthma; фаза I; набор/статус: Завершено",
+      "area": "Пульмонология",
+      "conditions": [
+        "Moderate to Severe Asthma",
+        "Moderate to Severe Chronic Obstructive Pulmonary Disease (COPD)"
+      ],
+      "biomarkers": [],
+      "line_of_therapy": []
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07403487",
+        "title": "Phase II Trial of RC1416 Injection in Asthma",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 195,
+        "countries": [
+          "China"
+        ],
+        "start_date": "2026-03-10",
+        "event_date": "2026-09-10",
+        "posted_date": "2026-02-11",
+        "source_url": "https://clinicaltrials.gov/study/NCT07403487",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "fev1",
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "RC1416 Placebo"
+        ]
+      },
+      {
+        "registry_id": "NCT07402551",
+        "title": "Phase II Study of RC1416 Injection in COPD",
+        "phase": "2",
+        "status": "RECRUITING",
+        "enrollment": 180,
+        "countries": [
+          "China"
+        ],
+        "start_date": "2026-03-06",
+        "event_date": "2026-09-08",
+        "posted_date": "2026-02-11",
+        "source_url": "https://clinicaltrials.gov/study/NCT07402551",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "fev1",
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "RC1416 Placebo"
+        ]
+      },
+      {
+        "registry_id": "NCT06911866",
+        "title": "A Phase Ib Study of RC1416 Injection",
+        "phase": "1",
+        "status": "COMPLETED",
+        "enrollment": 40,
+        "countries": [
+          "China"
+        ],
+        "start_date": "2024-10-25",
+        "event_date": "2026-01-30",
+        "posted_date": "2025-04-04",
+        "source_url": "https://clinicaltrials.gov/study/NCT06911866",
+        "retrieved_at": "2026-11-29T18:39:59+00:00",
+        "endpoints": [
+          "safety"
+        ],
+        "design_flags": {
+          "randomized": true,
+          "blinded": true,
+          "active_comparator": false,
+          "placebo_controlled": true,
+          "single_arm": false
+        },
+        "comparators": [
+          "RC1416 Placebo"
+        ]
+      }
+    ],
+    "competitors": [
+      {
+        "name": "RC1416 Placebo",
+        "mentions": 3,
+        "trials": [
+          "NCT06911866",
+          "NCT07403487",
+          "NCT07402551"
+        ]
+      }
+    ],
+    "ru_practice": {
+      "registered_alternatives": null,
+      "note": "нет данных",
+      "source": "нет выгрузки",
+      "kind": "grls_export",
+      "as_of": null,
+      "gap": true
+    },
+    "market": {
+      "ok": true,
+      "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
+      "cohort_patients": 110000,
+      "assumptions": {
+        "population_patients": 1100000,
+        "eligible_fraction": 0.1,
+        "access_rate": 0.6,
+        "share": 0.2,
+        "months": 6,
+        "packs_per_month": 1,
+        "price_per_pack_rub": 40000,
+        "launch_year": 2028
+      },
+      "scenarios": {
+        "low": {
+          "access_rate": 0.42,
+          "share": 0.1,
+          "price_per_pack_rub": 32000.0,
+          "patients_treated": 4620,
+          "packs": 27720,
+          "revenue_rub": 887040000,
+          "revenue_mln_rub": 887.0
+        },
+        "base": {
+          "access_rate": 0.6,
+          "share": 0.2,
+          "price_per_pack_rub": 40000.0,
+          "patients_treated": 13200,
+          "packs": 79200,
+          "revenue_rub": 3168000000,
+          "revenue_mln_rub": 3168.0
+        },
+        "high": {
+          "access_rate": 0.72,
+          "share": 0.3,
+          "price_per_pack_rub": 46000.0,
+          "patients_treated": 23760,
+          "packs": 142560,
+          "revenue_rub": 6557760000,
+          "revenue_mln_rub": 6557.8
+        }
+      },
+      "sensitivity": {
+        "revenue_per_1pp_share_rub": 158400000,
+        "packs_per_1pp_share": 3960
+      },
+      "notes": [
+        "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
+        "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
+        "Выручка считается как «достижимая» при указанной цене и доле назначений."
+      ]
+    },
+    "patents": {
+      "status": "нет данных",
+      "detail": "Патентный статус не загружен: требуется выгрузка Роспатент/ЕАПВ и анализ формулы. Без этого нельзя утверждать свободу операций.",
+      "gap": true
+    },
+    "data_gaps": [
+      "нет данных о зарегистрированных альтернативах в РФ",
+      "нет данных по альтернативам в РФ",
+      "патентный статус не проверен"
+    ],
+    "sources": [
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT06911866",
+        "2026-01-30",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07402551",
+        "2026-09-08",
+        "2026-11-29T18:39:59+00:00"
+      ],
+      [
+        "clinicaltrials_gov",
+        "https://clinicaltrials.gov/study/NCT07403487",
+        "2026-09-10",
+        "2026-11-29T18:39:59+00:00"
+      ]
+    ],
+    "delta": {
+      "kind": "new_molecule",
+      "vs": "2025-06-30"
+    },
+    "file": "out/dossiers/rc1416.md"
+  },
+  {
+    "molecule_id": "mol_abc781a3b78cb843",
     "name": "TL-925",
     "aliases": [
       "tl-925"
@@ -9,7 +958,7 @@
     "area_code": "ophthalmology",
     "modality": "Малая молекула",
     "max_phase": "II",
-    "score": 78.8,
+    "score": 80.0,
     "score_breakdown": {
       "components": {
         "clinical_maturity": {
@@ -29,8 +978,8 @@
           ]
         },
         "differentiation": {
-          "value": 0.454,
-          "rationale": "Плотность на фазе 2 в направлении: 53; биомаркеры: не указаны; модальность: small_molecule",
+          "value": 0.453,
+          "rationale": "Плотность на фазе 2 в направлении: 52; биомаркеры: не указаны; модальность: small_molecule",
           "evidence": []
         },
         "competition_gap": {
@@ -39,8 +988,8 @@
           "evidence": []
         },
         "ru_access_gap": {
-          "value": 0.7,
-          "rationale": "Зарегистрированных альтернатив: 2 (Ингибиторы VEGF доступны); источник: Учебные допущения кейса «Изварино Фарма» (все значения условные), статус: illustrative",
+          "value": null,
+          "rationale": "Нет данных по РФ",
           "evidence": []
         },
         "manufacturability": {
@@ -54,7 +1003,6 @@
         "evidence_quality": 0.15,
         "differentiation": 0.15,
         "competition_gap": 0.15,
-        "ru_access_gap": 0.2,
         "manufacturability": 0.1
       },
       "penalty": {
@@ -70,7 +1018,7 @@
     "recommendation": {
       "action": "собственная разработка",
       "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
-      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 53; биомаркеры: не указаны; модальность: small_molecule",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 52; биомаркеры: не указаны; модальность: small_molecule",
       "revision_triggers": [
         "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
         "публикация итоговых результатов текущей фазы",
@@ -173,12 +1121,12 @@
     ],
     "competitors": [],
     "ru_practice": {
-      "registered_alternatives": 2,
-      "note": "Ингибиторы VEGF доступны",
-      "source": "Учебные допущения кейса «Изварино Фарма» (все значения условные)",
-      "kind": "illustrative",
-      "as_of": "2026-11-01",
-      "gap": false
+      "registered_alternatives": null,
+      "note": "нет данных",
+      "source": "нет выгрузки",
+      "kind": "grls_export",
+      "as_of": null,
+      "gap": true
     },
     "market": {
       "ok": true,
@@ -239,6 +1187,8 @@
       "gap": true
     },
     "data_gaps": [
+      "нет данных о зарегистрированных альтернативах в РФ",
+      "нет данных по альтернативам в РФ",
       "патентный статус не проверен"
     ],
     "sources": [
@@ -268,7 +1218,7 @@
     "file": "out/dossiers/tl-925.md"
   },
   {
-    "molecule_id": "mol_3bc101f82d6a7f67",
+    "molecule_id": "mol_c01ccd308f62e4fe",
     "name": "RSS0393",
     "aliases": [
       "rss0393"
@@ -277,7 +1227,7 @@
     "area_code": "immunology",
     "modality": "Малая молекула",
     "max_phase": "II",
-    "score": 78.6,
+    "score": 79.7,
     "score_breakdown": {
       "components": {
         "clinical_maturity": {
@@ -298,7 +1248,7 @@
         },
         "differentiation": {
           "value": 0.437,
-          "rationale": "Плотность на фазе 2 в направлении: 190; биомаркеры: не указаны; модальность: small_molecule",
+          "rationale": "Плотность на фазе 2 в направлении: 186; биомаркеры: не указаны; модальность: small_molecule",
           "evidence": []
         },
         "competition_gap": {
@@ -307,8 +1257,8 @@
           "evidence": []
         },
         "ru_access_gap": {
-          "value": 0.7,
-          "rationale": "Зарегистрированных альтернатив: 3 (Часть терапий доступна по ОМС ограниченно); источник: Учебные допущения кейса «Изварино Фарма» (все значения условные), статус: illustrative",
+          "value": null,
+          "rationale": "Нет данных по РФ",
           "evidence": []
         },
         "manufacturability": {
@@ -322,7 +1272,6 @@
         "evidence_quality": 0.15,
         "differentiation": 0.15,
         "competition_gap": 0.15,
-        "ru_access_gap": 0.2,
         "manufacturability": 0.1
       },
       "penalty": {
@@ -338,7 +1287,7 @@
     "recommendation": {
       "action": "собственная разработка",
       "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
-      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 190; биомаркеры: не указаны; модальность: small_molecule",
+      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2 в направлении: 186; биомаркеры: не указаны; модальность: small_molecule",
       "revision_triggers": [
         "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
         "публикация итоговых результатов текущей фазы",
@@ -453,12 +1402,12 @@
       }
     ],
     "ru_practice": {
-      "registered_alternatives": 3,
-      "note": "Часть терапий доступна по ОМС ограниченно",
-      "source": "Учебные допущения кейса «Изварино Фарма» (все значения условные)",
-      "kind": "illustrative",
-      "as_of": "2026-11-01",
-      "gap": false
+      "registered_alternatives": null,
+      "note": "нет данных",
+      "source": "нет выгрузки",
+      "kind": "grls_export",
+      "as_of": null,
+      "gap": true
     },
     "market": {
       "ok": true,
@@ -519,6 +1468,8 @@
       "gap": true
     },
     "data_gaps": [
+      "нет данных о зарегистрированных альтернативах в РФ",
+      "нет данных по альтернативам в РФ",
       "патентный статус не проверен"
     ],
     "sources": [
@@ -549,243 +1500,5 @@
       "changed": true
     },
     "file": "out/dossiers/rss0393.md"
-  },
-  {
-    "molecule_id": "mol_27d08e31bd652819",
-    "name": "Andecaliximab",
-    "aliases": [
-      "andecaliximab"
-    ],
-    "area": "Опорно-двигательный аппарат",
-    "area_code": "musculoskeletal",
-    "modality": "Биопрепарат (антитело/белок)",
-    "max_phase": "II/III",
-    "score": 77.1,
-    "score_breakdown": {
-      "components": {
-        "clinical_maturity": {
-          "value": 0.89,
-          "rationale": "Максимальная фаза 2/3, исследований: 2",
-          "evidence": [
-            "NCT06508021",
-            "NCT07024407"
-          ]
-        },
-        "evidence_quality": {
-          "value": 0.7,
-          "rationale": "рандомизация, ослепление",
-          "evidence": [
-            "NCT06508021"
-          ]
-        },
-        "differentiation": {
-          "value": 0.458,
-          "rationale": "Плотность на фазе 2/3 в направлении: 20; биомаркеры: не указаны; модальность: biologic",
-          "evidence": []
-        },
-        "competition_gap": {
-          "value": 1.0,
-          "rationale": "Молекул на той же нозологии: 1",
-          "evidence": []
-        },
-        "ru_access_gap": {
-          "value": 0.7,
-          "rationale": "Зарегистрированных альтернатив: 2 (Ограниченный выбор); источник: Учебные допущения кейса «Изварино Фарма» (все значения условные), статус: illustrative",
-          "evidence": []
-        },
-        "manufacturability": {
-          "value": 0.65,
-          "rationale": "Требуется биофарма-площадка и аналитическое сопровождение",
-          "evidence": []
-        }
-      },
-      "weights_applied": {
-        "clinical_maturity": 0.25,
-        "evidence_quality": 0.15,
-        "differentiation": 0.15,
-        "competition_gap": 0.15,
-        "ru_access_gap": 0.2,
-        "manufacturability": 0.1
-      },
-      "penalty": {
-        "factor": 1.0,
-        "reason": ""
-      },
-      "delta_boost": {
-        "points": 2.0,
-        "reason": "новая молекула в срезе"
-      },
-      "formula": "score = min(100, 100 * Σ(w_i * v_i) / Σ(w_i) * penalty + boost)"
-    },
-    "recommendation": {
-      "action": "собственная разработка",
-      "rationale": "высокий балл при умеренной конкуренции и дефиците терапии в РФ",
-      "main_risk": "высокая плотность конкурентов и отсутствие биомаркерной определённости. Плотность на фазе 2/3 в направлении: 20; биомаркеры: не указаны; модальность: biologic",
-      "revision_triggers": [
-        "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве",
-        "публикация итоговых результатов текущей фазы",
-        "старт или остановка исследования III фазы",
-        "появление зарегистрированной альтернативы в РФ",
-        "изменение цены или доли назначений более чем на 20%",
-        "раскрытие патентного статуса и территории прав"
-      ],
-      "weakest_component": "differentiation"
-    },
-    "cohort": {
-      "definition": "Пациенты с Fibrodysplasia Ossificans Progressiva; фаза II/III; набор/статус: Идёт, набор закрыт",
-      "area": "Опорно-двигательный аппарат",
-      "conditions": [
-        "Fibrodysplasia Ossificans Progressiva",
-        "Heterotopic Ossification (HO)"
-      ],
-      "biomarkers": [
-        "EGFR"
-      ],
-      "line_of_therapy": []
-    },
-    "trials": [
-      {
-        "registry_id": "NCT06508021",
-        "title": "A Study of Andecaliximab in Participants With Fibrodysplasia Ossificans Progressiva (FOP)",
-        "phase": "2/3",
-        "status": "ACTIVE_NOT_RECRUITING",
-        "enrollment": 92,
-        "countries": [
-          "United States"
-        ],
-        "start_date": "2024-10-25",
-        "event_date": "2026-11-05",
-        "posted_date": "2024-07-18",
-        "source_url": "https://clinicaltrials.gov/study/NCT06508021",
-        "retrieved_at": "2026-11-29T18:39:59+00:00",
-        "endpoints": [
-          "biomarker_change",
-          "safety"
-        ],
-        "design_flags": {
-          "randomized": true,
-          "blinded": true,
-          "active_comparator": false,
-          "placebo_controlled": true,
-          "single_arm": false
-        },
-        "comparators": []
-      },
-      {
-        "registry_id": "NCT07024407",
-        "title": "A Study of Andecaliximab in People With Spinal Cord Injury at Risk for Bone Growth Outside of the Normal Skeleton.",
-        "phase": "1/2",
-        "status": "ACTIVE_NOT_RECRUITING",
-        "enrollment": 10,
-        "countries": [
-          "United States"
-        ],
-        "start_date": "2025-05-14",
-        "event_date": "2026-11-05",
-        "posted_date": "2025-06-17",
-        "source_url": "https://clinicaltrials.gov/study/NCT07024407",
-        "retrieved_at": "2026-11-29T18:39:59+00:00",
-        "endpoints": [
-          "safety"
-        ],
-        "design_flags": {
-          "randomized": false,
-          "blinded": false,
-          "active_comparator": false,
-          "placebo_controlled": false,
-          "single_arm": false
-        },
-        "comparators": []
-      }
-    ],
-    "competitors": [],
-    "ru_practice": {
-      "registered_alternatives": 2,
-      "note": "Ограниченный выбор",
-      "source": "Учебные допущения кейса «Изварино Фарма» (все значения условные)",
-      "kind": "illustrative",
-      "as_of": "2026-11-01",
-      "gap": false
-    },
-    "market": {
-      "ok": true,
-      "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
-      "cohort_patients": 81000,
-      "assumptions": {
-        "population_patients": 900000,
-        "eligible_fraction": 0.09,
-        "access_rate": 0.6,
-        "share": 0.2,
-        "months": 6,
-        "packs_per_month": 1,
-        "price_per_pack_rub": 40000,
-        "launch_year": 2028
-      },
-      "scenarios": {
-        "low": {
-          "access_rate": 0.42,
-          "share": 0.1,
-          "price_per_pack_rub": 32000.0,
-          "patients_treated": 3402,
-          "packs": 20412,
-          "revenue_rub": 653184000,
-          "revenue_mln_rub": 653.2
-        },
-        "base": {
-          "access_rate": 0.6,
-          "share": 0.2,
-          "price_per_pack_rub": 40000.0,
-          "patients_treated": 9720,
-          "packs": 58320,
-          "revenue_rub": 2332800000,
-          "revenue_mln_rub": 2332.8
-        },
-        "high": {
-          "access_rate": 0.72,
-          "share": 0.3,
-          "price_per_pack_rub": 46000.0,
-          "patients_treated": 17496,
-          "packs": 104976,
-          "revenue_rub": 4828896000,
-          "revenue_mln_rub": 4828.9
-        }
-      },
-      "sensitivity": {
-        "revenue_per_1pp_share_rub": 116640000,
-        "packs_per_1pp_share": 2916
-      },
-      "notes": [
-        "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
-        "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
-        "Выручка считается как «достижимая» при указанной цене и доле назначений."
-      ]
-    },
-    "patents": {
-      "status": "нет данных",
-      "detail": "Патентный статус не загружен: требуется выгрузка Роспатент/ЕАПВ и анализ формулы. Без этого нельзя утверждать свободу операций.",
-      "gap": true
-    },
-    "data_gaps": [
-      "патентный статус не проверен"
-    ],
-    "sources": [
-      [
-        "clinicaltrials_gov",
-        "https://clinicaltrials.gov/study/NCT06508021",
-        "2026-11-05",
-        "2026-11-29T18:39:59+00:00"
-      ],
-      [
-        "clinicaltrials_gov",
-        "https://clinicaltrials.gov/study/NCT07024407",
-        "2026-11-05",
-        "2026-11-29T18:39:59+00:00"
-      ]
-    ],
-    "delta": {
-      "kind": "new_molecule",
-      "vs": "2025-06-30"
-    },
-    "file": "out/dossiers/andecaliximab.md"
   }
 ]

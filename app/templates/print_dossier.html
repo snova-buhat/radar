@@ -1,1 +1,10 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Досье · {{ dossier.name }}</title><link rel="stylesheet" href="/static/app.css"></head><body class="print-page"><header><h1>Досье кандидата · {{ dossier.name }}</h1><p>{{ dossier.molecule_id }} · срез {{ slice_date or 'неизвестен' }} · сформировано {{ generated_at or '—' }}</p></header>{% include "partials/dossier_report.html" %}<p class="print-hint">Для сохранения в PDF выберите в браузере «Печать» → «Сохранить как PDF».</p></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Карточка · {{ dossier.name }}</title><link rel="stylesheet" href="/static/app.css"><style>
+  body{background:#fff;color:#28251d;font:12px Arial,sans-serif;margin:0}
+  .print-page{max-width:190mm;margin:0 auto;padding:8mm 6mm}
+  .print-hint{color:#8a6874;font-size:10px;margin-top:6mm}
+  @page{size:A4 portrait;margin:12mm}
+  @media print{.print-hint{display:none}.drug-card{box-shadow:none;border:0}}
+</style></head><body class="print-page">
+{% include "partials/card.html" %}
+<p class="print-hint">Сохранение: «Печать» → «Сохранить как PDF». Прямая ссылка на PDF — /exports/dossier/{{ dossier.molecule_id }}.pdf</p>
+</body></html>

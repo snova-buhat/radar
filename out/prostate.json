@@ -1,0 +1,1609 @@
+{
+  "module": "prostate",
+  "generated_at": "2026-12-03T17:28:36+00:00",
+  "candidate": {
+    "inn": "олапариб",
+    "brand_ru": "Линпарза",
+    "mechanism": "ингибитор PARP",
+    "registration": {
+      "regimen": "Олапариб моно и +абиратерон+преднизолон",
+      "product": "Линпарза; ЛП-№(003926)-(РГ-RU), 07.12.2023",
+      "indication": "Моно: HRR-mut мКРРПЖ после новых гормональных препаратов. Комбинация: взрослые с мКРРПЖ",
+      "verification_level": "Прочитан первичный ЛВ AstraZeneca, стр.2–3 [R11]",
+      "grls_status": "не сверен",
+      "sources": [
+        "https://astrazeneca.ru/api/media/%D0%9B%D0%98%D0%9D%D0%9F%D0%90%D0%A0%D0%97%D0%90_%D1%82%D0%B0%D0%B1%D0%BB%D0%B5%D1%82%D0%BA%D0%B8_%D0%9B%D0%92_07.12.2023.pdf"
+      ],
+      "check_date": null
+    }
+  },
+  "scenarios": [
+    {
+      "key": "monotherapy_hrr",
+      "label": "Монотерапия: BRCA/HRR после ARPI",
+      "trial_id": "KI-16",
+      "trial_name": "PROfound cohort A",
+      "phase": "III",
+      "population": "После прогрессирования на абиратероне/энзалутамиде; BRCA1/2 или ATM",
+      "n": 245,
+      "regimen": "Олапариб",
+      "comparator": "Энзалутамид или абиратерон + преднизон по выбору врача",
+      "with_partner": false,
+      "pfs_months": {
+        "new": 7.4,
+        "comparator": 3.6
+      },
+      "hr": 0.34,
+      "os_text": "19,1 против 14,7 мес; HR 0,69 (95% ДИ 0,50–0,97), финальная OS",
+      "orr_text": "33% (28/84) против 2% (1/43), cohort A с измеримыми очагами",
+      "safety_text": "Во всей популяции исследования НЯ степени ≥3 51% против 38%; анемия степени ≥3 21% против 5%, первичный срез",
+      "context": "Всего в исследовании N=387; эффективность здесь cohort A, безопасность всей популяции. Польза не одинакова для BRCA2 и ATM. Контроль — повторный ARPI, не кабазитаксел.",
+      "sources": [
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa1911440",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa2022485"
+      ],
+      "cohort_scenario": "monotherapy_hrr",
+      "positioning": "Узкая биомаркерная ниша: BRCA1/2 или ATM, прогрессия на абиратероне/энзалутамиде. Высокая неудовлетворённая потребность, но малый годовой поток пациентов.",
+      "decision": {
+        "action": "наблюдать",
+        "rationale": "Ниша мала по объёму, но служит якорем доказательств для HRR-направления.",
+        "alternative": "лицензирование при подтверждении прав и расширении показания",
+        "main_risk": "Когорта в РФ — десятки пациентов в год; эффект различается для BRCA2 и ATM.",
+        "triggers": [
+          "расширение показания за пределы BRCA/HRR",
+          "подтверждение патентного статуса и территории",
+          "появление данных по комбинациям у конкурентов"
+        ]
+      },
+      "warning": null,
+      "economics": {
+        "ok": true,
+        "regimen": {
+          "tablets_per_month": 120,
+          "packs_per_month": 2.143,
+          "drug_monthly_rub": 535714,
+          "partner_monthly_rub": 0,
+          "monitoring_monthly_rub": 15000,
+          "total_monthly_rub": 550714,
+          "total_annual_rub": 6608571
+        },
+        "comparator_monthly_rub": 165000,
+        "horizon_months": 24.0,
+        "pfs_months": {
+          "new": 7.4,
+          "comparator": 3.6
+        },
+        "same_horizon": {
+          "treatment_months": {
+            "new": 7.4,
+            "comparator": 3.6
+          },
+          "cost_rub": {
+            "new": 4075284,
+            "comparator": 594000
+          },
+          "effect_years": {
+            "new": 0.617,
+            "comparator": 0.3
+          }
+        },
+        "cer_rub_per_pfs_year": {
+          "new": 6608568,
+          "comparator": 1980000
+        },
+        "incremental": {
+          "cost_rub": 3481284,
+          "effect_years": 0.317,
+          "icer_rub_per_pfs_year": 10993527
+        },
+        "qaly": {
+          "new": 1.3233,
+          "comparator": 1.26,
+          "delta": 0.063,
+          "icur_rub_per_qaly": 54996581
+        },
+        "budget": {
+          "cohort_patients": 29,
+          "substitution_share": 0.2,
+          "patients_on_new": 6,
+          "impact_rub": 20400322
+        },
+        "ltv_rub_per_patient": 4075284,
+        "formula": "regimen = packs/мес × цена + партнёр + мониторинг; CER = затраты / годы rPFS; ICER = Δзатраты / Δэффект; budget = пациенты × доля замещения × Δзатраты",
+        "caveats": [
+          "Медиана rPFS не равна ожидаемым годам жизни; для QALY нужна модель состояний.",
+          "CER/ICER выражены в ₽ за год rPFS, а не за QALY.",
+          "Цены и часть допущений демонстрационные — заменить выгрузкой ЕИС/ЖНВЛП.",
+          "Горизонт 24 месяца учебный; при другом горизонте вывод ICER может измениться."
+        ]
+      },
+      "patients_per_year": {
+        "base": 29.3,
+        "low": 1.8,
+        "high": 213.9
+      }
+    },
+    {
+      "key": "combination_1l",
+      "label": "Комбинация: 1-я линия mCRPC",
+      "trial_id": "KI-17",
+      "trial_name": "PROpel",
+      "phase": "III",
+      "population": "Первая линия mCRPC, без отбора по HRR",
+      "n": 796,
+      "regimen": "Олапариб + абиратерон + преднизон",
+      "comparator": "Плацебо + абиратерон + преднизон",
+      "with_partner": true,
+      "pfs_months": {
+        "new": 24.8,
+        "comparator": 16.6
+      },
+      "hr": 0.66,
+      "os_text": "42,1 против 34,7 мес; HR 0,81 (95% ДИ 0,67–1,00), p=0,054; статистически значимого OS в ITT нет",
+      "orr_text": "58,4% vs 48,1%; объективный ответ в подгруппе пациентов с измеримыми очагами общей, не отобранной по HRR популяции. Подтверждено специальной публикацией анализа ответа 2025 (exploratory endpoint).",
+      "safety_text": "Анемия степени 3–4 16% против 3%, финальный анализ",
+      "context": "Положительная rPFS не делает итоговый OS значимым. Подгруппы BRCA и регуляторное показание хранить отдельно; не расширять автоматически на HRR-wild type. ORR — исследовательский исход; данные биомаркерных подгрупп не имеют достаточной мощности для формального сравнения. PR из проверенного первичного источника отдельно не извлечён.",
+      "sources": [
+        "https://evidence.nejm.org/doi/full/10.1056/EVIDoa2200043",
+        "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+        "https://pubmed.ncbi.nlm.nih.gov/41193272/",
+        "https://doi.org/10.1016/j.euo.2025.10.010"
+      ],
+      "cohort_scenario": "combination_1l",
+      "positioning": "Широкая когорта 1-й линии mCRPC без отбора по HRR. Коммерчески значимый объём, но конкуренция с комбинациями нирапариба и талазопариба и незначимый OS в ITT.",
+      "decision": {
+        "action": "лицензирование",
+        "rationale": "Широкая когорта и положительный rPFS; вход возможен через сделку.",
+        "alternative": "производство после подтверждения патентного статуса и истечения прав",
+        "main_risk": "OS в ITT статистически не значим; конкуренты уже имеют комбинации с ARPI.",
+        "triggers": [
+          "подтверждение или опровержение влияния на OS",
+          "изменение регуляторного показания в РФ",
+          "истечение патентной защиты и появление дженериков",
+          "цена и доля замещения в бюджете"
+        ]
+      },
+      "warning": null,
+      "economics": {
+        "ok": true,
+        "regimen": {
+          "tablets_per_month": 120,
+          "packs_per_month": 2.143,
+          "drug_monthly_rub": 535714,
+          "partner_monthly_rub": 30000,
+          "monitoring_monthly_rub": 15000,
+          "total_monthly_rub": 580714,
+          "total_annual_rub": 6968571
+        },
+        "comparator_monthly_rub": 45000,
+        "horizon_months": 24.0,
+        "pfs_months": {
+          "new": 24.8,
+          "comparator": 16.6
+        },
+        "same_horizon": {
+          "treatment_months": {
+            "new": 24.0,
+            "comparator": 16.6
+          },
+          "cost_rub": {
+            "new": 13937136,
+            "comparator": 747000
+          },
+          "effect_years": {
+            "new": 2.0,
+            "comparator": 1.383
+          }
+        },
+        "cer_rub_per_pfs_year": {
+          "new": 6968568,
+          "comparator": 540000
+        },
+        "incremental": {
+          "cost_rub": 13190136,
+          "effect_years": 0.617,
+          "icer_rub_per_pfs_year": 21389410
+        },
+        "qaly": {
+          "new": 1.6,
+          "comparator": 1.4767,
+          "delta": 0.123,
+          "icur_rub_per_qaly": 106975961
+        },
+        "budget": {
+          "cohort_patients": 1355,
+          "substitution_share": 0.2,
+          "patients_on_new": 271,
+          "impact_rub": 3573999251
+        },
+        "ltv_rub_per_patient": 13937136,
+        "formula": "regimen = packs/мес × цена + партнёр + мониторинг; CER = затраты / годы rPFS; ICER = Δзатраты / Δэффект; budget = пациенты × доля замещения × Δзатраты",
+        "caveats": [
+          "Медиана rPFS не равна ожидаемым годам жизни; для QALY нужна модель состояний.",
+          "CER/ICER выражены в ₽ за год rPFS, а не за QALY.",
+          "Цены и часть допущений демонстрационные — заменить выгрузкой ЕИС/ЖНВЛП.",
+          "Горизонт 24 месяца учебный; при другом горизонте вывод ICER может измениться."
+        ]
+      },
+      "patients_per_year": {
+        "base": 1354.8,
+        "low": 326.0,
+        "high": 3564.4
+      }
+    }
+  ],
+  "cohort": {
+    "ok": true,
+    "method": "Годовой поток: новые случаи × доли отбора. Контингент на учёте не используется.",
+    "scenarios": {
+      "monotherapy_hrr": {
+        "label": "Монотерапия: BRCA/HRR после ARPI",
+        "trial": "KI-16",
+        "note": "PROfound cohort A: BRCA1/2 или ATM, прогрессия на абиратероне/энзалутамиде.",
+        "funnel": [
+          {
+            "key": "incidence_2024",
+            "label": "Новые случаи РПЖ за 2024 год",
+            "factor": 59405.0,
+            "patients": 59405.0,
+            "kind": "data"
+          },
+          {
+            "key": "share_stage_iv",
+            "label": "Доля IV стадии при диагностике",
+            "factor": 0.181,
+            "patients": 10752.3,
+            "kind": "data"
+          },
+          {
+            "key": "m1_share_of_iv",
+            "label": "Доля M1 внутри IV стадии",
+            "factor": 0.6,
+            "patients": 6451.4,
+            "kind": "assumption"
+          },
+          {
+            "key": "mcrpc_share_of_m1",
+            "label": "Доля M1, доходящих до mCRPC за горизонт",
+            "factor": 0.5,
+            "patients": 3225.7,
+            "kind": "assumption"
+          },
+          {
+            "key": "post_arpi_share",
+            "label": "Доля mCRPC после нового гормонального препарата",
+            "factor": 0.6,
+            "patients": 1935.4,
+            "kind": "assumption"
+          },
+          {
+            "key": "hrr_tested_share",
+            "label": "Доля прошедших тестирование HRR/BRCA",
+            "factor": 0.3,
+            "patients": 580.6,
+            "kind": "assumption"
+          },
+          {
+            "key": "brca_share",
+            "label": "Доля BRCA1/2 среди протестированных",
+            "factor": 0.12,
+            "patients": 69.7,
+            "kind": "assumption"
+          },
+          {
+            "key": "eligible_share",
+            "label": "Доля соответствующих критериям и инструкции",
+            "factor": 0.7,
+            "patients": 48.8,
+            "kind": "assumption"
+          },
+          {
+            "key": "access_share",
+            "label": "Доля с реальным доступом к терапии",
+            "factor": 0.6,
+            "patients": 29.3,
+            "kind": "assumption"
+          }
+        ],
+        "patients_per_year": {
+          "base": 29.3,
+          "low": 1.8,
+          "high": 213.9
+        },
+        "band": 212.1
+      },
+      "combination_1l": {
+        "label": "Комбинация: 1-я линия mCRPC без отбора",
+        "trial": "KI-17",
+        "note": "PROpel: олапариб + абиратерон + преднизон в 1-й линии mCRPC, без отбора по HRR.",
+        "funnel": [
+          {
+            "key": "incidence_2024",
+            "label": "Новые случаи РПЖ за 2024 год",
+            "factor": 59405.0,
+            "patients": 59405.0,
+            "kind": "data"
+          },
+          {
+            "key": "share_stage_iv",
+            "label": "Доля IV стадии при диагностике",
+            "factor": 0.181,
+            "patients": 10752.3,
+            "kind": "data"
+          },
+          {
+            "key": "m1_share_of_iv",
+            "label": "Доля M1 внутри IV стадии",
+            "factor": 0.6,
+            "patients": 6451.4,
+            "kind": "assumption"
+          },
+          {
+            "key": "mcrpc_share_of_m1",
+            "label": "Доля M1, доходящих до mCRPC за горизонт",
+            "factor": 0.5,
+            "patients": 3225.7,
+            "kind": "assumption"
+          },
+          {
+            "key": "eligible_share",
+            "label": "Доля соответствующих критериям и инструкции",
+            "factor": 0.7,
+            "patients": 2258.0,
+            "kind": "assumption"
+          },
+          {
+            "key": "access_share",
+            "label": "Доля с реальным доступом к терапии",
+            "factor": 0.6,
+            "patients": 1354.8,
+            "kind": "assumption"
+          }
+        ],
+        "patients_per_year": {
+          "base": 1354.8,
+          "low": 326.0,
+          "high": 3564.4
+        },
+        "band": 3238.4
+      }
+    },
+    "warnings": [
+      "IV стадия не равна M1: раздельного учёта IVA/IVB в источнике нет.",
+      "Пациенты без результата HRR-теста не равны пациентам без мутации.",
+      "Численность mCRPC в РФ в публичной статистике отсутствует — это модельная оценка.",
+      "Для бюджета нужен региональный разрез и календарный профиль старта."
+    ],
+    "sources": [
+      {
+        "label": "Каприн А.Д. и соавт. Онкопомощь в России за 2024 год",
+        "url": "https://glavonco.ru/upload/onco2024.pdf",
+        "page": "142, 144"
+      }
+    ]
+  },
+  "assumptions": {
+    "cohort": [
+      {
+        "key": "incidence_2024",
+        "label": "Новые случаи РПЖ за 2024 год",
+        "value": 59405,
+        "low": 59405,
+        "high": 59405,
+        "kind": "data",
+        "unit": "пациенты/год",
+        "source": "Каприн А.Д. и соавт. Онкопомощь в России за 2024 год, с. 142",
+        "note": "Впервые взяты на учёт. Это поток за год, а не контингент."
+      },
+      {
+        "key": "share_stage_iv",
+        "label": "Доля IV стадии при диагностике",
+        "value": 0.181,
+        "low": 0.181,
+        "high": 0.181,
+        "kind": "data",
+        "unit": "доля",
+        "source": "Каприн А.Д. и соавт. Онкопомощь в России за 2024 год, с. 144",
+        "note": "IV стадия не тождественна M1: IVA включает N1M0, IVB — M1."
+      },
+      {
+        "key": "m1_share_of_iv",
+        "label": "Доля M1 внутри IV стадии",
+        "value": 0.6,
+        "low": 0.45,
+        "high": 0.75,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка: раздельного учёта IVA/IVB в публикации нет",
+        "note": "Требует проверки по региональным регистрам или первичным документам."
+      },
+      {
+        "key": "mcrpc_share_of_m1",
+        "label": "Доля M1, доходящих до mCRPC за горизонт",
+        "value": 0.5,
+        "low": 0.35,
+        "high": 0.65,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка на горизонте 2–3 лет",
+        "note": "Зависит от линии АДТ/ARPI и интенсивности наблюдения."
+      },
+      {
+        "key": "post_arpi_share",
+        "label": "Доля mCRPC после нового гормонального препарата",
+        "value": 0.6,
+        "low": 0.45,
+        "high": 0.75,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка практики назначения ARPI в РФ",
+        "note": "Для монотерапии олапарибом показание требует предшествующего ARPI."
+      },
+      {
+        "key": "hrr_tested_share",
+        "label": "Доля прошедших тестирование HRR/BRCA",
+        "value": 0.3,
+        "low": 0.15,
+        "high": 0.5,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка доступности молекулярного тестирования",
+        "note": "Пациенты без результата теста — отдельная неопределённость, а не «нет мутации»."
+      },
+      {
+        "key": "brca_share",
+        "label": "Доля BRCA1/2 среди протестированных",
+        "value": 0.12,
+        "low": 0.08,
+        "high": 0.16,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Ориентир по литературе для mCRPC; требует локальной валидации",
+        "note": "BRCA2 и ATM дают разную величину эффекта — не усреднять вслепую."
+      },
+      {
+        "key": "eligible_share",
+        "label": "Доля соответствующих критериям и инструкции",
+        "value": 0.7,
+        "low": 0.55,
+        "high": 0.85,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка по критериям включения и функциональному статусу",
+        "note": "Проверять по актуальной инструкции и критериям КИ."
+      },
+      {
+        "key": "access_share",
+        "label": "Доля с реальным доступом к терапии",
+        "value": 0.6,
+        "low": 0.35,
+        "high": 0.8,
+        "kind": "assumption",
+        "unit": "доля",
+        "source": "Оценка финансирования и логистики",
+        "note": "Отличается по регионам; для бюджета нужен региональный разрез."
+      }
+    ],
+    "economics": [
+      {
+        "key": "dose_mg_per_day",
+        "label": "Суточная доза олапариба, мг",
+        "value": 600,
+        "kind": "data",
+        "source": "300 мг два раза в сутки (инструкция Линпарза)",
+        "unit": ""
+      },
+      {
+        "key": "tablet_mg",
+        "label": "Дозировка таблетки, мг",
+        "value": 150,
+        "kind": "data",
+        "source": "таблетки 100/150 мг; расчёт для 150 мг",
+        "unit": ""
+      },
+      {
+        "key": "tablets_per_pack",
+        "label": "Таблеток в упаковке",
+        "value": 56,
+        "kind": "assumption",
+        "source": "демонстрационная фасовка; проверить по ГРЛС/ЕИС",
+        "unit": ""
+      },
+      {
+        "key": "price_per_pack_rub",
+        "label": "Цена упаковки, ₽",
+        "value": 250000,
+        "kind": "assumption",
+        "source": "демонстрационная цена; заменить ценой ЕИС/ЖНВЛП",
+        "unit": "₽"
+      },
+      {
+        "key": "days_per_month",
+        "label": "Дней в месяце",
+        "value": 30,
+        "kind": "assumption",
+        "source": "условно",
+        "unit": ""
+      },
+      {
+        "key": "comparator_monthly_rub",
+        "label": "Стоимость сравнения в месяц, ₽",
+        "value": 150000,
+        "kind": "assumption",
+        "source": "смена ARPI; демонстрационная цена",
+        "unit": "₽/мес"
+      },
+      {
+        "key": "partner_monthly_rub",
+        "label": "Партнёр схемы (абиратерон+преднизон), ₽/мес",
+        "value": 30000,
+        "kind": "assumption",
+        "source": "демонстрационная цена",
+        "unit": "₽/мес"
+      },
+      {
+        "key": "monitoring_monthly_rub",
+        "label": "Введение и мониторинг, ₽/мес",
+        "value": 15000,
+        "kind": "assumption",
+        "source": "оценка; заменить тарифами ОМС/ВМП",
+        "unit": "₽/мес"
+      },
+      {
+        "key": "horizon_months",
+        "label": "Общий горизонт модели, мес",
+        "value": 24,
+        "kind": "assumption",
+        "source": "учебный горизонт; для решения нужен клинический обоснованный",
+        "unit": ""
+      },
+      {
+        "key": "substitution_share",
+        "label": "Доля замещения сравнения кандидатом",
+        "value": 0.2,
+        "kind": "assumption",
+        "source": "сценарий внедрения",
+        "unit": ""
+      },
+      {
+        "key": "util_pfs",
+        "label": "Utility без прогрессирования",
+        "value": 0.8,
+        "kind": "assumption",
+        "source": "учебное значение",
+        "unit": ""
+      },
+      {
+        "key": "util_post",
+        "label": "Utility после прогрессирования",
+        "value": 0.6,
+        "kind": "assumption",
+        "source": "учебное значение",
+        "unit": ""
+      },
+      {
+        "key": "ae_disutility",
+        "label": "Потери QALY из-за НЯ",
+        "value": 0.0,
+        "kind": "assumption",
+        "source": "не оценено",
+        "unit": ""
+      }
+    ]
+  },
+  "registry": {
+    "meta": {
+      "source_file": "Prostate_Cancer_Trial_Registry.xlsx",
+      "sha256": "f0276d29d45e2f19",
+      "imported_at": "2026-12-03T17:28:36+00:00",
+      "version": "21.11.2026",
+      "counts": {
+        "trials": 35,
+        "drugs": 28,
+        "registration": 17,
+        "criteria": 20,
+        "rf_stats": 13
+      },
+      "warnings": []
+    },
+    "trials": [
+      {
+        "id": "KI-09",
+        "name": "COU-AA-301",
+        "phase": "III",
+        "population": "mCRPC после доцетаксела",
+        "n": 1195,
+        "regimen": "Абиратерон + преднизон",
+        "comparator": "Плацебо + преднизон",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "5,6 против 3,6 мес; HR 0,66 (95% ДИ 0,58–0,76)",
+        "os": "15,8 против 11,2 мес; HR 0,74 (95% ДИ 0,64–0,86)",
+        "orr": "14,0% (95% ДИ 10,8–17,9) vs 2,8% (0,9–6,3); измеримые очаги исходно, N=392 vs 181; модифицированный RECIST; первичный анализ 2011. Не PSA-ответ.",
+        "safety": "Усталость степени 3–4 9% против 10%; анемия 8% против 8%",
+        "sources": [
+          "https://orca.cardiff.ac.uk/id/eprint/41330/",
+          "https://doi.org/10.1016/S1470-2045(12)70379-0",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa1014618",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2011/202379Orig1s000StatR.pdf",
+          "https://www.nice.org.uk/guidance/ta259/documents/prostate-cancer-metastatic-castration-resistant-abiraterone-following-cytoxic-therapy-manufacturers-submission2"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-10",
+        "name": "COU-AA-302",
+        "phase": "III",
+        "population": "mCRPC без предшествующей химиотерапии, отсутствующие/минимальные симптомы",
+        "n": 1088,
+        "regimen": "Абиратерон + преднизон",
+        "comparator": "Плацебо + преднизон",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "16,5 против 8,3 мес; HR 0,53 (95% ДИ 0,45–0,62), обновлённый анализ",
+        "os": "34,7 против 30,3 мес; HR 0,81 (95% ДИ 0,70–0,93), финальный 2015",
+        "orr": "36% vs 16% у пациентов с измеримой болезнью исходно; RECIST, целевой лимфоузел ≥2 см; p<0,0001. Источник: EMA SmPC, раздел Study 302.",
+        "safety": "Лабораторное повышение АЛТ степени 3–4 6,1% против 0,7%; анализ безопасности по инструкции, N=542/540",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/25601341/",
+          "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=49809a29-6558-43a3-a347-5027de44aa41&type=display",
+          "https://pubmed.ncbi.nlm.nih.gov/23228172/",
+          "https://www.ema.europa.eu/en/documents/product-information/zytiga-epar-product-information_en.pdf"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-11",
+        "name": "AFFIRM",
+        "phase": "III",
+        "population": "mCRPC после химиотерапии доцетакселом",
+        "n": 1199,
+        "regimen": "Энзалутамид",
+        "comparator": "Плацебо",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "8,3 против 2,9 мес; HR 0,40",
+        "os": "18,4 против 13,6 мес; HR 0,63 (95% ДИ 0,53–0,75)",
+        "orr": "Мягкотканный объективный ответ 29% против 4%; измеримая популяция",
+        "safety": "Судороги у 5 пациентов (0,6%) группы энзалутамида; частоты у контроля извлечь из полной таблицы",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/22894553/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa1207506"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-12",
+        "name": "PREVAIL",
+        "phase": "III",
+        "population": "mCRPC до химиотерапии, без симптомов/малосимптомный",
+        "n": 1717,
+        "regimen": "Энзалутамид",
+        "comparator": "Плацебо",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "12-месячная rPFS 65% против 14%; HR 0,19 (95% ДИ 0,15–0,23)",
+        "os": "Первичный анализ: HR 0,71 (95% ДИ 0,60–0,84)",
+        "orr": "58,8% против 5,0% при измеримой мягкотканной болезни",
+        "safety": "НЯ степени ≥3 43% против 37% в первичной публикации",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/24881730/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa1405095",
+          "https://www.medicines.org.uk/emc/product/10318/smpc"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-13",
+        "name": "TAX 327",
+        "phase": "III",
+        "population": "Метастатический гормонорефрактерный РПЖ; историческая терминология mCRPC",
+        "n": 1006,
+        "regimen": "Доцетаксел каждые 3 недели + преднизон",
+        "comparator": "Митоксантрон + преднизон; третья группа доцетаксела еженедельно",
+        "endpoint_type": "PFS не извлечена",
+        "endpoint_result": "Не извлечено из проверенного источника; не означает отсутствие эффекта или публикации",
+        "os": "18,9 против 16,5 мес; HR 0,76 (95% ДИ 0,62–0,94); еженедельный доцетаксел 17,4 мес",
+        "orr": "Не извлечено из проверенного источника; не означает отсутствие эффекта или публикации",
+        "safety": "Нейтропения степени 3–4 32% против 22%; регуляторный разбор TAX 327",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/15470213/",
+          "https://pubmed.ncbi.nlm.nih.gov/15623588/",
+          "https://aacrjournals.org/clincancerres/article/10/24/8147/168651/Approval-SummaryDocetaxel-in-Combination-with"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-14",
+        "name": "TROPIC",
+        "phase": "III",
+        "population": "mCRPC после прогрессирования на доцетакселе",
+        "n": 755,
+        "regimen": "Кабазитаксел 25 мг/м² + преднизон",
+        "comparator": "Митоксантрон + преднизон",
+        "endpoint_type": "Композитная PFS",
+        "endpoint_result": "2,8 против 1,4 мес; HR 0,74 (95% ДИ 0,64–0,86)",
+        "os": "15,1 против 12,7 мес; HR 0,70 (95% ДИ 0,59–0,83)",
+        "orr": "Ответ опухоли по оценке исследователя 14,4% против 4,4%",
+        "safety": "Нейтропения степени ≥3 82% против 58%; фебрильная нейтропения 8% против 1%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/20888992/",
+          "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa&type=display"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-15",
+        "name": "CARD",
+        "phase": "III",
+        "population": "mCRPC после доцетаксела и одного ARPI; прогрессирование в течение 12 мес на ARPI",
+        "n": 255,
+        "regimen": "Кабазитаксел + преднизон + G-CSF",
+        "comparator": "Смена на другой ARPI: абиратерон или энзалутамид",
+        "endpoint_type": "rPFS; отдельно композитная PFS",
+        "endpoint_result": "rPFS 8,0 против 3,7 мес; HR 0,54 (95% ДИ 0,40–0,73). Композитная PFS 4,4 против 2,7 мес; HR 0,52",
+        "os": "13,6 против 11,0 мес; HR 0,64 (95% ДИ 0,46–0,89)",
+        "orr": "Ответ опухоли 36,5% против 11,5%; измеримая популяция",
+        "safety": "НЯ степени ≥3 56,3% против 52,4%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/31566937/"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-16",
+        "name": "PROfound cohort A",
+        "phase": "III",
+        "population": "После прогрессирования на абиратероне/энзалутамиде; BRCA1/2 или ATM",
+        "n": 245,
+        "regimen": "Олапариб",
+        "comparator": "Энзалутамид или абиратерон + преднизон по выбору врача",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "7,4 против 3,6 мес; HR 0,34 (95% ДИ 0,25–0,47)",
+        "os": "19,1 против 14,7 мес; HR 0,69 (95% ДИ 0,50–0,97), финальная OS",
+        "orr": "33% (28/84) против 2% (1/43), cohort A с измеримыми очагами",
+        "safety": "Во всей популяции исследования НЯ степени ≥3 51% против 38%; анемия степени ≥3 21% против 5%, первичный срез",
+        "sources": [
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa1911440",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2022485"
+        ],
+        "is_candidate": true
+      },
+      {
+        "id": "KI-17",
+        "name": "PROpel",
+        "phase": "III",
+        "population": "Первая линия mCRPC, без отбора по HRR",
+        "n": 796,
+        "regimen": "Олапариб + абиратерон + преднизон",
+        "comparator": "Плацебо + абиратерон + преднизон",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "24,8 против 16,6 мес; HR 0,66 (95% ДИ 0,54–0,81), первичный анализ",
+        "os": "42,1 против 34,7 мес; HR 0,81 (95% ДИ 0,67–1,00), p=0,054; статистически значимого OS в ITT нет",
+        "orr": "58,4% vs 48,1%; объективный ответ в подгруппе пациентов с измеримыми очагами общей, не отобранной по HRR популяции. Подтверждено специальной публикацией анализа ответа 2025 (exploratory endpoint).",
+        "safety": "Анемия степени 3–4 16% против 3%, финальный анализ",
+        "sources": [
+          "https://evidence.nejm.org/doi/full/10.1056/EVIDoa2200043",
+          "https://pubmed.ncbi.nlm.nih.gov/37714168/",
+          "https://pubmed.ncbi.nlm.nih.gov/41193272/",
+          "https://doi.org/10.1016/j.euo.2025.10.010"
+        ],
+        "is_candidate": true
+      },
+      {
+        "id": "KI-18",
+        "name": "MAGNITUDE BRCA1/2",
+        "phase": "III",
+        "population": "Первая линия mCRPC; ниже BRCA1/2-подгруппа HRR-положительной когорты",
+        "n": 225,
+        "regimen": "Нирапариб + абиратерон + преднизон",
+        "comparator": "Плацебо + абиратерон + преднизон",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "16,6 против 10,9 мес; HR 0,53 (95% ДИ 0,36–0,79), первичный анализ",
+        "os": "30,4 против 28,6 мес; HR 0,79 (95% ДИ 0,55–1,12), unadjusted BRCA OS; значимость не достигнута",
+        "orr": "Не извлечено из проверенного источника; не означает отсутствие эффекта или публикации",
+        "safety": "HRR-положительная когорта N=423: анемия степени 3–4 28% против 9% в регуляторном анализе",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36952634/",
+          "https://pubmed.ncbi.nlm.nih.gov/40328571/",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-niraparib-and-abiraterone-acetate-plus-prednisone-brca-mutated-metastatic-castration",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/216793Orig1s000MultidisciplineR.pdf"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-19",
+        "name": "TALAPRO-2 HRR-deficient",
+        "phase": "III",
+        "population": "Первая линия mCRPC; HRR-deficient объединённая когорта",
+        "n": 399,
+        "regimen": "Талазопариб + энзалутамид",
+        "comparator": "Плацебо + энзалутамид",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "Медиана не достигнута против 13,8 мес; HR 0,45 (95% ДИ 0,33–0,61), первичный анализ",
+        "os": "45,1 против 31,1 мес; HR 0,62 (95% ДИ 0,48–0,81), финальный OS 2025",
+        "orr": "67% (49/73; 95% ДИ 55,1–77,7) vs 40% (26/65; 28,0–52,9); подтверждённый ответ, измеримые очаги исходно, BICR; первичный анализ 2023/2024, Figure 4b.",
+        "safety": "Первичный анализ: анемия степени ≥3 41% против 5%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/38049622/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10803259/",
+          "https://pubmed.ncbi.nlm.nih.gov/40683287/",
+          "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3d9d/10803259/c4296561c300/41591_2023_2704_Fig4_HTML.jpg"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-20",
+        "name": "TALAPRO-2 all-comers",
+        "phase": "III",
+        "population": "Первая линия mCRPC; без отбора по HRR",
+        "n": 805,
+        "regimen": "Талазопариб + энзалутамид",
+        "comparator": "Плацебо + энзалутамид",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "Обновлённая rPFS 33,1 против 19,5 мес; HR 0,67 (95% ДИ 0,55–0,81)",
+        "os": "45,8 против 37,0 мес; HR 0,80 (95% ДИ 0,66–0,96), p=0,016",
+        "orr": "61,7% (95% ДИ 52,4–70,4) vs 43,9% (35,3–52,8); измеримые очаги, первичный анализ общей популяции; таблица эффективности TALAPRO-2 в инструкции Pfizer.",
+        "safety": "Анемия степени ≥3 49% против 4%; нейтропения 19% против 1%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/40683290/",
+          "https://www.sciencedirect.com/science/article/pii/S0140673625006841",
+          "https://labeling.pfizer.com/ShowLabeling.aspx?id=13578"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-21",
+        "name": "ALSYMPCA",
+        "phase": "III",
+        "population": "Симптомные костные метастазы, без известных висцеральных метастазов; после доцетаксела или непригодность/отказ",
+        "n": 921,
+        "regimen": "Радий-223 + лучшая стандартная помощь",
+        "comparator": "Плацебо + лучшая стандартная помощь",
+        "endpoint_type": "rPFS не основной исход",
+        "endpoint_result": "Не извлечено; клинически значим отдельный исход время до симптомного скелетного события",
+        "os": "14,9 против 11,3 мес; HR 0,70 (95% ДИ 0,58–0,83)",
+        "orr": "Не извлечено из проверенного источника; не означает отсутствие эффекта или публикации",
+        "safety": "НЯ степени 3–4 56% против 62%, первичная публикация",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/23863050/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa1213755",
+          "https://pubmed.ncbi.nlm.nih.gov/30738780/"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-22",
+        "name": "VISION",
+        "phase": "III",
+        "population": "PSMA-положительный mCRPC после ≥1 ARPI и 1–2 таксановых режимов",
+        "n": 831,
+        "regimen": "177Lu-PSMA-617 + разрешённая протоколом стандартная помощь",
+        "comparator": "Стандартная помощь",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "8,7 против 3,4 мес; HR 0,40 (99,2% ДИ 0,29–0,57); анализ rPFS N=581",
+        "os": "15,3 против 11,3 мес; HR 0,62 (95% ДИ 0,52–0,74); OS N=831",
+        "orr": "51,1% (94/184) против 3,1% (2/64), вычислено как (CR+PR)/измеримая популяция",
+        "safety": "НЯ степени ≥3 52,7% против 38,0%",
+        "sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2107322"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-23",
+        "name": "PSMAfore",
+        "phase": "III",
+        "population": "PSMA-положительный mCRPC без таксана; прогрессирование после одного ARPI",
+        "n": 468,
+        "regimen": "177Lu-PSMA-617",
+        "comparator": "Смена на абиратерон или энзалутамид",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "Обновлённая rPFS 11,60 против 5,59 мес; HR 0,49 (95% ДИ 0,39–0,61)",
+        "os": "Финальная OS 24,48 против 23,13 мес; HR 0,91 (95% ДИ 0,72–1,14), p=0,20; значимого преимущества ITT нет",
+        "orr": "Мягкотканный ORR 50% против 15%; по 72 пациента с измеримой болезнью",
+        "safety": "НЯ степени 3–5 36% (81/227) против 48% (112/232)",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/39293462/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+          "https://pubmed.ncbi.nlm.nih.gov/40680993/"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-24",
+        "name": "KEYNOTE-199 cohorts 1–3",
+        "phase": "II, одногрупповое",
+        "population": "После доцетаксела и ≥1 эндокринной таргетной терапии; cohorts 1/2 измеримая болезнь PD-L1+/−, cohort 3 костное преобладание",
+        "n": 258,
+        "regimen": "Пембролизумаб",
+        "comparator": "Контрольной группы нет",
+        "endpoint_type": "rPFS",
+        "endpoint_result": "Не извлечено; одногрупповые результаты не позволяют оценить сравнительное преимущество",
+        "os": "Медиана cohort 1 9,5; cohort 2 7,9; cohort 3 14,1 мес",
+        "orr": "Cohort 1 5% (95% ДИ 2–11); cohort 2 3% (95% ДИ <1–10)",
+        "safety": "Связанные с лечением НЯ степени 3–5 15%; прекращение из-за связанных НЯ 5%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/31774688/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7186583/"
+        ],
+        "is_candidate": false
+      },
+      {
+        "id": "KI-26",
+        "name": "Denosumab versus zoledronic acid",
+        "phase": "III",
+        "population": "Костные метастазы mCRPC; профилактика скелетных осложнений",
+        "n": 1904,
+        "regimen": "Деносумаб",
+        "comparator": "Золедроновая кислота",
+        "endpoint_type": "Время до первого SRE, не PFS",
+        "endpoint_result": "20,7 против 17,1 мес до первого SRE; HR 0,82 (95% ДИ 0,71–0,95)",
+        "os": "Различия OS не установлены; численная оценка не извлечена",
+        "orr": "Не извлечено из проверенного источника; не означает отсутствие эффекта или публикации",
+        "safety": "Гипокальциемия любых степеней 13% против 6%; остеонекроз челюсти 2% против 1%",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/21353695/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC3090685/"
+        ],
+        "is_candidate": false
+      }
+    ],
+    "drugs": [
+      {
+        "inn": "абиратерон",
+        "trials": "LATITUDE; PEACE-1; AMPLITUDE; COU-AA-301; COU-AA-302; CARD; PROfound cohort A; PROpel; MAGNITUDE BRCA1/2; PSMAfore",
+        "trial_ids": [
+          "KI-01",
+          "KI-06",
+          "KI-08",
+          "KI-09",
+          "KI-10",
+          "KI-15",
+          "KI-16",
+          "KI-17",
+          "KI-18",
+          "KI-23"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "апалутамид",
+        "trials": "TITAN; SPARTAN",
+        "trial_ids": [
+          "KI-03",
+          "KI-32"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "бикалутамид",
+        "trials": "ENZAMET; RTOG 9601",
+        "trial_ids": [
+          "KI-02",
+          "KI-27"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "гозерелин",
+        "trials": "Zoladex Prostate Study Group",
+        "trial_ids": [
+          "KI-30"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "даролутамид",
+        "trials": "ARASENS; ARANOTE; ARAMIS",
+        "trial_ids": [
+          "KI-05",
+          "KI-07",
+          "KI-34"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "дегареликс",
+        "trials": "CS21",
+        "trial_ids": [
+          "KI-29"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "деносумаб",
+        "trials": "Denosumab versus zoledronic acid",
+        "trial_ids": [
+          "KI-26"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "доцетаксел",
+        "trials": "CHAARTED; ARASENS; PEACE-1; TAX 327",
+        "trial_ids": [
+          "KI-04",
+          "KI-05",
+          "KI-06",
+          "KI-13"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "золедроновая кислота",
+        "trials": "Denosumab versus zoledronic acid",
+        "trial_ids": [
+          "KI-26"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "кабазитаксел",
+        "trials": "TROPIC; CARD; Corn cabazitaxel carboplatin",
+        "trial_ids": [
+          "KI-14",
+          "KI-15",
+          "KI-25"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "карбоплатин",
+        "trials": "Corn cabazitaxel carboplatin",
+        "trial_ids": [
+          "KI-25"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "лейпрорелин",
+        "trials": "HERO; CS21; South African Triptorelin Study Group; EMBARK",
+        "trial_ids": [
+          "KI-28",
+          "KI-29",
+          "KI-31",
+          "KI-35"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "лютеция-177 випивотид тетраксетан",
+        "trials": "VISION; PSMAfore",
+        "trial_ids": [
+          "KI-22",
+          "KI-23"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "митоксантрон",
+        "trials": "TAX 327; TROPIC",
+        "trial_ids": [
+          "KI-13",
+          "KI-14"
+        ],
+        "role": "Исторический контроль; не современная предпочтительная линия",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "нилутамид",
+        "trials": "ENZAMET",
+        "trial_ids": [
+          "KI-02"
+        ],
+        "role": "Исторический контроль; не современная предпочтительная линия",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "нирапариб",
+        "trials": "AMPLITUDE; MAGNITUDE BRCA1/2",
+        "trial_ids": [
+          "KI-08",
+          "KI-18"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "олапариб",
+        "trials": "PROfound cohort A; PROpel",
+        "trial_ids": [
+          "KI-16",
+          "KI-17"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "пембролизумаб",
+        "trials": "KEYNOTE-199 cohorts 1–3",
+        "trial_ids": [
+          "KI-24"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "преднизон",
+        "trials": "LATITUDE; PEACE-1; AMPLITUDE; COU-AA-301; COU-AA-302; TAX 327; TROPIC; CARD; PROpel; MAGNITUDE BRCA1/2",
+        "trial_ids": [
+          "KI-01",
+          "KI-06",
+          "KI-08",
+          "KI-09",
+          "KI-10",
+          "KI-13",
+          "KI-14",
+          "KI-15",
+          "KI-17",
+          "KI-18"
+        ],
+        "role": "Сопутствующий компонент схемы; отдельный эффект не изолирован",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "радия-223 дихлорид",
+        "trials": "ALSYMPCA",
+        "trial_ids": [
+          "KI-21"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "релуголикс",
+        "trials": "HERO",
+        "trial_ids": [
+          "KI-28"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "талазопариб",
+        "trials": "TALAPRO-2 HRR-deficient; TALAPRO-2 all-comers",
+        "trial_ids": [
+          "KI-19",
+          "KI-20"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "трипторелин",
+        "trials": "South African Triptorelin Study Group",
+        "trial_ids": [
+          "KI-31"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "флутамид",
+        "trials": "ENZAMET",
+        "trial_ids": [
+          "KI-02"
+        ],
+        "role": "Исторический контроль; не современная предпочтительная линия",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "энзалутамид",
+        "trials": "ENZAMET; AFFIRM; PREVAIL; CARD; PROfound cohort A; TALAPRO-2 HRR-deficient; TALAPRO-2 all-comers; PSMAfore; PROSPER; EMBARK",
+        "trial_ids": [
+          "KI-02",
+          "KI-11",
+          "KI-12",
+          "KI-15",
+          "KI-16",
+          "KI-19",
+          "KI-20",
+          "KI-23",
+          "KI-33",
+          "KI-35"
+        ],
+        "role": "См. популяцию и режим конкретного КИ",
+        "registration_context": "Не подтверждена этой таблицей; проверить конкретный препарат, форму и показание по ГРЛС"
+      },
+      {
+        "inn": "цисплатин",
+        "trials": "Отдельное извлечение и валидация требуются",
+        "trial_ids": [],
+        "role": "Нейроэндокринная/мелкоклеточная ветка; самостоятельные цифры КИ в этот набор не извлечены",
+        "registration_context": "Проверить конкретную форму и показание по ГРЛС"
+      },
+      {
+        "inn": "этопозид",
+        "trials": "Отдельное извлечение и валидация требуются",
+        "trial_ids": [],
+        "role": "Нейроэндокринная/мелкоклеточная ветка; самостоятельные цифры КИ в этот набор не извлечены",
+        "registration_context": "Проверить конкретную форму и показание по ГРЛС"
+      },
+      {
+        "inn": "преднизолон",
+        "trials": "Отдельное извлечение и валидация требуются",
+        "trial_ids": [],
+        "role": "Сопутствующий глюкокортикоид; не подменять молча преднизон из протокола, подтвердить локальную схему",
+        "registration_context": "Проверить конкретную форму и показание по ГРЛС"
+      }
+    ],
+    "criteria": [
+      {
+        "code": "OS",
+        "name": "Общая выживаемость",
+        "definition": "До смерти от любой причины от заданной точки отсчёта.",
+        "context": "Медиана, 95% ДИ, HR, дата среза; не равна средним годам жизни.",
+        "source": "https://www.fda.gov/media/71195/download"
+      },
+      {
+        "code": "PFS",
+        "name": "Выживаемость без прогрессирования",
+        "definition": "До прогрессирования или смерти, что раньше.",
+        "context": "Точное определение, правила цензурирования, метод оценки.",
+        "source": "https://www.fda.gov/media/71195/download"
+      },
+      {
+        "code": "rPFS",
+        "name": "Радиологическая PFS",
+        "definition": "Прогрессирование по визуализации или смерть согласно протоколу.",
+        "context": "Не смешивать с PSA-PFS; RECIST/PCWG и версия.",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4872347/"
+      },
+      {
+        "code": "MFS",
+        "name": "Выживаемость без метастазов",
+        "definition": "До отдалённых метастазов или смерти согласно протоколу.",
+        "context": "Исходно неметастатическая популяция и методы стадирования.",
+        "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/metastasis-free-survival"
+      },
+      {
+        "code": "ORR",
+        "name": "Объективный ответ CR + PR",
+        "definition": "Доля пациентов с полным или частичным ответом.",
+        "context": "Знаменатель, измеримая популяция, подтверждение, 95% ДИ.",
+        "source": "https://www.fda.gov/media/71195/download"
+      },
+      {
+        "code": "PR rate",
+        "name": "Доля частичных ответов",
+        "definition": "Часть ORR; не отдельный синоним общей эффективности.",
+        "context": "OR обычно означает odds ratio; PT не используем как код partial response.",
+        "source": "https://www.fda.gov/media/71195/download"
+      },
+      {
+        "code": "RECIST 1.1",
+        "name": "Мягкотканные очаги",
+        "definition": "PR: снижение суммы ≥30% от исходной; PD: ≥20% от надира и ≥5 мм либо новые достоверные очаги.",
+        "context": "Итог также учитывает нецелевые очаги; до 5 целевых, максимум 2 на орган.",
+        "source": "https://recist.eortc.org/recist-1-1/"
+      },
+      {
+        "code": "PCWG3",
+        "name": "РПЖ, версия 2016",
+        "definition": "Раздельно ПСА, кости, мягкие ткани и симптомы. Раннее костное прогрессирование: 2+2.",
+        "context": "Изолированный рост ПСА не равен автоматической отмене терапии.",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4872347/"
+      },
+      {
+        "code": "PCWG4",
+        "name": "РПЖ, версия 2026",
+        "definition": "Опубликован 26.02.2026; обновлённые состояния болезни и предложения PSMA-PET.",
+        "context": "PET-критерии требуют проспективной валидации; хранить профиль протокола.",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13132095/"
+      },
+      {
+        "code": "iRECIST",
+        "name": "Исследования иммунопрепаратов",
+        "definition": "iUPD и подтверждённое iCPD; обычное окно подтверждения 4–8 недель.",
+        "context": "Применять по протоколу, не автоматически ко всем схемам РПЖ.",
+        "source": "https://recist.eortc.org/irecist/"
+      },
+      {
+        "code": "PSA50 / PSA90",
+        "name": "Биохимический ответ",
+        "definition": "Снижение ПСА ≥50% / ≥90% относительно исходного.",
+        "context": "Не заменяет ORR или OS; хранить подтверждение и окно.",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13132095/"
+      },
+      {
+        "code": "CTCAE",
+        "name": "Тяжесть нежелательных явлений",
+        "definition": "Актуальная v6.0 опубликована в 2025 году; КИ могут использовать v3–v5.",
+        "context": "Сохранять исходную версию; AE, TRAE, SAE и Grade ≥3 различаются.",
+        "source": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events"
+      },
+      {
+        "code": "НП",
+        "name": "Код исходного справочника",
+        "definition": "Показатель не представлен в использованной публикации/извлечении.",
+        "context": "Это не 0 и не NR. В зависимости от КИ мог не оцениваться; уточнить по полному тексту.",
+        "source": "Метаданные справочника"
+      },
+      {
+        "code": "NR / не достигнуто",
+        "name": "Медиана не достигнута",
+        "definition": "Событий к срезу недостаточно для оценки медианы.",
+        "context": "Не считать нулевой длительностью и не подменять «не опубликовано».",
+        "source": "Метаданные справочника"
+      },
+      {
+        "code": "Не применимо",
+        "name": "Показатель неприменим",
+        "definition": "Например ORR при отсутствии измеримой популяции.",
+        "context": "Не подставлять 0%; хранить причину.",
+        "source": "Метаданные справочника"
+      },
+      {
+        "code": "Не извлечено",
+        "name": "Данных в этой версии нет",
+        "definition": "Нужна дополнительная проверка источника.",
+        "context": "Не делать вывод, что показатель никогда не публиковался.",
+        "source": "Метаданные справочника"
+      },
+      {
+        "code": "AVAILABLE",
+        "name": "Есть числовой результат",
+        "definition": "Показатель извлечён из указанного источника.",
+        "context": "Проверять контекст, знаменатель и дату среза.",
+        "source": "Коды реестра"
+      },
+      {
+        "code": "AVAILABLE_WITH_NOT_REACHED",
+        "name": "Есть результат и недостигнутая медиана",
+        "definition": "Например опубликован HR, а медиана одной или обеих групп не достигнута.",
+        "context": "Не подставлять вместо медианы ноль.",
+        "source": "Коды реестра"
+      },
+      {
+        "code": "NOT_EXTRACTED",
+        "name": "Не извлечено",
+        "definition": "Показатель не извлечён из проверенного текста.",
+        "context": "Это не утверждение, что он никогда не публиковался.",
+        "source": "Коды реестра"
+      },
+      {
+        "code": "NO_SIGNIFICANT_DIFFERENCE_WITH_MISSING_ESTIMATE",
+        "name": "Различие незначимо, точная оценка не извлечена",
+        "definition": "Источник сообщает отсутствие статистически значимого различия.",
+        "context": "Это не доказательство эквивалентности.",
+        "source": "Коды реестра"
+      }
+    ],
+    "rf_stats": [
+      {
+        "indicator": "Пациенты с впервые в жизни установленным диагнозом C61, взятые на учет",
+        "value": 59405,
+        "unit": "пациенты",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Зарегистрированные ЗНО C61 без посмертно учтенных",
+        "value": 65200,
+        "unit": "ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "На учете на конец года",
+        "value": 343636,
+        "unit": "пациенты",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "На учете 5 лет и более",
+        "value": 173019,
+        "unit": "пациенты",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Доля на учете 5 лет и более",
+        "value": 50.3,
+        "unit": "%",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Стадия I",
+        "value": 18.8,
+        "unit": "% зарегистрированных ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Стадия II",
+        "value": 48.5,
+        "unit": "% зарегистрированных ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Стадия III",
+        "value": 14.2,
+        "unit": "% зарегистрированных ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Стадия IV",
+        "value": 18.1,
+        "unit": "% зарегистрированных ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Стадия не установлена",
+        "value": 0.4,
+        "unit": "% зарегистрированных ЗНО",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Диагноз подтвержден морфологически",
+        "value": 98.6,
+        "unit": "%",
+        "page": "144.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Летальность на первом году с момента установления диагноза",
+        "value": 4.8,
+        "unit": "%",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      },
+      {
+        "indicator": "Распространенность",
+        "value": 234.9,
+        "unit": "на 100 тысяч всего населения",
+        "page": "142.0",
+        "source": "https://glavonco.ru/upload/onco2024.pdf"
+      }
+    ],
+    "rf_notes": [
+      "Ограничения интерпретации",
+      "59 405 — пациенты, взятые на учет; 65 200 — зарегистрированные ЗНО. Знаменатели не взаимозаменяемы.",
+      "IV стадия не тождественна M1: IVA включает N1M0, IVB — M1.",
+      "Контингент 343 636 не равен числу получателей системного лечения.",
+      "50.3% состоящих на учете не менее 5 лет не является пятилетней OS.",
+      "Доли стадий при диагностике нельзя переносить на накопленный контингент.",
+      "Данных о численности mHSPC, nmCRPC, mCRPC, молекулярных подгрупп и текущих линий в этой таблице нет."
+    ],
+    "fe_example": {
+      "inputs": {
+        "Ожидаемые годы жизни на пациента": 2,
+        "Ожидаемые годы жизни на пациента (B)": 2.5,
+        "Число пациентов в каждой группе": 100,
+        "Число пациентов в каждой группе (B)": 100,
+        "Ожидаемые годы жизни на группу": 200,
+        "Ожидаемые годы жизни на группу (B)": 250,
+        "CER, руб. за год жизни": 600,
+        "CER, руб. за год жизни (B)": 720,
+        "Дополнительные затраты на пациента, руб.": 600,
+        "Дополнительный эффект, годы жизни": 0.5,
+        "Ожидаемое время без прогрессирования, лет": 1,
+        "Ожидаемое время без прогрессирования, лет (B)": 1.5,
+        "Ожидаемое время после прогрессирования, лет": 1,
+        "Ожидаемое время после прогрессирования, лет (B)": 1,
+        "Utility без прогрессирования": 0.8,
+        "Utility без прогрессирования (B)": 0.8,
+        "Utility после прогрессирования": 0.6,
+        "Utility после прогрессирования (B)": 0.6,
+        "Дополнительные потери из-за AE, QALY": 0,
+        "Дополнительные потери из-за AE, QALY (B)": 0,
+        "Полные расходы за горизонт, руб.": 1200000,
+        "Полные расходы за горизонт, руб. (B)": 1800000,
+        "Ожидаемые годы жизни": 2,
+        "Ожидаемые годы жизни (B)": 2.5,
+        "QALY на пациента": 1.4,
+        "QALY на пациента (B)": 1.8,
+        "Дополнительные расходы, руб.": 600,
+        "Дополнительный эффект, QALY": 0.4,
+        "Потенциально подходящие пациенты": 1000,
+        "Доля замещения A стратегией B": 0.2,
+        "Пациенты на стратегии B": 200,
+        "Дополнительные годовые затраты на пациента, руб.": 300000
+      },
+      "note": "Учебные формулы без реальных цен; для решения нужны текущие затраты, цены и исходы.",
+      "source": {
+        "CER/ICER": "Ягудина и Скулкова, 2011",
+        "QALY": "GOV.UK, 2020",
+        "budget impact": "ISPOR, 2014"
+      }
+    },
+    "usage_rules": [
+      {
+        "topic": "Назначение",
+        "rule": "Справочник опубликованных результатов и исследовательских контекстов.",
+        "consequence": "Схема клинического выбора и подробные кейсы находятся в сопровождающих HTML и DOCX."
+      },
+      {
+        "topic": "Порядок результатов",
+        "rule": "Сначала экспериментальная группа, затем контроль, если в ячейке не сказано иначе.",
+        "consequence": "Для многораменных КИ подписи сохраняются. N всего не является знаменателем каждого endpoint."
+      },
+      {
+        "topic": "Сравнение препаратов",
+        "rule": "Не ранжировать строки по медианам OS/PFS между разными КИ.",
+        "consequence": "Различаются состояние болезни, линия, предлеченность, биомаркеры, методы оценки и последующая терапия."
+      },
+      {
+        "topic": "Полнота",
+        "rule": "Значения перенесены как текстовые утверждения из первичных источников.",
+        "consequence": "Это исходный реестр ключевых КИ; не заявлена исчерпывающая выгрузка всех мировых исследований и всех публикаций."
+      },
+      {
+        "topic": "Показатели",
+        "rule": "PFS, rPFS, MFS, PSA-PFS и время до неудачи лечения сохраняются отдельно.",
+        "consequence": "ORR и PR rate требуют исходного знаменателя. НП, NR, не применимо и не извлечено различаются."
+      },
+      {
+        "topic": "Безопасность",
+        "rule": "У каждой частоты необходимо сохранить тип события и популяцию безопасности.",
+        "consequence": "Grade ≥3, серьёзное SAE и связанное с лечением TRAE не являются взаимозаменяемыми."
+      },
+      {
+        "topic": "Регистрация",
+        "rule": "У всех строк статус РУ непосредственно в ГРЛС не сверен из-за недоступности портала.",
+        "consequence": "ОХЛП на сайте держателя РУ подтверждает найденный текст, но не текущий статус и не последнюю редакцию реестра."
+      },
+      {
+        "topic": "Фармакоэкономика",
+        "rule": "Редактируйте только числовые входы жёлтого цвета на листе Пример ФЭ.",
+        "consequence": "Это учебные формулы без реальных цен; для решения нужны текущие затраты, сопоставимый эффект и неопределённость."
+      },
+      {
+        "topic": "Обновление",
+        "rule": "Добавлять новую публикацию/дату среза отдельной записью либо с явной историей версии.",
+        "consequence": "Фиксировать источник, страницу, популяцию, endpoint, метод оценки и автора медицинской проверки."
+      },
+      {
+        "topic": "РПЖ и ответ",
+        "rule": "Версии RECIST, PCWG и CTCAE задаются протоколом.",
+        "consequence": "PCWG4 уже опубликован в 2026; применение его PET-критериев следует согласовать с иФарма."
+      },
+      {
+        "topic": "Данные РФ",
+        "rule": "Не умножать число состоящих на учёте на долю IV стадии для оценки mCRPC.",
+        "consequence": "IV стадия не тождественна M1; доля на учёте ≥5 лет не равна пятилетней OS."
+      }
+    ]
+  },
+  "sources": {
+    "registry_xlsx": "data/prostate/source/Prostate_Cancer_Trial_Registry.xlsx",
+    "pathway_html": "data/prostate/source/Prostate_Cancer_Pathway.html",
+    "case_docx": "data/prostate/source/Prostate_Cancer_Data_and_Cases (1).docx",
+    "kaprin_2024": "https://glavonco.ru/upload/onco2024.pdf"
+  },
+  "quality": {
+    "checks": {
+      "trials_imported": true,
+      "olaparib_trials_found": true,
+      "pfs_parsed": true,
+      "registration_found": true,
+      "cohort_positive": true,
+      "icer_computed": true
+    },
+    "all_passed": true
+  },
+  "limitations": [
+    "Цены препаратов и часть допущений демонстрационные: заменить выгрузкой ЕИС/ЖНВЛП.",
+    "Статус регистрации в ГРЛС не сверен: в источнике указано «не сверен».",
+    "Численность mCRPC в РФ публично не публикуется: когорта — модельная оценка.",
+    "CER/ICER считаются в ₽ за год rPFS; QALY-блок отдельный и учебный.",
+    "Медианы rPFS из разных исследований нельзя сравнивать напрямую между строками."
+  ]
+}

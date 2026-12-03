@@ -1,0 +1,423 @@
+{
+  "generated_at": "2026-12-03T17:28:33+00:00",
+  "target_cohort": null,
+  "totals": {
+    "events": 15952,
+    "molecules": 9338
+  },
+  "duplicates": {
+    "event_level": {
+      "count": 0,
+      "items": []
+    },
+    "molecule_level": {
+      "count": 1,
+      "items": [
+        {
+          "normalized_name": "cm313",
+          "molecule_ids": [
+            "mol_4cebd530a37c1ba7",
+            "mol_f5364cf908f6ad06"
+          ]
+        }
+      ]
+    }
+  },
+  "missing": {
+    "events": {
+      "molecule_id": {
+        "count": 0,
+        "share": 0.0,
+        "examples": []
+      },
+      "event_date": {
+        "count": 0,
+        "share": 0.0,
+        "examples": []
+      },
+      "source_url": {
+        "count": 0,
+        "share": 0.0,
+        "examples": []
+      },
+      "countries": {
+        "count": 1869,
+        "share": 0.117,
+        "examples": [
+          "NCT07861139",
+          "NCT06709612",
+          "NCT07323576",
+          "NCT07340047",
+          "NCT07874984"
+        ]
+      },
+      "enrollment": {
+        "count": 459,
+        "share": 0.029,
+        "examples": [
+          "NCT06709612",
+          "NCT07323576",
+          "NCT07340047",
+          "NCT05539989",
+          "NCT04129515"
+        ]
+      },
+      "endpoints": {
+        "count": 3726,
+        "share": 0.234,
+        "examples": [
+          "NCT06281834",
+          "NCT06923787",
+          "NCT05994157",
+          "NCT07654231",
+          "NCT07682233"
+        ]
+      }
+    },
+    "molecules": {
+      "therapeutic_area": {
+        "count": 0,
+        "share": 0.0
+      },
+      "max_phase": {
+        "count": 0,
+        "share": 0.0
+      },
+      "conditions": {
+        "count": 0,
+        "share": 0.0
+      },
+      "n_events": {
+        "count": 0,
+        "share": 0.0
+      }
+    }
+  },
+  "cohort_overlaps": [
+    {
+      "a": "Flotufolastat F-18",
+      "b": "[68Ga]Ga-OncoACP3",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "neoplasms",
+        "prostate",
+        "prostatic"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "QLS2401",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "[68Ga]Ga-ELI421",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "Radiopharmaceuticals",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "68Ga-G21",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "adenocarcinoma",
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "AS1986NS",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "adenocarcinoma",
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "Androgen Deprivation Therapy +/- bicalutamide",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "ADT Standard of Care",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "Intense androgen deprivation therapy",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "[68Ga]Ga-PSMA-11",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "INR102",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "AAA602",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "Flotufolastat F-18",
+      "b": "INM176",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "PSMA"
+      ],
+      "shared_conditions": [
+        "prostate"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "[225Ac]Ac-AKY-1189",
+      "b": "SC-101",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "NECTIN-4"
+      ],
+      "shared_conditions": [
+        "breast",
+        "negative",
+        "tnbc",
+        "triple"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "[225Ac]Ac-AKY-1189",
+      "b": "bulumtatug fuvedotin",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "NECTIN-4"
+      ],
+      "shared_conditions": [
+        "breast",
+        "negative",
+        "triple"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "CRTKVA11-03 TCR-T Cell",
+      "b": "BGB-53038",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "KRAS"
+      ],
+      "shared_conditions": [
+        "tumors"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "CRTKVA11-03 TCR-T Cell",
+      "b": "KRAS-mutated mRNA vaccine",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "KRAS"
+      ],
+      "shared_conditions": [
+        "tumors"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "CRTKVA11-03 TCR-T Cell",
+      "b": "BAY3498264",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "KRAS"
+      ],
+      "shared_conditions": [
+        "tumors"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "CRTKVA11-03 TCR-T Cell",
+      "b": "INV-8989",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "KRAS"
+      ],
+      "shared_conditions": [
+        "tumors"
+      ],
+      "shared_lines": []
+    },
+    {
+      "a": "CRTKVA11-03 TCR-T Cell",
+      "b": "TLN-372",
+      "area": "oncology",
+      "biomarker_jaccard": 1.0,
+      "shared_biomarkers": [
+        "KRAS"
+      ],
+      "shared_conditions": [
+        "tumors"
+      ],
+      "shared_lines": []
+    }
+  ],
+  "source_coverage": {
+    "status": "ok",
+    "sources": [
+      {
+        "slice": "2025-06-30",
+        "source": "clinicaltrials_gov",
+        "status": "cache",
+        "records": 2635
+      },
+      {
+        "slice": "2025-06-30",
+        "source": "jrct",
+        "status": "manual_export",
+        "records": 0
+      },
+      {
+        "slice": "2025-06-30",
+        "source": "cde_chictr",
+        "status": "unavailable",
+        "records": 0
+      },
+      {
+        "slice": "2026-11-29",
+        "source": "clinicaltrials_gov",
+        "status": "cache",
+        "records": 19328
+      },
+      {
+        "slice": "2026-11-29",
+        "source": "jrct",
+        "status": "manual_export",
+        "records": 0
+      },
+      {
+        "slice": "2026-11-29",
+        "source": "cde_chictr",
+        "status": "unavailable",
+        "records": 0
+      }
+    ]
+  },
+  "checks": {
+    "event_duplicates_zero": true,
+    "event_date_complete": true,
+    "source_url_complete": true,
+    "endpoints_mostly_present": true,
+    "molecule_name_duplicates_zero": false
+  },
+  "critical_checks": [
+    "event_duplicates_zero",
+    "event_date_complete",
+    "source_url_complete",
+    "endpoints_mostly_present"
+  ],
+  "all_passed": true,
+  "advisory_passed": false
+}

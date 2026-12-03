@@ -1,0 +1,618 @@
+[
+  {
+    "molecule_id": "mol_33c9a705a95582c7",
+    "molecule": "Visugromab RDE",
+    "cohort": {
+      "label": "Visugromab RDE: автоопределение по исследованиям",
+      "area": "oncology",
+      "line": "first_line",
+      "biomarkers": [
+        "ALK",
+        "EGFR",
+        "PD-L1"
+      ],
+      "metastatic": null
+    },
+    "verdict": "comparable",
+    "is_comparable": true,
+    "note": "Есть сопоставимые исследования",
+    "counts": {
+      "comparable": 2,
+      "partial": 2,
+      "not_comparable": 0,
+      "insufficient_data": 0
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07219459",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "BIOMARKER_NOT_REPORTED"
+        ],
+        "biomarkers": [],
+        "lines": [
+          "first_line",
+          "second_line"
+        ],
+        "endpoints": [
+          "progression_free",
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 104
+      },
+      {
+        "registry_id": "NCT07098988",
+        "verdict": "comparable",
+        "reasons": [],
+        "warnings": [],
+        "biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "lines": [
+          "adjuvant",
+          "first_line",
+          "neoadjuvant"
+        ],
+        "endpoints": [
+          "response_rate",
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 107
+      },
+      {
+        "registry_id": "NCT07112196",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "LINE_NOT_REPORTED",
+          "BIOMARKER_NOT_REPORTED",
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "weight_loss"
+        ],
+        "phase": "2/3",
+        "enrollment": 518
+      },
+      {
+        "registry_id": "NCT07246863",
+        "verdict": "comparable",
+        "reasons": [],
+        "warnings": [],
+        "biomarkers": [
+          "ALK",
+          "EGFR"
+        ],
+        "lines": [
+          "first_line",
+          "second_line"
+        ],
+        "endpoints": [
+          "response_rate",
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 131
+      }
+    ],
+    "competitors": [
+      {
+        "molecule_id": "mol_1e1165c2f865b98c",
+        "name": "JS207",
+        "max_phase": "2",
+        "score": 4.283,
+        "shared_biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "shared_conditions": [
+          "cell",
+          "hepatocellular",
+          "lung",
+          "small"
+        ],
+        "same_line": true,
+        "registry_id": "NCT06924606"
+      },
+      {
+        "molecule_id": "mol_20c285e989d76d97",
+        "name": "SSGJ-707",
+        "max_phase": "2/3",
+        "score": 4.279,
+        "shared_biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "shared_conditions": [
+          "cell",
+          "lung",
+          "small"
+        ],
+        "same_line": true,
+        "registry_id": "NCT07489066"
+      },
+      {
+        "molecule_id": "mol_0a8ddbc1fabbf890",
+        "name": "Uliledlimab",
+        "max_phase": "2",
+        "score": 4.265,
+        "shared_biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "shared_conditions": [
+          "cell",
+          "lung",
+          "small"
+        ],
+        "same_line": true,
+        "registry_id": "NCT07005336"
+      },
+      {
+        "molecule_id": "mol_4f85ac45df350b35",
+        "name": "Cemiplimab",
+        "max_phase": "2/3",
+        "score": 4.263,
+        "shared_biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "shared_conditions": [
+          "cell",
+          "lung",
+          "squamous"
+        ],
+        "same_line": true,
+        "registry_id": "NCT06865339"
+      },
+      {
+        "molecule_id": "mol_4175aae794f40ab2",
+        "name": "ILKN421H",
+        "max_phase": "2",
+        "score": 4.255,
+        "shared_biomarkers": [
+          "ALK",
+          "EGFR",
+          "PD-L1"
+        ],
+        "shared_conditions": [
+          "cell",
+          "lung",
+          "small"
+        ],
+        "same_line": true,
+        "registry_id": "NCT07452224"
+      }
+    ]
+  },
+  {
+    "molecule_id": "mol_bc483ed50f103770",
+    "molecule": "SYH2062",
+    "cohort": {
+      "label": "SYH2062: автоопределение по исследованиям",
+      "area": "cardiology",
+      "line": null,
+      "biomarkers": [
+        "EGFR"
+      ],
+      "metastatic": null
+    },
+    "verdict": "partial",
+    "is_comparable": false,
+    "note": "Сопоставимость ограничена: не хватает данных",
+    "counts": {
+      "comparable": 0,
+      "partial": 2,
+      "not_comparable": 0,
+      "insufficient_data": 0
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07940075",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [
+          "EGFR"
+        ],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 360
+      },
+      {
+        "registry_id": "NCT06842537",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "BIOMARKER_NOT_REPORTED",
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "1",
+        "enrollment": 46
+      }
+    ],
+    "competitors": [
+      {
+        "molecule_id": "mol_de262366d823ccdd",
+        "name": "QLS1410",
+        "max_phase": "2",
+        "score": 2.343,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "hypertension",
+          "primary"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07550465"
+      },
+      {
+        "molecule_id": "mol_e8530afb88ebd876",
+        "name": "BEBT-701",
+        "max_phase": "1/2",
+        "score": 2.338,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "hypertension",
+          "mild",
+          "moderate"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07368608"
+      },
+      {
+        "molecule_id": "mol_eac65360b70b3087",
+        "name": "GW906",
+        "max_phase": "2",
+        "score": 2.3,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "hypertension"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07835971"
+      },
+      {
+        "molecule_id": "mol_907159e2d9c6579c",
+        "name": "IBI3016",
+        "max_phase": "2",
+        "score": 2.3,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "hypertension"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07352969"
+      },
+      {
+        "molecule_id": "mol_5da0adf2d2c1bd84",
+        "name": "Eplerenone daily",
+        "max_phase": "2",
+        "score": 2.3,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "hypertension"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07238400"
+      }
+    ]
+  },
+  {
+    "molecule_id": "mol_abc781a3b78cb843",
+    "molecule": "TL-925",
+    "cohort": {
+      "label": "TL-925: автоопределение по исследованиям",
+      "area": "ophthalmology",
+      "line": null,
+      "biomarkers": [],
+      "metastatic": null
+    },
+    "verdict": "partial",
+    "is_comparable": false,
+    "note": "Сопоставимость ограничена: не хватает данных",
+    "counts": {
+      "comparable": 0,
+      "partial": 3,
+      "not_comparable": 0,
+      "insufficient_data": 0
+    },
+    "trials": [
+      {
+        "registry_id": "NCT06686472",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "unspecified"
+        ],
+        "phase": "2",
+        "enrollment": 66
+      },
+      {
+        "registry_id": "NCT07220408",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "unspecified"
+        ],
+        "phase": "2",
+        "enrollment": 60
+      },
+      {
+        "registry_id": "NCT07938632",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "unspecified"
+        ],
+        "phase": "2",
+        "enrollment": 100
+      }
+    ],
+    "competitors": []
+  },
+  {
+    "molecule_id": "mol_8dd6cdbad80a6b10",
+    "molecule": "RC1416",
+    "cohort": {
+      "label": "RC1416: автоопределение по исследованиям",
+      "area": "respiratory",
+      "line": null,
+      "biomarkers": [],
+      "metastatic": null
+    },
+    "verdict": "partial",
+    "is_comparable": false,
+    "note": "Сопоставимость ограничена: не хватает данных",
+    "counts": {
+      "comparable": 0,
+      "partial": 3,
+      "not_comparable": 0,
+      "insufficient_data": 0
+    },
+    "trials": [
+      {
+        "registry_id": "NCT06911866",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "1",
+        "enrollment": 40
+      },
+      {
+        "registry_id": "NCT07403487",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "fev1",
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 195
+      },
+      {
+        "registry_id": "NCT07402551",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "fev1",
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 180
+      }
+    ],
+    "competitors": []
+  },
+  {
+    "molecule_id": "mol_c01ccd308f62e4fe",
+    "molecule": "RSS0393",
+    "cohort": {
+      "label": "RSS0393: автоопределение по исследованиям",
+      "area": "immunology",
+      "line": null,
+      "biomarkers": [
+        "EGFR"
+      ],
+      "metastatic": null
+    },
+    "verdict": "partial",
+    "is_comparable": false,
+    "note": "Сопоставимость ограничена: не хватает данных",
+    "counts": {
+      "comparable": 0,
+      "partial": 3,
+      "not_comparable": 0,
+      "insufficient_data": 0
+    },
+    "trials": [
+      {
+        "registry_id": "NCT07102888",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "BIOMARKER_NOT_REPORTED",
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 20
+      },
+      {
+        "registry_id": "NCT06918743",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [
+          "EGFR"
+        ],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 147
+      },
+      {
+        "registry_id": "NCT07158151",
+        "verdict": "partial",
+        "reasons": [],
+        "warnings": [
+          "BIOMARKER_NOT_REPORTED",
+          "ENDPOINT_NOT_STANDARD"
+        ],
+        "biomarkers": [],
+        "lines": [],
+        "endpoints": [
+          "safety"
+        ],
+        "phase": "2",
+        "enrollment": 168
+      }
+    ],
+    "competitors": [
+      {
+        "molecule_id": "mol_caac1717a64bd893",
+        "name": "LT-002-158",
+        "max_phase": "2",
+        "score": 2.3,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "atopic",
+          "dermatitis"
+        ],
+        "same_line": false,
+        "registry_id": "NCT06932003"
+      },
+      {
+        "molecule_id": "mol_7cc2d781edd9b037",
+        "name": "EC-18",
+        "max_phase": "2",
+        "score": 2.3,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "atopic",
+          "dermatitis"
+        ],
+        "same_line": false,
+        "registry_id": "NCT04569227"
+      },
+      {
+        "molecule_id": "mol_f92c3bbc923a3ac3",
+        "name": "CS32582",
+        "max_phase": "1/2",
+        "score": 2.296,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "plaque",
+          "psoriasis"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07129382"
+      },
+      {
+        "molecule_id": "mol_3b6574b560639aa2",
+        "name": "INT-1868",
+        "max_phase": "1",
+        "score": 2.268,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "atopic",
+          "dermatitis"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07941388"
+      },
+      {
+        "molecule_id": "mol_36d03c05ee042bd0",
+        "name": "SG301",
+        "max_phase": "2",
+        "score": 2.238,
+        "shared_biomarkers": [
+          "EGFR"
+        ],
+        "shared_conditions": [
+          "children"
+        ],
+        "same_line": false,
+        "registry_id": "NCT07087314"
+      }
+    ]
+  }
+]

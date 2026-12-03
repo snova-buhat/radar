@@ -1,0 +1,33 @@
+{% if card %}
+<article class="drug-card">
+  {% if dossier %}<div class="card-actions">
+    <a class="button small" href="/exports/dossier/{{ dossier.molecule_id }}.pdf">Скачать карточку PDF</a>
+    <a class="button small" href="/exports/dossier/{{ dossier.molecule_id }}.xlsx">Скачать карточку Excel</a>
+    <form method="post" action="/watch/{{ dossier.molecule_id }}" style="display:inline"><button class="button small ghost" type="submit">Подписаться</button></form>
+  </div>{% endif %}
+  <h1 class="card-title">{{ card.title }}</h1>
+  <div class="card-name">{{ card.name }}</div>
+  <div class="card-subtitle">{{ card.subtitle }}</div>
+  <div class="card-patent">{{ card.patent }}</div>
+  {% for section in card.sections %}
+  <div class="card-section">{{ section.title }}</div>
+  <table class="card-table"><tbody>
+    {% for item in section.rows %}<tr><th>{{ item.label }}</th><td>{{ item.value }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% endfor %}
+  <div class="card-section">{{ card.conclusion_title }}</div>
+  <div class="card-conclusion">{{ card.conclusion }}</div>
+  {% if card.gaps %}
+  <div class="card-gaps"><strong>Пробелы данных:</strong> {{ card.gaps|join('; ') }}</div>
+  {% endif %}
+  {% if card.notes %}<div class="card-gaps"><strong>Примечания:</strong> {{ card.notes|join(' ') }}</div>{% endif %}
+  {% if card.sources %}
+  <div class="card-sources"><strong>Источники:</strong>
+    {% for src in card.sources %}<div>{{ src.source }} · {{ src.event_date }} · <a href="{{ src.url }}" target="_blank" rel="noreferrer">{{ src.url }}</a></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="card-footer">Сформировано {{ card.generated_at }} · локальные данные радара</div>
+</article>
+{% else %}
+<section class="panel"><div class="empty">Карточка недоступна: недостаточно данных.</div></section>
+{% endif %}

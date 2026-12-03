@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Подписки{% endblock %}
+{% block content %}
+<div class="title-row"><h1 class="view-title">Подписки на молекулы</h1><form method="post" action="/notifications/read"><button class="button small ghost" type="submit">Отметить всё прочитанным</button></form></div>
+<p class="subline">Как подписка на канал: радар хранит снимок молекулы и при обновлении срезов формирует уведомления об изменениях.</p>
+<div class="kpis">
+  <article class="kpi"><div class="kpi-label">Подписок</div><div class="kpi-value">{{ watch.subscriptions|length }}</div></article>
+  <article class="kpi"><div class="kpi-label">Уведомлений</div><div class="kpi-value">{{ notifications['items']|length }}</div></article>
+  <article class="kpi"><div class="kpi-label">Непрочитанных</div><div class="kpi-value">{{ notifications['unread'] }}</div></article>
+</div>
+<section class="panel"><div class="panel-head">Молекулы под наблюдением</div><div class="table-wrap"><table><thead><tr><th>Молекула</th><th>Направление</th><th>Последняя проверка</th><th></th></tr></thead><tbody>
+{% for item in watch.subscriptions %}<tr><td><a class="table-link" href="/dossier/{{ item.molecule_id }}"><strong>{{ item.name }}</strong><small>{{ item.molecule_id }}</small></a></td><td>{{ item.area or '—' }}</td><td>{{ item.last_checked or '—' }}</td><td><form method="post" action="/unwatch/{{ item.molecule_id }}"><button class="button small ghost" type="submit">Отписаться</button></form></td></tr>{% else %}<tr><td colspan="4"><div class="empty">Подписок пока нет. Откройте карточку молекулы и нажмите «Подписаться на изменения».</div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel spaced"><div class="panel-head">Уведомления</div><div class="panel-body">
+{% for item in notifications['items'] %}<article class="notice-item {% if not item.read %}unread{% endif %}">
+  <div><span class="tag">{{ item.kind }}</span> <strong>{{ item.molecule }}</strong> · {{ item.date or '—' }}</div>
+  <div>{{ item.title }}</div>
+  {% if item.detail %}<p class="subtle">{{ item.detail }}</p>{% endif %}
+  <div class="actions">{% if item.source_url %}<a class="button small ghost" href="{{ item.source_url }}" target="_blank" rel="noreferrer">Источник</a>{% endif %}<form method="post" action="/notifications/read?item_id={{ item.id }}"><button class="button small ghost" type="submit">Прочитано</button></form></div>
+</article>{% else %}<div class="empty">Уведомлений нет. Они появятся после обновления среза и изменения состояния подписанных молекул.</div>{% endfor %}
+</div></section>
+<p class="footer-note">Доставка локальная. Для внешних уведомлений можно задать RADAR_WEBHOOK_URL — радар отправит новые события POST-запросом.</p>
+{% endblock %}

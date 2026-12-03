@@ -18,6 +18,7 @@ from .dossier import build_dossier, render_markdown
 from .market import compute, defaults_for
 from .models import Molecule, SliceMeta, utc_now
 from .normalize import AliasRegistry, is_code_like, normalize_name, write_merge_log
+from .russian import RussianData
 from .score import score_molecules
 
 
@@ -106,7 +107,10 @@ def run(
 
     diff = diff_slices(slice_a, slice_b, a.molecules, b.molecules, a.events, b.events)
 
-    ru_access = _load_json("data/ru_access.json")
+    # Только реальные выгрузки: нет grls.json — компонента РФ станет None и пробелом.
+    ru = RussianData()
+    areas = {m.therapeutic_area for bundle in bundles.values() for m in bundle.molecules}
+    ru_access = ru.ru_access_view(areas)
     market_seed = _load_json("data/market_seed.json")
 
     for bundle in bundles.values():
@@ -165,6 +169,13 @@ def run(
         }
         rows.append(row)
     pd.DataFrame(rows).to_csv(OUT / "feed.csv", index=False)
+
+    try:
+        from .watchlist import refresh as refresh_watch
+
+        refresh_watch()
+    except Exception:  # noqa: BLE001 - подписки не должны ломать основной проход
+        pass
 
     return {
         "feed": [m.to_dict() for m in feed],

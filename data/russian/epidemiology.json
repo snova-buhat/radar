@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "kind": "published_statistics",
+    "source": "Каприн А.Д., Старинский В.В., Шахзадова А.О. Злокачественные новообразования в России в 2024 году",
+    "url": "https://glavonco.ru/upload/onco2024.pdf",
+    "as_of": "2024",
+    "warning": "Доли стадий относятся к зарегистрированным ЗНО, а не к накопленному контингенту. IV стадия не тождественна M1."
+  },
+  "prostate": {
+    "incidence_taken_on_register": {
+      "value": 59405,
+      "unit": "пациенты/год",
+      "page": 142,
+      "denominator": "пациенты, впервые взятые на учёт",
+      "kind": "data"
+    },
+    "registered_zno": {
+      "value": 65200,
+      "unit": "ЗНО",
+      "page": 144,
+      "denominator": "зарегистрированные ЗНО без посмертно учтённых",
+      "kind": "data"
+    },
+    "on_register_end_of_year": {
+      "value": 343636,
+      "unit": "пациенты",
+      "page": 142,
+      "denominator": "контингент на конец года",
+      "kind": "data"
+    },
+    "on_register_5y_plus": {
+      "value": 173019,
+      "unit": "пациенты",
+      "page": 142,
+      "denominator": "состоят на учёте 5 лет и более",
+      "kind": "data"
+    },
+    "stage_i_share": {"value": 0.188, "unit": "доля", "page": 144, "kind": "data"},
+    "stage_ii_share": {"value": 0.485, "unit": "доля", "page": 144, "kind": "data"},
+    "stage_iii_share": {"value": 0.142, "unit": "доля", "page": 144, "kind": "data"},
+    "stage_iv_share": {
+      "value": 0.181,
+      "unit": "доля",
+      "page": 144,
+      "note": "IV стадия включает IVA (N1M0) и IVB (M1); раздельного учёта нет.",
+      "kind": "data"
+    },
+    "stage_unknown_share": {"value": 0.004, "unit": "доля", "page": 144, "kind": "data"},
+    "morphology_confirmed_share": {"value": 0.986, "unit": "доля", "page": 144, "kind": "data"},
+    "first_year_mortality": {"value": 0.048, "unit": "доля", "page": 142, "kind": "data"},
+    "prevalence_per_100k": {"value": 234.9, "unit": "на 100 тыс. населения", "page": 142, "kind": "data"}
+  },
+  "gaps": [
+    "Численность mHSPC, nmCRPC и mCRPC в публикации отсутствует.",
+    "Молекулярные подгруппы (BRCA1/2, HRR) не публикуются.",
+    "Текущие линии терапии и доля получающих системное лечение не публикуются."
+  ]
+}

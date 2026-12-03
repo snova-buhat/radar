@@ -2,18 +2,18 @@
   "slice_a": "2025-06-30",
   "slice_b": "2026-11-29",
   "summary": {
-    "molecules_a": 1593,
-    "molecules_b": 9451,
-    "new_molecules": 7858,
-    "changed_molecules": 579,
+    "molecules_a": 1566,
+    "molecules_b": 9338,
+    "new_molecules": 7772,
+    "changed_molecules": 577,
     "disappeared_molecules": 0,
-    "new_events": 14027,
-    "events_a": 2052,
-    "events_b": 16079
+    "new_events": 13929,
+    "events_a": 2023,
+    "events_b": 15952
   },
   "new_molecules": [
     {
-      "molecule_id": "mol_c78c33fae17ca2d7",
+      "molecule_id": "mol_727f87c5b5e35f21",
       "name": "Sacituzumab Tirumotecan",
       "area": "oncology",
       "modality": "small_molecule",
@@ -22,7 +22,16 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_30749ba0acb94b41",
+      "molecule_id": "mol_e42af9f6e2a8c18a",
+      "name": "Becotatug Vedotin",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 31,
+      "last_event_date": "2026-11-18"
+    },
+    {
+      "molecule_id": "mol_41e29db7c76a3ce6",
       "name": "Epcoritamab",
       "area": "oncology",
       "modality": "biologic",
@@ -31,7 +40,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_36a343927a36a7ae",
+      "molecule_id": "mol_5c462d23eed7ffb0",
       "name": "gemcitabine hydrochloride",
       "area": "oncology",
       "modality": "small_molecule",
@@ -40,7 +49,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_07d104d8e415536a",
+      "molecule_id": "mol_261922ef763c9273",
       "name": "Enfortumab Vedotin",
       "area": "oncology",
       "modality": "biologic",
@@ -49,7 +58,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_fa324c4b27145c43",
+      "molecule_id": "mol_afb93d3fa71df7d1",
       "name": "Tarlatamab",
       "area": "oncology",
       "modality": "biologic",
@@ -58,7 +67,7 @@
       "last_event_date": "2026-11-19"
     },
     {
-      "molecule_id": "mol_2a0ac5a95df8c85e",
+      "molecule_id": "mol_e9c4ebf98b896d8b",
       "name": "Abemaciclib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -67,7 +76,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_d9bd22b573d6c91b",
+      "molecule_id": "mol_61baf47bdd4290f1",
       "name": "Trastuzumab Rezetecan",
       "area": "oncology",
       "modality": "small_molecule",
@@ -76,7 +85,7 @@
       "last_event_date": "2026-11-20"
     },
     {
-      "molecule_id": "mol_7643a7211fcee17f",
+      "molecule_id": "mol_b3216cd2cc259d1f",
       "name": "Elranatamab",
       "area": "oncology",
       "modality": "biologic",
@@ -85,7 +94,16 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_cfad37139dd60614",
+      "molecule_id": "mol_099d86ea29fa4dbf",
+      "name": "Rituximab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 17,
+      "last_event_date": "2026-11-12"
+    },
+    {
+      "molecule_id": "mol_bebf09536ab44261",
       "name": "Navlimetostat",
       "area": "oncology",
       "modality": "small_molecule",
@@ -94,16 +112,16 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_757a313acd8cb53b",
-      "name": "Rituximab",
-      "area": "oncology",
+      "molecule_id": "mol_ff0557f10cd122c8",
+      "name": "Fecal Microbial Transplantation",
+      "area": "immunology",
       "modality": "biologic",
       "max_phase": "2",
       "n_events": 16,
-      "last_event_date": "2026-11-12"
+      "last_event_date": "2026-10-28"
     },
     {
-      "molecule_id": "mol_5bd6f44f4d29a35a",
+      "molecule_id": "mol_c7a03b4dce40f104",
       "name": "AMG 133",
       "area": "endocrinology",
       "modality": "small_molecule",
@@ -112,16 +130,7 @@
       "last_event_date": "2026-11-24"
     },
     {
-      "molecule_id": "mol_d58799110012daa5",
-      "name": "Fecal Microbial Transplantation",
-      "area": "immunology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 15,
-      "last_event_date": "2026-10-28"
-    },
-    {
-      "molecule_id": "mol_2fad551ecce56d55",
+      "molecule_id": "mol_0a4e2ac50cf001f2",
       "name": "Androgen Deprivation Therapy",
       "area": "oncology",
       "modality": "small_molecule",
@@ -130,7 +139,7 @@
       "last_event_date": "2026-11-03"
     },
     {
-      "molecule_id": "mol_a1a38d7a3843cb5f",
+      "molecule_id": "mol_23e1ea9c37363b2d",
       "name": "Brenipatide",
       "area": "psychiatry",
       "modality": "biologic",
@@ -139,7 +148,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_b1f7c2bbadd3db60",
+      "molecule_id": "mol_34e5907d25c754cc",
       "name": "Telisotuzumab Adizutecan",
       "area": "oncology",
       "modality": "small_molecule",
@@ -148,7 +157,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_dec6c4ffc2fd497d",
+      "molecule_id": "mol_7c81acb8c634125b",
       "name": "Pacritinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -157,7 +166,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_b4dd5a1c5b8cf3be",
+      "molecule_id": "mol_a1d517cbab6baae9",
       "name": "Nogapendekin Alfa Inbakicept",
       "area": "oncology",
       "modality": "small_molecule",
@@ -166,7 +175,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_5afad80df22b6aa2",
+      "molecule_id": "mol_823c9968203d3315",
       "name": "Zanidatamab",
       "area": "oncology",
       "modality": "biologic",
@@ -175,7 +184,7 @@
       "last_event_date": "2026-11-20"
     },
     {
-      "molecule_id": "mol_7c42bf6bb56406a1",
+      "molecule_id": "mol_0c0254e2fa560543",
       "name": "Mirdametinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -184,7 +193,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_fc61a893ecd515b3",
+      "molecule_id": "mol_0d29a79c8acf6864",
       "name": "Chidamide",
       "area": "oncology",
       "modality": "small_molecule",
@@ -193,7 +202,7 @@
       "last_event_date": "2026-08-05"
     },
     {
-      "molecule_id": "mol_f99acdc7a67b2f52",
+      "molecule_id": "mol_e6fb6fcf508e37b4",
       "name": "THC",
       "area": "other",
       "modality": "small_molecule",
@@ -202,7 +211,7 @@
       "last_event_date": "2026-11-24"
     },
     {
-      "molecule_id": "mol_0d281783b12d1aa0",
+      "molecule_id": "mol_1bc1879a3a844fc9",
       "name": "Daratumumab",
       "area": "oncology",
       "modality": "biologic",
@@ -211,7 +220,7 @@
       "last_event_date": "2026-11-06"
     },
     {
-      "molecule_id": "mol_17e32867e567cefe",
+      "molecule_id": "mol_fa6f846343c1e671",
       "name": "Nemtabrutinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -220,7 +229,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_322ce096af4b1429",
+      "molecule_id": "mol_ecc367b683a2341d",
       "name": "AHB-137",
       "area": "infectious",
       "modality": "small_molecule",
@@ -229,7 +238,7 @@
       "last_event_date": "2026-11-20"
     },
     {
-      "molecule_id": "mol_e86f21876b8c5d6c",
+      "molecule_id": "mol_1b6a4358fc70d0de",
       "name": "Tocilizumab",
       "area": "psychiatry",
       "modality": "biologic",
@@ -238,7 +247,7 @@
       "last_event_date": "2026-11-24"
     },
     {
-      "molecule_id": "mol_f9c86d4caa401200",
+      "molecule_id": "mol_12cf2ae9ef97f425",
       "name": "Inavolisib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -247,7 +256,7 @@
       "last_event_date": "2026-11-23"
     },
     {
-      "molecule_id": "mol_303e9e250f64cbb4",
+      "molecule_id": "mol_01677dc7436154b8",
       "name": "Elacestrant",
       "area": "oncology",
       "modality": "small_molecule",
@@ -256,7 +265,7 @@
       "last_event_date": "2026-11-23"
     },
     {
-      "molecule_id": "mol_abf0c129017d72c7",
+      "molecule_id": "mol_4f7ebc6d3445d55d",
       "name": "MET097",
       "area": "endocrinology",
       "modality": "small_molecule",
@@ -265,7 +274,7 @@
       "last_event_date": "2026-11-12"
     },
     {
-      "molecule_id": "mol_965de43b59684956",
+      "molecule_id": "mol_f0df375503fd3620",
       "name": "YTS109 cell",
       "area": "immunology",
       "modality": "small_molecule",
@@ -274,7 +283,7 @@
       "last_event_date": "2026-10-22"
     },
     {
-      "molecule_id": "mol_6a845f9f2ea822e0",
+      "molecule_id": "mol_253a092a82e4cb61",
       "name": "Eloralintide",
       "area": "endocrinology",
       "modality": "biologic",
@@ -283,7 +292,7 @@
       "last_event_date": "2026-11-24"
     },
     {
-      "molecule_id": "mol_40fb64a163cc6dff",
+      "molecule_id": "mol_1098fdc99839ec3a",
       "name": "Oxaliplatin",
       "area": "oncology",
       "modality": "biologic",
@@ -292,7 +301,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_c0602b59fcc429e2",
+      "molecule_id": "mol_2a9ee30f28afcdfc",
       "name": "Atorvastatin",
       "area": "neurology",
       "modality": "small_molecule",
@@ -301,7 +310,7 @@
       "last_event_date": "2026-10-26"
     },
     {
-      "molecule_id": "mol_d354a32999df2dfc",
+      "molecule_id": "mol_fef871b0eddd919f",
       "name": "Amivantamab",
       "area": "oncology",
       "modality": "biologic",
@@ -310,7 +319,7 @@
       "last_event_date": "2026-11-03"
     },
     {
-      "molecule_id": "mol_858f7ac0334f4010",
+      "molecule_id": "mol_dbff553ff2c4b397",
       "name": "Linvoseltamab",
       "area": "oncology",
       "modality": "biologic",
@@ -319,7 +328,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_ede1ae00aa267850",
+      "molecule_id": "mol_f42372d1678d045c",
       "name": "D-2570",
       "area": "other",
       "modality": "small_molecule",
@@ -328,16 +337,7 @@
       "last_event_date": "2026-10-13"
     },
     {
-      "molecule_id": "mol_d06948e3e5436a47",
-      "name": "UBT251 Injection and UBT251 Injection Placebo",
-      "area": "endocrinology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 9,
-      "last_event_date": "2026-11-05"
-    },
-    {
-      "molecule_id": "mol_064dbc17a50b0e66",
+      "molecule_id": "mol_72ffa41f23c7807c",
       "name": "Olutasidenib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -346,7 +346,7 @@
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_a596255ecfe50ec8",
+      "molecule_id": "mol_7149089ef68d9eba",
       "name": "Revumenib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -355,7 +355,7 @@
       "last_event_date": "2026-11-12"
     },
     {
-      "molecule_id": "mol_560968fb2930ce22",
+      "molecule_id": "mol_edbe06dda2263b16",
       "name": "Luspatercept",
       "area": "hematology",
       "modality": "biologic",
@@ -364,7 +364,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_b8fa8b01bae9d221",
+      "molecule_id": "mol_dddaddf500e82157",
       "name": "CM512",
       "area": "immunology",
       "modality": "biologic",
@@ -373,7 +373,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_5187bb7c0273042d",
+      "molecule_id": "mol_7ad088999f5d10b5",
       "name": "Talquetamab",
       "area": "oncology",
       "modality": "biologic",
@@ -382,7 +382,7 @@
       "last_event_date": "2026-11-06"
     },
     {
-      "molecule_id": "mol_bccca78132ee83c4",
+      "molecule_id": "mol_1261ba2c594620db",
       "name": "Busulfan",
       "area": "oncology",
       "modality": "cell_therapy",
@@ -391,7 +391,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_b4a9f6a3c7c039f6",
+      "molecule_id": "mol_872a8a6d45a67b4b",
       "name": "VCT220",
       "area": "endocrinology",
       "modality": "small_molecule",
@@ -400,7 +400,7 @@
       "last_event_date": "2026-11-10"
     },
     {
-      "molecule_id": "mol_4a9942c423667138",
+      "molecule_id": "mol_a73cb836dce3b6fb",
       "name": "rapcabtagene autoleucel",
       "area": "immunology",
       "modality": "biologic",
@@ -409,7 +409,7 @@
       "last_event_date": "2026-10-27"
     },
     {
-      "molecule_id": "mol_eade4556d0d5bb45",
+      "molecule_id": "mol_5e8f1b0b03edc284",
       "name": "Asciminib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -418,7 +418,7 @@
       "last_event_date": "2026-11-13"
     },
     {
-      "molecule_id": "mol_7a1b2311da1f68b3",
+      "molecule_id": "mol_a04d4a45ca0394d0",
       "name": "Zongertinib",
       "area": "other",
       "modality": "small_molecule",
@@ -427,7 +427,7 @@
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_5e6336489efb6e94",
+      "molecule_id": "mol_6e49f2b49e93d317",
       "name": "Lidocaine",
       "area": "oncology",
       "modality": "small_molecule",
@@ -436,7 +436,7 @@
       "last_event_date": "2026-11-16"
     },
     {
-      "molecule_id": "mol_d83fa93a81debe8c",
+      "molecule_id": "mol_802c5bb7cd5c0817",
       "name": "Everolimus",
       "area": "oncology",
       "modality": "small_molecule",
@@ -445,7 +445,7 @@
       "last_event_date": "2026-11-18"
     },
     {
-      "molecule_id": "mol_7f42b63ba8135bf1",
+      "molecule_id": "mol_b9501ced11c0cc50",
       "name": "VC005",
       "area": "dermatology",
       "modality": "small_molecule",
@@ -454,7 +454,7 @@
       "last_event_date": "2026-10-20"
     },
     {
-      "molecule_id": "mol_c16af72af676ede4",
+      "molecule_id": "mol_360ac2f93d8eb31a",
       "name": "Fluorouracil",
       "area": "oncology",
       "modality": "small_molecule",
@@ -465,7 +465,7 @@
   ],
   "changes": [
     {
-      "molecule_id": "mol_0c49461be62753b6",
+      "molecule_id": "mol_d65de6eaa0dcf303",
       "name": "Psilocybin-assisted Psychotherapy",
       "area": "other",
       "modality": "small_molecule",
@@ -474,7 +474,7 @@
       "last_event_date": "2026-11-27",
       "changes": {
         "new_trials": 101,
-        "negative_status": "SUSPENDED",
+        "negative_status": "WITHDRAWN",
         "new_countries": [
           "Israel",
           "Pakistan",
@@ -486,7 +486,7 @@
       }
     },
     {
-      "molecule_id": "mol_d17aa9942f6118e8",
+      "molecule_id": "mol_38a8424d0ce3a1dc",
       "name": "Pembrolizumab",
       "area": "oncology",
       "modality": "biologic",
@@ -510,19 +510,19 @@
       }
     },
     {
-      "molecule_id": "mol_016c3763ca80ccd7",
-      "name": "IBI363",
+      "molecule_id": "mol_368292d984c3aa4a",
+      "name": "Adebrelimab",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 86,
+      "n_events": 88,
       "last_event_date": "2026-11-27",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 66,
+        "new_trials": 67,
         "new_countries": [
           "Austria",
           "Belgium",
@@ -534,7 +534,7 @@
       }
     },
     {
-      "molecule_id": "mol_2a4a7f39fbbcee60",
+      "molecule_id": "mol_25a88c96b6c8f5c4",
       "name": "Iparomlimab/Tuvonralimab",
       "area": "oncology",
       "modality": "small_molecule",
@@ -551,19 +551,19 @@
       }
     },
     {
-      "molecule_id": "mol_8a80c5dc945bb75a",
-      "name": "Ivonescimab Combined With Chemotherapy",
+      "molecule_id": "mol_f344c5e65cd6aacb",
+      "name": "AK112",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 74,
+      "n_events": 68,
       "last_event_date": "2026-11-25",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 54,
+        "new_trials": 52,
         "new_countries": [
           "Austria",
           "France",
@@ -577,7 +577,7 @@
       }
     },
     {
-      "molecule_id": "mol_f8d3be265cc2e165",
+      "molecule_id": "mol_918a36c07d8523b7",
       "name": "Fludarabine",
       "area": "oncology",
       "modality": "cell_therapy",
@@ -601,7 +601,7 @@
       }
     },
     {
-      "molecule_id": "mol_86a5133c9ba287f1",
+      "molecule_id": "mol_4f85ac45df350b35",
       "name": "Cemiplimab",
       "area": "oncology",
       "modality": "biologic",
@@ -628,7 +628,7 @@
       }
     },
     {
-      "molecule_id": "mol_9695017670f67f7f",
+      "molecule_id": "mol_12d9e050518f49a1",
       "name": "TORIPALIMAB",
       "area": "oncology",
       "modality": "biologic",
@@ -648,12 +648,12 @@
       }
     },
     {
-      "molecule_id": "mol_b1a1f6f9b4a98342",
+      "molecule_id": "mol_1fb1fa53d775a699",
       "name": "Tislelizumab",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 49,
+      "n_events": 48,
       "last_event_date": "2026-11-19",
       "changes": {
         "new_trials": 39,
@@ -671,7 +671,7 @@
       }
     },
     {
-      "molecule_id": "mol_7a0e92c89248bf17",
+      "molecule_id": "mol_9eaf4808b95355a9",
       "name": "Tirzepatide",
       "area": "endocrinology",
       "modality": "biologic",
@@ -697,36 +697,15 @@
       }
     },
     {
-      "molecule_id": "mol_d3edd6c13c720b29",
-      "name": "Nivolumab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 41,
-      "last_event_date": "2026-11-25",
-      "changes": {
-        "new_trials": 38,
-        "negative_status": "SUSPENDED",
-        "new_countries": [
-          "Brazil",
-          "China",
-          "France",
-          "Japan",
-          "Taiwan"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_8607e6a217a43b85",
+      "molecule_id": "mol_677143034f7ecdcb",
       "name": "Semaglutide",
       "area": "endocrinology",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 38,
+      "n_events": 39,
       "last_event_date": "2026-11-27",
       "changes": {
-        "new_trials": 36,
+        "new_trials": 37,
         "negative_status": "WITHDRAWN",
         "new_countries": [
           "Austria",
@@ -740,20 +719,45 @@
       }
     },
     {
-      "molecule_id": "mol_2e3c46bdfb8ef7a5",
-      "name": "Sintilimab",
+      "molecule_id": "mol_88e46ba3e5aa650f",
+      "name": "Nivolumab",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 34,
-      "last_event_date": "2026-10-27",
+      "n_events": 39,
+      "last_event_date": "2026-11-25",
       "changes": {
-        "new_trials": 24,
+        "new_trials": 36,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "Australia",
+          "Brazil",
+          "China",
+          "France",
+          "Taiwan"
+        ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_82e33461e6d4e961",
+      "molecule_id": "mol_fc625c37149fecaa",
+      "name": "Sintilimab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 35,
+      "last_event_date": "2026-10-27",
+      "changes": {
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 25,
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_7716f5364029fe5a",
       "name": "Zanzalintinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -766,7 +770,7 @@
           "to": "2/3"
         },
         "new_trials": 31,
-        "negative_status": "SUSPENDED",
+        "negative_status": "WITHDRAWN",
         "new_countries": [
           "Australia",
           "Austria",
@@ -780,7 +784,7 @@
       }
     },
     {
-      "molecule_id": "mol_677726b69e28a437",
+      "molecule_id": "mol_834f993005671bfd",
       "name": "Ruxolitinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -802,7 +806,7 @@
       }
     },
     {
-      "molecule_id": "mol_f11523e9240dfa3f",
+      "molecule_id": "mol_4f9f65a775d69624",
       "name": "Venetoclax",
       "area": "oncology",
       "modality": "small_molecule",
@@ -827,27 +831,7 @@
       }
     },
     {
-      "molecule_id": "mol_15a8573189ed5f4b",
-      "name": "Becotatug Vedotin",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 32,
-      "last_event_date": "2026-11-18",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 31,
-        "new_countries": [
-          "China"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_e8167a5ce1dc84b8",
+      "molecule_id": "mol_81e088d07af74a8a",
       "name": "Dexamethasone",
       "area": "oncology",
       "modality": "oligonucleotide",
@@ -868,7 +852,7 @@
       }
     },
     {
-      "molecule_id": "mol_08e8f97eaccf0503",
+      "molecule_id": "mol_22a52487ad9fce60",
       "name": "Dapagliflozin",
       "area": "cardiology",
       "modality": "small_molecule",
@@ -890,7 +874,7 @@
       }
     },
     {
-      "molecule_id": "mol_0347c6ba4c70586e",
+      "molecule_id": "mol_c92c3fe1e86a9a08",
       "name": "Ketamine",
       "area": "psychiatry",
       "modality": "small_molecule",
@@ -911,7 +895,7 @@
       }
     },
     {
-      "molecule_id": "mol_01f5416cee1652d8",
+      "molecule_id": "mol_99527e432d52c2b3",
       "name": "Durvalumab",
       "area": "oncology",
       "modality": "biologic",
@@ -937,7 +921,7 @@
       }
     },
     {
-      "molecule_id": "mol_37079b6c99020884",
+      "molecule_id": "mol_79a31b9374d13e53",
       "name": "Azacitidine",
       "area": "oncology",
       "modality": "small_molecule",
@@ -956,15 +940,15 @@
       }
     },
     {
-      "molecule_id": "mol_d0b5354a3985df71",
+      "molecule_id": "mol_86b49243738d3e6a",
       "name": "Dexmedetomidine",
       "area": "other",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 28,
+      "n_events": 29,
       "last_event_date": "2026-11-16",
       "changes": {
-        "new_trials": 20,
+        "new_trials": 21,
         "negative_status": "WITHDRAWN",
         "new_countries": [
           "Australia",
@@ -978,7 +962,7 @@
       }
     },
     {
-      "molecule_id": "mol_0e85e3af444ed9e1",
+      "molecule_id": "mol_ed9e737c75d91633",
       "name": "Empagliflozin",
       "area": "cardiology",
       "modality": "small_molecule",
@@ -1000,7 +984,7 @@
       }
     },
     {
-      "molecule_id": "mol_c0d791e3170da782",
+      "molecule_id": "mol_e0fb13751760c828",
       "name": "SHR-A1811",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1013,7 +997,7 @@
       }
     },
     {
-      "molecule_id": "mol_027c14fbc7be54a3",
+      "molecule_id": "mol_3aada7e3c3609a8a",
       "name": "Serplulimab",
       "area": "oncology",
       "modality": "biologic",
@@ -1030,7 +1014,7 @@
       }
     },
     {
-      "molecule_id": "mol_123ad2606e7441bb",
+      "molecule_id": "mol_8898cfb27a9e37d3",
       "name": "Cannabidiol",
       "area": "other",
       "modality": "small_molecule",
@@ -1049,7 +1033,7 @@
       }
     },
     {
-      "molecule_id": "mol_183a1ee219abb2d6",
+      "molecule_id": "mol_77c348d51eb3ec48",
       "name": "Zanubrutinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1071,7 +1055,7 @@
       }
     },
     {
-      "molecule_id": "mol_84ce71618d2f1712",
+      "molecule_id": "mol_b289221dcaee21d6",
       "name": "Disitamab Vedotin",
       "area": "oncology",
       "modality": "biologic",
@@ -1097,7 +1081,7 @@
       }
     },
     {
-      "molecule_id": "mol_55851a7bf0a46cb9",
+      "molecule_id": "mol_fd39a65ca7389e35",
       "name": "Sirolimus",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1114,7 +1098,7 @@
       }
     },
     {
-      "molecule_id": "mol_68bc3673c1457651",
+      "molecule_id": "mol_b3863dbfefd8b683",
       "name": "Lenvatinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1135,7 +1119,7 @@
       }
     },
     {
-      "molecule_id": "mol_e3cc2a280ba8ba49",
+      "molecule_id": "mol_cdfb7c0d0450953f",
       "name": "Capecitabine",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1152,7 +1136,7 @@
       }
     },
     {
-      "molecule_id": "mol_2239b8afe43b2097",
+      "molecule_id": "mol_a8aae313e3d42388",
       "name": "Blinatumomab",
       "area": "oncology",
       "modality": "biologic",
@@ -1175,7 +1159,7 @@
       }
     },
     {
-      "molecule_id": "mol_28a01164ac1da843",
+      "molecule_id": "mol_aeeeed7a6f7c51ae",
       "name": "Pirtobrutinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1198,7 +1182,7 @@
       }
     },
     {
-      "molecule_id": "mol_b3ac932cc912f124",
+      "molecule_id": "mol_b3c56e34bd53d250",
       "name": "Glofitamab",
       "area": "oncology",
       "modality": "biologic",
@@ -1219,7 +1203,7 @@
       }
     },
     {
-      "molecule_id": "mol_b337874b96c03c65",
+      "molecule_id": "mol_5f715006adc42d95",
       "name": "BL-B01D1",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1245,7 +1229,7 @@
       }
     },
     {
-      "molecule_id": "mol_b3d91b879c8c85fd",
+      "molecule_id": "mol_b3e15370451bdbbd",
       "name": "Cadonilimab",
       "area": "oncology",
       "modality": "biologic",
@@ -1262,7 +1246,7 @@
       }
     },
     {
-      "molecule_id": "mol_3be50fb81575e7c6",
+      "molecule_id": "mol_9f1e6ac43e8b77d2",
       "name": "Retlirafusp Alfa",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1275,7 +1259,7 @@
       }
     },
     {
-      "molecule_id": "mol_773282dcfcb9405f",
+      "molecule_id": "mol_4ee2ce808793050e",
       "name": "Trastuzumab deruxtecan",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1298,7 +1282,7 @@
       }
     },
     {
-      "molecule_id": "mol_e72638abcbe8357c",
+      "molecule_id": "mol_f2d2afff45e30d18",
       "name": "Atezolizumab",
       "area": "oncology",
       "modality": "biologic",
@@ -1317,7 +1301,7 @@
       }
     },
     {
-      "molecule_id": "mol_5fa9d8db8ec79376",
+      "molecule_id": "mol_f297b6f0b95c98e9",
       "name": "orelabrutinib",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1330,7 +1314,7 @@
       }
     },
     {
-      "molecule_id": "mol_5f0c323c366ff34c",
+      "molecule_id": "mol_6ba8a7418cbe7e92",
       "name": "Camrelizumab",
       "area": "oncology",
       "modality": "biologic",
@@ -1346,7 +1330,7 @@
       }
     },
     {
-      "molecule_id": "mol_f8de26e5f83b2036",
+      "molecule_id": "mol_6caaa23821b898b2",
       "name": "Baricitinib",
       "area": "dermatology",
       "modality": "small_molecule",
@@ -1364,7 +1348,7 @@
       }
     },
     {
-      "molecule_id": "mol_2dc40efeace6180b",
+      "molecule_id": "mol_6e52de1c659397b5",
       "name": "Sacituzumab Govitecan",
       "area": "oncology",
       "modality": "small_molecule",
@@ -1385,7 +1369,7 @@
       }
     },
     {
-      "molecule_id": "mol_a9aa1913cdae0360",
+      "molecule_id": "mol_74ac5be900ac6f5f",
       "name": "melatonin",
       "area": "other",
       "modality": "small_molecule",
@@ -1404,7 +1388,25 @@
       }
     },
     {
-      "molecule_id": "mol_bef23d682ed8b2eb",
+      "molecule_id": "mol_1f3ab99e999a0835",
+      "name": "Immunotherapy",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 17,
+      "last_event_date": "2026-11-24",
+      "changes": {
+        "new_trials": 12,
+        "new_countries": [
+          "Germany",
+          "Switzerland",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_ffcc47d7ce9a89f7",
       "name": "Obinutuzumab",
       "area": "oncology",
       "modality": "biologic",
@@ -1426,8 +1428,8 @@
       }
     },
     {
-      "molecule_id": "mol_b6a7f0b29c1ac0a1",
-      "name": "HLX43",
+      "molecule_id": "mol_16762739e4b890b9",
+      "name": "HLX07",
       "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2/3",
@@ -1446,30 +1448,8 @@
       }
     },
     {
-      "molecule_id": "mol_b97fc92bc1b45a83",
-      "name": "Immunotherapy",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 16,
-      "last_event_date": "2026-11-24",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 12,
-        "new_countries": [
-          "Germany",
-          "Switzerland",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_5d631c00b615bb7c",
-      "name": "CD123/CD33 CART",
+      "molecule_id": "mol_234e4901777f1e7b",
+      "name": "Mosunetuzumab",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
@@ -1490,7 +1470,7 @@
       }
     },
     {
-      "molecule_id": "mol_c4b9990e2d2f91e6",
+      "molecule_id": "mol_9482395f8036d356",
       "name": "Nab paclitaxel",
       "area": "oncology",
       "modality": "biologic",
@@ -1506,6 +1486,30 @@
         "new_countries": [
           "Canada",
           "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_6781568aeac5c295",
+      "name": "Ipilimumab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2",
+      "n_events": 15,
+      "last_event_date": "2026-10-19",
+      "changes": {
+        "phase_up": {
+          "from": "1",
+          "to": "2"
+        },
+        "new_trials": 14,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "China",
+          "France",
+          "Germany",
+          "United Kingdom"
         ],
         "changed": true
       }
@@ -1988,7 +1992,7 @@
     {
       "event_id": "clinicaltrials_gov:NCT07504588:2026-11-27",
       "registry_id": "NCT07504588",
-      "molecule": "IBI363",
+      "molecule": "Adebrelimab",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
@@ -2315,35 +2319,35 @@
     }
   ],
   "new_events_by_molecule": {
-    "mol_0c49461be62753b6": 101,
-    "mol_d17aa9942f6118e8": 85,
-    "mol_2a4a7f39fbbcee60": 68,
-    "mol_016c3763ca80ccd7": 66,
-    "mol_f8d3be265cc2e165": 58,
-    "mol_8a80c5dc945bb75a": 54,
-    "mol_86a5133c9ba287f1": 51,
-    "mol_c78c33fae17ca2d7": 46,
-    "mol_7a0e92c89248bf17": 46,
-    "mol_9695017670f67f7f": 41,
-    "mol_b1a1f6f9b4a98342": 39,
-    "mol_d3edd6c13c720b29": 38,
-    "mol_8607e6a217a43b85": 36,
-    "mol_82e33461e6d4e961": 31,
-    "mol_15a8573189ed5f4b": 31,
-    "mol_677726b69e28a437": 29,
-    "mol_f11523e9240dfa3f": 28,
-    "mol_30749ba0acb94b41": 28,
-    "mol_36a343927a36a7ae": 27,
-    "mol_0e85e3af444ed9e1": 27,
-    "mol_e8167a5ce1dc84b8": 26,
-    "mol_37079b6c99020884": 26,
-    "mol_0347c6ba4c70586e": 25,
-    "mol_01f5416cee1652d8": 24,
-    "mol_027c14fbc7be54a3": 24,
-    "mol_2e3c46bdfb8ef7a5": 24,
-    "mol_08e8f97eaccf0503": 23,
-    "mol_68bc3673c1457651": 22,
-    "mol_c0d791e3170da782": 21,
-    "mol_28a01164ac1da843": 21
+    "mol_d65de6eaa0dcf303": 101,
+    "mol_38a8424d0ce3a1dc": 85,
+    "mol_25a88c96b6c8f5c4": 68,
+    "mol_368292d984c3aa4a": 67,
+    "mol_918a36c07d8523b7": 58,
+    "mol_f344c5e65cd6aacb": 52,
+    "mol_4f85ac45df350b35": 51,
+    "mol_727f87c5b5e35f21": 46,
+    "mol_9eaf4808b95355a9": 46,
+    "mol_12d9e050518f49a1": 41,
+    "mol_1fb1fa53d775a699": 39,
+    "mol_677143034f7ecdcb": 37,
+    "mol_88e46ba3e5aa650f": 36,
+    "mol_7716f5364029fe5a": 31,
+    "mol_e42af9f6e2a8c18a": 31,
+    "mol_834f993005671bfd": 29,
+    "mol_4f9f65a775d69624": 28,
+    "mol_41e29db7c76a3ce6": 28,
+    "mol_5c462d23eed7ffb0": 27,
+    "mol_ed9e737c75d91633": 27,
+    "mol_81e088d07af74a8a": 26,
+    "mol_79a31b9374d13e53": 26,
+    "mol_c92c3fe1e86a9a08": 25,
+    "mol_fc625c37149fecaa": 25,
+    "mol_99527e432d52c2b3": 24,
+    "mol_3aada7e3c3609a8a": 24,
+    "mol_22a52487ad9fce60": 23,
+    "mol_b3863dbfefd8b683": 22,
+    "mol_e0fb13751760c828": 21,
+    "mol_aeeeed7a6f7c51ae": 21
   }
 }

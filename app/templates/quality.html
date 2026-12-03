@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Качество{% endblock %}
+{% block content %}
+<h1 class="view-title">Проверка качества <span class="subtle">{{ audit.generated_at or 'аудит не собран' }}</span></h1>
+<p class="subline">Критические проверки и рекомендательные замечания. Пропуск — это пробел, а не ноль.</p>
+{% if audit %}
+<div class="kpis">
+  <article class="kpi"><div class="kpi-label">Событий</div><div class="kpi-value">{{ audit.totals.events }}</div></article>
+  <article class="kpi"><div class="kpi-label">Молекул</div><div class="kpi-value">{{ audit.totals.molecules }}</div></article>
+  <article class="kpi"><div class="kpi-label">Дублей событий</div><div class="kpi-value">{{ audit.duplicates.event_level.count }}</div></article>
+  <article class="kpi"><div class="kpi-label">Критические проверки</div><div class="kpi-value">{{ 'OK' if audit.all_passed else 'замечания' }}</div></article>
+</div>
+<div class="economy-grid">
+  <section class="panel"><div class="panel-head">Проверки</div><div class="table-wrap"><table><thead><tr><th>Проверка</th><th>Тип</th><th>Результат</th></tr></thead><tbody>
+    {% for name, ok in audit.checks.items() %}<tr><td>{{ name }}</td><td>{{ 'критичная' if name in audit.critical_checks else 'рекомендательная' }}</td><td><span class="tag">{{ 'OK' if ok else 'замечание' }}</span></td></tr>{% endfor %}
+  </tbody></table></div></section>
+  <section class="panel"><div class="panel-head">Пропуски в событиях</div><div class="table-wrap"><table><thead><tr><th>Поле</th><th>Пропущено</th><th>Доля</th></tr></thead><tbody>
+    {% for field, stat in audit.missing.events.items() %}<tr><td>{{ field }}</td><td>{{ stat.count }}</td><td>{{ (stat.share * 100)|round(1) }}%</td></tr>{% endfor %}
+  </tbody></table></div></section>
+</div>
+<section class="panel spaced"><div class="panel-head">Пересечения когорт</div><div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>Jaccard</th><th>Биомаркеры</th><th>Линии</th></tr></thead><tbody>
+  {% for p in audit.cohort_overlaps %}<tr><td>{{ p.a }}</td><td>{{ p.b }}</td><td>{{ p.biomarker_jaccard }}</td><td>{{ p.shared_biomarkers|join(', ') or '—' }}</td><td>{{ p.shared_lines|join(', ') or '—' }}</td></tr>{% else %}<tr><td colspan="5"><div class="empty">Пересечений выше порога нет.</div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel spaced"><div class="panel-head">Покрытие источников</div><div class="table-wrap"><table><thead><tr><th>Срез</th><th>Источник</th><th>Статус</th><th>Записей</th></tr></thead><tbody>
+  {% for s in audit.source_coverage.sources %}<tr><td>{{ s.slice }}</td><td>{{ s.source }}</td><td>{{ s.status }}</td><td>{{ s.records }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% else %}
+<section class="panel"><div class="empty">Аудит не собран. Выполните <code>python -m radar.cli reports</code>.</div></section>
+{% endif %}
+{% endblock %}

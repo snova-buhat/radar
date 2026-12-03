@@ -1,6 +1,6 @@
 molecule_id,name,area,modality,max_phase,score,n_events,last_event_date,delta,data_gaps
-mol_262cc09d74977c58,TL-925,ophthalmology,small_molecule,2,78.8,3,2026-11-16,"{""new_trials"": 2, ""changed"": true}",
-mol_3bc101f82d6a7f67,RSS0393,immunology,small_molecule,2,78.6,3,2026-04-29,"{""new_trials"": 2, ""new_countries"": [""China""], ""changed"": true}",
-mol_27d08e31bd652819,Andecaliximab,musculoskeletal,biologic,2/3,77.1,2,2026-11-05,"{""kind"": ""new_molecule"", ""vs"": ""2025-06-30""}",
-mol_a109f1f8959dc7a8,neflamapimod,neurology,small_molecule,2,76.5,3,2026-10-28,"{""kind"": ""new_molecule"", ""vs"": ""2025-06-30""}",
-mol_b67bbcaafb06acf5,CID-103,hematology,small_molecule,2,74.7,3,2026-11-18,"{""phase_up"": {""from"": ""1/2"", ""to"": ""2""}, ""new_trials"": 2, ""changed"": true}",
+mol_33c9a705a95582c7,Visugromab RDE,oncology,biologic,2/3,83.4,4,2026-11-23,"{""kind"": ""new_molecule"", ""vs"": ""2025-06-30""}",нет данных о зарегистрированных альтернативах в РФ
+mol_bc483ed50f103770,SYH2062,cardiology,small_molecule,2,83.1,2,2026-11-16,"{""phase_up"": {""from"": ""1"", ""to"": ""2""}, ""new_trials"": 1, ""changed"": true}",нет данных о зарегистрированных альтернативах в РФ
+mol_8dd6cdbad80a6b10,RC1416,respiratory,small_molecule,2,80.6,3,2026-09-10,"{""kind"": ""new_molecule"", ""vs"": ""2025-06-30""}",нет данных о зарегистрированных альтернативах в РФ
+mol_abc781a3b78cb843,TL-925,ophthalmology,small_molecule,2,80.0,3,2026-11-16,"{""new_trials"": 2, ""changed"": true}",нет данных о зарегистрированных альтернативах в РФ
+mol_c01ccd308f62e4fe,RSS0393,immunology,small_molecule,2,79.7,3,2026-04-29,"{""new_trials"": 2, ""new_countries"": [""China""], ""changed"": true}",нет данных о зарегистрированных альтернативах в РФ

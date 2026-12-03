@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Две оси{% endblock %}
+{% block content %}
+<h1 class="view-title">Две независимые оценки <span class="subtle">наука × экономика</span></h1>
+<p class="subline">Клинический и экономический баллы считаются раздельно и не смешиваются. Сравнение и фильтрация — по двум координатам. «Скрининг» — оценка по допущениям о цене и эффекте; полный профиль её заменяет.</p>
+<div class="kpis">
+  <article class="kpi"><div class="kpi-label">Оценено экономически</div><div class="kpi-value">{{ payload.summary.assessed or 0 }}</div></article>
+  <article class="kpi"><div class="kpi-label">Без профиля</div><div class="kpi-value">{{ payload.summary.not_assessed or 0 }}</div></article>
+  <article class="kpi"><div class="kpi-label">Обе оси сильные</div><div class="kpi-value">{{ payload.summary.by_quadrant.priority or 0 }}</div></article>
+  <article class="kpi"><div class="kpi-label">Обе оси слабые</div><div class="kpi-value">{{ payload.summary.by_quadrant.low_both or 0 }}</div></article>
+</div>
+<form class="toolbar" hx-get="/fragments/economics" hx-trigger="change" hx-target="#econ-table" hx-swap="innerHTML">
+  <select name="quadrant" aria-label="Квадрант">
+    <option value="">Все квадранты</option>
+    {% for code, pair in labels.items() %}<option value="{{ code }}" {% if quadrant == code %}selected{% endif %}>{{ pair[0] }}</option>{% endfor %}
+  </select>
+  <noscript><button class="button small" type="submit">Применить</button></noscript>
+</form>
+<div class="economy-grid">
+  <section class="panel"><div class="panel-head">Кандидаты <span class="muted-light">порог 60 по каждой оси</span></div><div id="econ-table">{% include "partials/economics_table.html" %}</div></section>
+  <section class="panel"><div class="panel-head">Карта позиционирования</div><div class="panel-body">
+    <svg class="scatter" viewBox="0 0 340 260" role="img" aria-label="Наука и экономика">
+      <line x1="30" y1="230" x2="310" y2="230" stroke="#d9c5bf"/>
+      <line x1="30" y1="230" x2="30" y2="50" stroke="#d9c5bf"/>
+      <line x1="198" y1="50" x2="198" y2="230" stroke="#d9c5bf" stroke-dasharray="3 3"/>
+      <line x1="30" y1="122" x2="310" y2="122" stroke="#d9c5bf" stroke-dasharray="3 3"/>
+      {% for p in points %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="5" fill="#850027"><title>{{ p.name }}: наука {{ p.science }}, экономика {{ p.economics }}</title></circle>{% endfor %}
+      <text x="150" y="252" font-size="10" fill="#8a6874">наука →</text>
+      <text x="8" y="140" font-size="10" fill="#8a6874" transform="rotate(-90 8 140)">экономика →</text>
+    </svg>
+    <p class="subtle">Точки — только кандидаты с профилем. Остальные показаны в таблице как «не оценено».</p>
+  </div></section>
+</div>
+<p class="footer-note">Экономический балл не использует клинический и наоборот. Нет профиля — статус «не оценено», а не ноль.</p>
+{% endblock %}

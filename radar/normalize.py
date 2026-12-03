@@ -146,7 +146,9 @@ NON_MOLECULE_STARTS = (
     "exercise",
     "diet",
     "questionnaire",
+    "part ",
     "bispecific",
+    "combined",
     "anti-",
     "monoclonal",
     "recombinant",
@@ -234,11 +236,11 @@ def is_plausible_molecule(name: str) -> bool:
     text = clean_text(name).lower()
     if not text or len(text) > 60:
         return False
-    if "%" in text:
+    if "%" in text or "placebo" in text:
         return False
     if any(text.startswith(prefix) for prefix in NON_MOLECULE_STARTS):
         return False
-    if re.search(r"\bplus\b|\bvs\.?\b|\bcompared\b|\bwith\s+\w+\s+and\b", text):
+    if re.search(r"\bplus\b|\bvs\.?\b|\bcompared\b|\bcombined\b|\bwith\s+\w+\s+and\b", text):
         return False
     return len(normalize_name(text).split()) <= 4
 
@@ -263,6 +265,7 @@ class AliasRegistry:
         self.by_alias: dict[str, str] = {}
         self.merge_log: list[dict] = []
         self._index: dict[str, list[str]] = {}
+        self._resolve_cache: dict[tuple[str, str], str] = {}
         if path.exists():
             payload = json.loads(path.read_text(encoding="utf-8"))
             self.molecules = payload.get("molecules", {})
@@ -275,7 +278,7 @@ class AliasRegistry:
     def _reindex(self) -> None:
         self._index = {}
         for mol_id, rec in self.molecules.items():
-            key = normalize_name(rec["canonical"])[:3]
+            key = normalize_name(rec["canonical"])[:4]
             self._index.setdefault(key, []).append(mol_id)
 
     # -- внутреннее -------------------------------------------------------
@@ -290,7 +293,7 @@ class AliasRegistry:
                 rec["aliases"].append(alias)
                 existing.add(alias)
                 self.by_alias[alias] = mol_id
-        key = normalize_name(canonical)[:3]
+        key = normalize_name(canonical)[:4]
         bucket = self._index.setdefault(key, [])
         if mol_id not in bucket:
             bucket.append(mol_id)
@@ -304,6 +307,7 @@ class AliasRegistry:
             if alias not in kept["aliases"]:
                 kept["aliases"].append(alias)
             self.by_alias[alias] = keep
+        self._resolve_cache.clear()
         self.merge_log.append(
             {
                 "kept": keep,
@@ -342,6 +346,17 @@ class AliasRegistry:
 
         registered = {primary_norm} | code_aliases
 
+        cache_key = (primary_norm, area)
+        cached_id = self._resolve_cache.get(cache_key)
+        # Одинаковые названия встречаются в тысячах записей: кэш убирает повторный
+        # перебор кандидатов и нечёткое сравнение.
+        if cached_id and cached_id in self.molecules:
+            self._register(cached_id, primary_disp, registered)
+            self.molecules[cached_id].setdefault("area", area)
+            return Resolution(
+                cached_id, self.molecules[cached_id]["canonical"], sorted(registered), "cache"
+            )
+
         if candidates:
             candidates.sort(key=lambda x: (x[1] != "exact", x[0]))
             mol_id, how = candidates[0]
@@ -352,6 +367,7 @@ class AliasRegistry:
                     merged_from.append(other_id)
             self._register(mol_id, primary_disp, registered)
             self.molecules[mol_id].setdefault("area", area)
+            self._resolve_cache[cache_key] = mol_id
             return Resolution(
                 mol_id, self.molecules[mol_id]["canonical"], sorted(registered), how, merged_from
             )
@@ -359,13 +375,15 @@ class AliasRegistry:
         fuzzy_id = self._fuzzy_match(primary_disp, area)
         if fuzzy_id:
             self._register(fuzzy_id, primary_disp, registered)
+            self._resolve_cache[cache_key] = fuzzy_id
             return Resolution(
                 fuzzy_id, self.molecules[fuzzy_id]["canonical"], sorted(registered), "fuzzy"
             )
 
-        mol_id = "mol_" + stable_id(area, primary_norm)
+        mol_id = "mol_" + stable_id(primary_norm)
         self._register(mol_id, primary_disp, registered)
         self.molecules[mol_id].setdefault("area", area)
+        self._resolve_cache[cache_key] = mol_id
         return Resolution(mol_id, primary_disp, sorted(registered), "new")
 
     def _fuzzy_match(self, primary_disp: str, area: str) -> str | None:
@@ -373,7 +391,7 @@ class AliasRegistry:
         if is_code_like(norm) or len(norm) < 6:
             return None
         best: tuple[float, str] | None = None
-        for mol_id in self._index.get(norm[:3], [])[:800]:
+        for mol_id in self._index.get(norm[:4], [])[:200]:
             rec = self.molecules.get(mol_id)
             if not rec:
                 continue

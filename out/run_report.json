@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-29T18:55:20+00:00",
-  "runtime_sec": 163.9,
+  "generated_at": "2026-12-03T17:28:30+00:00",
+  "runtime_sec": 135.4,
   "slices": [
     {
       "id": "2025-06-30",
       "label": "Срез A",
       "cutoff": "2025-06-30",
       "counts": {
-        "events": 2052,
-        "molecules": 1593,
+        "events": 2023,
+        "molecules": 1566,
         "raw_records": 2635
       },
-      "built_at": "2026-11-29T18:52:51+00:00",
+      "built_at": "2026-12-03T17:26:26+00:00",
       "sources": [
         {
           "source": "clinicaltrials_gov",
@@ -27,7 +27,7 @@
           "geography": "JP",
           "status": "manual_export",
           "records": 0,
-          "fetched_at": "2026-11-29T18:52:37+00:00",
+          "fetched_at": "2026-12-03T17:26:14+00:00",
           "note": "Прочитан ручной экспорт: 0 записей",
           "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
         },
@@ -36,21 +36,21 @@
           "geography": "CN",
           "status": "unavailable",
           "records": 0,
-          "fetched_at": "2026-11-29T18:52:37+00:00",
+          "fetched_at": "2026-12-03T17:26:14+00:00",
           "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
           "url": "https://www.chinadrugtrials.org.cn"
         }
       ],
       "coverage": {
-        "studies": 2052,
-        "with_us_site": 284,
+        "studies": 2023,
+        "with_us_site": 283,
         "with_jp_site": 14,
-        "with_cn_site": 757,
+        "with_cn_site": 740,
         "top_countries": {
-          "China": 757,
-          "United States": 284,
+          "China": 740,
+          "United States": 283,
           "Egypt": 61,
-          "South Korea": 58,
+          "South Korea": 57,
           "Australia": 45,
           "Canada": 37,
           "Germany": 25,
@@ -61,12 +61,12 @@
           "India": 18
         },
         "by_area": {
-          "oncology": 950,
-          "other": 487,
+          "oncology": 926,
+          "other": 483,
           "immunology": 90,
           "endocrinology": 80,
           "cardiology": 67,
-          "infectious": 64,
+          "infectious": 63,
           "neurology": 61,
           "psychiatry": 35,
           "respiratory": 34,
@@ -82,10 +82,10 @@
           "rare_genetic": 2
         },
         "by_modality": {
-          "small_molecule": 1448,
-          "biologic": 375,
+          "small_molecule": 1425,
+          "biologic": 370,
           "cell_therapy": 133,
-          "oligonucleotide": 51,
+          "oligonucleotide": 50,
           "vaccine": 20,
           "gene_therapy": 16,
           "device": 9
@@ -97,11 +97,11 @@
       "label": "Срез B",
       "cutoff": "2026-11-29",
       "counts": {
-        "events": 16079,
-        "molecules": 9451,
+        "events": 15952,
+        "molecules": 9338,
         "raw_records": 19328
       },
-      "built_at": "2026-11-29T18:55:12+00:00",
+      "built_at": "2026-12-03T17:28:23+00:00",
       "sources": [
         {
           "source": "clinicaltrials_gov",
@@ -117,7 +117,7 @@
           "geography": "JP",
           "status": "manual_export",
           "records": 0,
-          "fetched_at": "2026-11-29T18:52:53+00:00",
+          "fetched_at": "2026-12-03T17:26:28+00:00",
           "note": "Прочитан ручной экспорт: 0 записей",
           "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
         },
@@ -126,57 +126,57 @@
           "geography": "CN",
           "status": "unavailable",
           "records": 0,
-          "fetched_at": "2026-11-29T18:52:53+00:00",
+          "fetched_at": "2026-12-03T17:26:28+00:00",
           "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
           "url": "https://www.chinadrugtrials.org.cn"
         }
       ],
       "coverage": {
-        "studies": 16079,
-        "with_us_site": 6141,
+        "studies": 15952,
+        "with_us_site": 6130,
         "with_jp_site": 477,
-        "with_cn_site": 4720,
+        "with_cn_site": 4644,
         "top_countries": {
-          "United States": 6141,
-          "China": 4720,
-          "Australia": 1018,
+          "United States": 6130,
+          "China": 4644,
+          "Australia": 1007,
           "Spain": 835,
-          "Canada": 805,
+          "Canada": 802,
           "France": 769,
           "United Kingdom": 715,
           "Germany": 702,
-          "South Korea": 631,
+          "South Korea": 629,
           "Italy": 551,
           "Japan": 477,
           "Poland": 397
         },
         "by_area": {
-          "oncology": 7298,
-          "other": 3065,
-          "endocrinology": 823,
-          "immunology": 775,
-          "infectious": 641,
-          "neurology": 630,
-          "cardiology": 517,
-          "psychiatry": 384,
-          "respiratory": 348,
-          "dermatology": 269,
-          "nephrology": 243,
+          "oncology": 7235,
+          "other": 3042,
+          "endocrinology": 810,
+          "immunology": 767,
+          "infectious": 638,
+          "neurology": 627,
+          "cardiology": 513,
+          "psychiatry": 381,
+          "respiratory": 347,
+          "dermatology": 267,
+          "nephrology": 242,
           "gastroenterology": 235,
           "musculoskeletal": 204,
-          "hematology": 182,
-          "ophthalmology": 144,
+          "hematology": 181,
+          "ophthalmology": 143,
           "rheumatology": 133,
-          "gynecology": 102,
+          "gynecology": 101,
           "urology": 54,
           "rare_genetic": 32
         },
         "by_modality": {
-          "small_molecule": 10932,
-          "biologic": 3290,
-          "cell_therapy": 898,
-          "oligonucleotide": 424,
-          "vaccine": 280,
+          "small_molecule": 10826,
+          "biologic": 3276,
+          "cell_therapy": 894,
+          "oligonucleotide": 422,
+          "vaccine": 279,
           "gene_therapy": 170,
           "device": 85
         }
@@ -184,60 +184,60 @@
     }
   ],
   "dedup": {
-    "molecules_in_registry": 9451,
-    "merges": 36,
+    "molecules_in_registry": 9338,
+    "merges": 33,
     "last_merges": [
       {
-        "kept": "mol_b6a7f0b29c1ac0a1",
-        "dropped": "mol_bef5c3c7feeac070",
-        "dropped_canonical": "HLX07",
+        "kept": "mol_d65de6eaa0dcf303",
+        "dropped": "mol_488dc799dd5dc8da",
+        "dropped_canonical": "PEX010-Assisted Therapy",
         "reason": "shared_code",
-        "evidence": "HLX43 dose 1 + HLX07 -> mol_bef5c3c7feeac070",
-        "at": "2026-11-29T18:45:37+00:00"
+        "evidence": "Psilocybin-assisted Psychotherapy -> mol_488dc799dd5dc8da",
+        "at": "2026-12-02T20:52:57+00:00"
       },
       {
-        "kept": "mol_0c49461be62753b6",
-        "dropped": "mol_ed1ba340cf169c03",
-        "dropped_canonical": "Psilocybin",
-        "reason": "shared_code",
-        "evidence": "Psilocybin-assisted Psychotherapy -> mol_ed1ba340cf169c03",
-        "at": "2026-11-29T18:45:45+00:00"
-      },
-      {
-        "kept": "mol_7fa867d684f4595f",
-        "dropped": "mol_e97733a80a60e1af",
+        "kept": "mol_9873ab7cfcc5847a",
+        "dropped": "mol_726d70867867c931",
         "dropped_canonical": "TPX-0005",
         "reason": "shared_code",
-        "evidence": "Repotrectinib -> mol_e97733a80a60e1af",
-        "at": "2026-11-29T18:45:53+00:00"
+        "evidence": "Repotrectinib -> mol_726d70867867c931",
+        "at": "2026-12-02T20:53:03+00:00"
       },
       {
-        "kept": "mol_da57e7ce82dab72d",
-        "dropped": "mol_8249e09aa93590c3",
+        "kept": "mol_feefd9883e5c314e",
+        "dropped": "mol_d9dc694ff8e74919",
         "dropped_canonical": "Belamaf",
         "reason": "shared_code",
-        "evidence": "Belantamab Mafodotin -> mol_8249e09aa93590c3",
-        "at": "2026-11-29T18:45:54+00:00"
+        "evidence": "Belantamab Mafodotin -> mol_d9dc694ff8e74919",
+        "at": "2026-12-02T20:53:04+00:00"
       },
       {
-        "kept": "mol_d3edd6c13c720b29",
-        "dropped": "mol_b06c58fd4b9ef19f",
-        "dropped_canonical": "ONO-4538",
+        "kept": "mol_25a88c96b6c8f5c4",
+        "dropped": "mol_c80aa787a2b820f1",
+        "dropped_canonical": "QL1706",
         "reason": "shared_code",
-        "evidence": "Nivolumab -> mol_b06c58fd4b9ef19f",
-        "at": "2026-11-29T18:45:57+00:00"
+        "evidence": "QL1706 + Lenvatinib -> mol_c80aa787a2b820f1",
+        "at": "2026-12-03T16:10:21+00:00"
+      },
+      {
+        "kept": "mol_234e4901777f1e7b",
+        "dropped": "mol_4731743c8ad83065",
+        "dropped_canonical": "CD20/BCMA-directed CAR-T cells",
+        "reason": "shared_code",
+        "evidence": "4SCAR-CD22/CD123/CD38/CD10/CD20/TSLPR -> mol_4731743c8ad83065",
+        "at": "2026-12-03T16:11:00+00:00"
       }
     ]
   },
   "diff_summary": {
-    "molecules_a": 1593,
-    "molecules_b": 9451,
-    "new_molecules": 7858,
-    "changed_molecules": 579,
+    "molecules_a": 1566,
+    "molecules_b": 9338,
+    "new_molecules": 7772,
+    "changed_molecules": 577,
     "disappeared_molecules": 0,
-    "new_events": 14027,
-    "events_a": 2052,
-    "events_b": 16079
+    "new_events": 13929,
+    "events_a": 2023,
+    "events_b": 15952
   },
   "quality": {
     "checks": {
@@ -250,13 +250,436 @@
       "every_feed_item_scored": true
     },
     "all_passed": true,
-    "events_without_endpoints": 4276,
-    "events_without_endpoints_share": 0.236
+    "events_without_endpoints": 4255,
+    "events_without_endpoints_share": 0.237
   },
   "limitations": [
     "Историческое состояние CT.gov восстановлено по LastUpdatePostDate: промежуточные версии записей недоступны.",
     "jRCT и CDE/ChiCTR не отдают машиночитаемые данные: покрытие Японии и Китая ограничено площадками в CT.gov и ручным экспортом.",
     "Значения по РФ и эпидемиология помечены как демонстрационные допущения и требуют замены выгрузкой ГРЛС и статистикой.",
     "Патентный статус не загружен: свобода операций не подтверждена."
-  ]
+  ],
+  "quality_audit": {
+    "generated_at": "2026-12-03T17:28:33+00:00",
+    "target_cohort": null,
+    "totals": {
+      "events": 15952,
+      "molecules": 9338
+    },
+    "duplicates": {
+      "event_level": {
+        "count": 0,
+        "items": []
+      },
+      "molecule_level": {
+        "count": 1,
+        "items": [
+          {
+            "normalized_name": "cm313",
+            "molecule_ids": [
+              "mol_4cebd530a37c1ba7",
+              "mol_f5364cf908f6ad06"
+            ]
+          }
+        ]
+      }
+    },
+    "missing": {
+      "events": {
+        "molecule_id": {
+          "count": 0,
+          "share": 0.0,
+          "examples": []
+        },
+        "event_date": {
+          "count": 0,
+          "share": 0.0,
+          "examples": []
+        },
+        "source_url": {
+          "count": 0,
+          "share": 0.0,
+          "examples": []
+        },
+        "countries": {
+          "count": 1869,
+          "share": 0.117,
+          "examples": [
+            "NCT07861139",
+            "NCT06709612",
+            "NCT07323576",
+            "NCT07340047",
+            "NCT07874984"
+          ]
+        },
+        "enrollment": {
+          "count": 459,
+          "share": 0.029,
+          "examples": [
+            "NCT06709612",
+            "NCT07323576",
+            "NCT07340047",
+            "NCT05539989",
+            "NCT04129515"
+          ]
+        },
+        "endpoints": {
+          "count": 3726,
+          "share": 0.234,
+          "examples": [
+            "NCT06281834",
+            "NCT06923787",
+            "NCT05994157",
+            "NCT07654231",
+            "NCT07682233"
+          ]
+        }
+      },
+      "molecules": {
+        "therapeutic_area": {
+          "count": 0,
+          "share": 0.0
+        },
+        "max_phase": {
+          "count": 0,
+          "share": 0.0
+        },
+        "conditions": {
+          "count": 0,
+          "share": 0.0
+        },
+        "n_events": {
+          "count": 0,
+          "share": 0.0
+        }
+      }
+    },
+    "cohort_overlaps": [
+      {
+        "a": "Flotufolastat F-18",
+        "b": "[68Ga]Ga-OncoACP3",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "neoplasms",
+          "prostate",
+          "prostatic"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "QLS2401",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "[68Ga]Ga-ELI421",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "Radiopharmaceuticals",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "68Ga-G21",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "adenocarcinoma",
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "AS1986NS",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "adenocarcinoma",
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "Androgen Deprivation Therapy +/- bicalutamide",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "ADT Standard of Care",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "Intense androgen deprivation therapy",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "[68Ga]Ga-PSMA-11",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "INR102",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "AAA602",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "Flotufolastat F-18",
+        "b": "INM176",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "PSMA"
+        ],
+        "shared_conditions": [
+          "prostate"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "[225Ac]Ac-AKY-1189",
+        "b": "SC-101",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "NECTIN-4"
+        ],
+        "shared_conditions": [
+          "breast",
+          "negative",
+          "tnbc",
+          "triple"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "[225Ac]Ac-AKY-1189",
+        "b": "bulumtatug fuvedotin",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "NECTIN-4"
+        ],
+        "shared_conditions": [
+          "breast",
+          "negative",
+          "triple"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "CRTKVA11-03 TCR-T Cell",
+        "b": "BGB-53038",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "KRAS"
+        ],
+        "shared_conditions": [
+          "tumors"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "CRTKVA11-03 TCR-T Cell",
+        "b": "KRAS-mutated mRNA vaccine",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "KRAS"
+        ],
+        "shared_conditions": [
+          "tumors"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "CRTKVA11-03 TCR-T Cell",
+        "b": "BAY3498264",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "KRAS"
+        ],
+        "shared_conditions": [
+          "tumors"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "CRTKVA11-03 TCR-T Cell",
+        "b": "INV-8989",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "KRAS"
+        ],
+        "shared_conditions": [
+          "tumors"
+        ],
+        "shared_lines": []
+      },
+      {
+        "a": "CRTKVA11-03 TCR-T Cell",
+        "b": "TLN-372",
+        "area": "oncology",
+        "biomarker_jaccard": 1.0,
+        "shared_biomarkers": [
+          "KRAS"
+        ],
+        "shared_conditions": [
+          "tumors"
+        ],
+        "shared_lines": []
+      }
+    ],
+    "source_coverage": {
+      "status": "ok",
+      "sources": [
+        {
+          "slice": "2025-06-30",
+          "source": "clinicaltrials_gov",
+          "status": "cache",
+          "records": 2635
+        },
+        {
+          "slice": "2025-06-30",
+          "source": "jrct",
+          "status": "manual_export",
+          "records": 0
+        },
+        {
+          "slice": "2025-06-30",
+          "source": "cde_chictr",
+          "status": "unavailable",
+          "records": 0
+        },
+        {
+          "slice": "2026-11-29",
+          "source": "clinicaltrials_gov",
+          "status": "cache",
+          "records": 19328
+        },
+        {
+          "slice": "2026-11-29",
+          "source": "jrct",
+          "status": "manual_export",
+          "records": 0
+        },
+        {
+          "slice": "2026-11-29",
+          "source": "cde_chictr",
+          "status": "unavailable",
+          "records": 0
+        }
+      ]
+    },
+    "checks": {
+      "event_duplicates_zero": true,
+      "event_date_complete": true,
+      "source_url_complete": true,
+      "endpoints_mostly_present": true,
+      "molecule_name_duplicates_zero": false
+    },
+    "critical_checks": [
+      "event_duplicates_zero",
+      "event_date_complete",
+      "source_url_complete",
+      "endpoints_mostly_present"
+    ],
+    "all_passed": true,
+    "advisory_passed": false
+  }
 }

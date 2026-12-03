@@ -12,14 +12,18 @@ from typing import Any
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.templating import Jinja2Templates
 
+from radar import card as card_mod, economics, ondemand, prostate, watchlist
 from radar.config import CLEAN, OUT, ROOT, load_config
 from radar.market import compute
 from radar.models import AREA_LABELS, MODALITY_LABELS, PHASE_LABELS, STATUS_LABELS
+from radar.prostate import assumptions as prostate_assumptions
+from radar.prostate import cohort as prostate_cohort
+from radar.prostate import econ as prostate_econ
 
 app = FastAPI(title="Радар перспективных лекарственных молекул", version="0.1.0")
 
@@ -146,40 +150,170 @@ def meta() -> dict[str, Any]:
     }
 
 
+class AssumptionIn(BaseModel):
+    value: float
+    low: float | None = None
+    high: float | None = None
+
+
+class CohortRequest(BaseModel):
+    assumptions: dict[str, AssumptionIn] = {}
+
+
+class EconRequest(BaseModel):
+    scenario: str
+    params: dict[str, float] = {}
+    cohort_patients: float | None = None
+
+
+def _prostate_payload() -> dict[str, Any]:
+    payload = prostate.load()
+    if payload is None:
+        try:
+            payload = prostate.build()
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(
+                status_code=503,
+                detail=f"Кейс РПЖ не собран: {exc}. Выполните python -m radar.cli prostate",
+            ) from exc
+    return payload
+
+
+def _economics_payload() -> dict[str, Any]:
+    payload = economics.load()
+    if payload is None:
+        try:
+            payload = economics.build_all()
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(
+                status_code=503,
+                detail=f"Экономическая ось не собрана: {exc}. Выполните python -m radar.cli economics",
+            ) from exc
+    return payload
+
+
+@app.get("/api/audit")
+def quality_audit() -> dict[str, Any]:
+    data = _read("quality_audit.json", {})
+    if not data:
+        raise HTTPException(status_code=404, detail="Аудит не собран: python -m radar.cli reports")
+    return data
+
+
+@app.get("/api/clinical")
+def clinical() -> list[dict[str, Any]]:
+    return _read("clinical.json", [])
+
+
+@app.get("/api/statistics")
+def statistics() -> dict[str, Any]:
+    return _read("statistics.json", {})
+
+
+@app.get("/api/prostate")
+def prostate_case() -> dict[str, Any]:
+    return _prostate_payload()
+
+
+@app.post("/api/prostate/cohort")
+def prostate_cohort_calc(req: CohortRequest) -> dict[str, Any]:
+    params = prostate_assumptions.defaults()
+    for key, item in req.assumptions.items():
+        if key in params:
+            params[key]["value"] = item.value
+            if item.low is not None:
+                params[key]["low"] = item.low
+            if item.high is not None:
+                params[key]["high"] = item.high
+    return prostate_cohort.compute(params)
+
+
+@app.post("/api/prostate/econ")
+def prostate_econ_calc(req: EconRequest) -> dict[str, Any]:
+    payload = _prostate_payload()
+    scenario = next((s for s in payload["scenarios"] if s["key"] == req.scenario), None)
+    if not scenario:
+        raise HTTPException(status_code=404, detail="Сценарий не найден")
+
+    params = prostate_econ.defaults()
+    for key, value in req.params.items():
+        if key in params:
+            params[key]["value"] = value
+
+    cohort = req.cohort_patients
+    if cohort is None:
+        cohort = scenario["patients_per_year"]["base"]
+
+    if "comparator_monthly_rub" in req.params:
+        comparator = req.params["comparator_monthly_rub"]
+    elif scenario["with_partner"]:
+        comparator = params["partner_monthly_rub"]["value"]
+    else:
+        comparator = None
+
+    result = prostate_econ.analyze(
+        params,
+        new_pfs_months=scenario["pfs_months"]["new"],
+        comparator_pfs_months=scenario["pfs_months"]["comparator"],
+        cohort_patients=cohort,
+        with_partner=scenario["with_partner"],
+        comparator_monthly_rub=comparator,
+    )
+    result["patients_per_year"] = round(cohort, 1)
+    return result
+
+
+@app.get("/api/economics")
+def economics_axis() -> dict[str, Any]:
+    return _economics_payload()
+
+
+@app.get("/api/economics/{molecule_id}")
+def economics_row(molecule_id: str) -> dict[str, Any]:
+    payload = _economics_payload()
+    for row in payload.get("rows", []):
+        if row.get("molecule_id") == molecule_id:
+            return row
+    raise HTTPException(status_code=404, detail="Нет экономической оценки для молекулы")
+
+
 def _page(request: Request, name: str, **context: Any) -> HTMLResponse:
     return TEMPLATES.TemplateResponse(
         request=request,
         name=name,
-        context={"request": request, **context},
+        context={"request": request, "unread": watchlist.unread_count(), **context},
     )
 
 
-def _filter_feed_items(
-    items: list[dict[str, Any]], q: str = "", area: str = "", phase: str = "", rpj: bool = False
+def _feed_ids() -> set[str]:
+    return {item["molecule_id"] for item in _read("feed.json", [])}
+
+
+def _catalog_items(
+    q: str = "", area: str = "", phase: str = "", rpj: bool = False, limit: int = 100
 ) -> list[dict[str, Any]]:
-    query = q.strip().casefold()
-    result = []
-    for item in items:
-        if area and item.get("therapeutic_area") != area:
-            continue
-        if phase and item.get("max_phase") != phase:
-            continue
+    feed = _feed_ids()
+    items = []
+    for row in ondemand.search(q, area, phase, limit=max(limit, 300)):
         searchable = " ".join(
             [
-                item.get("display_name", ""),
-                item.get("molecule_id", ""),
-                *item.get("aliases", []),
-                *item.get("conditions", []),
+                str(row.get("display_name") or ""),
+                str(row.get("molecule_id") or ""),
+                " ".join(row.get("aliases") or []),
+                " ".join(row.get("conditions") or []),
             ]
         ).casefold()
-        if query and query not in searchable:
+        if rpj and not any(token in searchable for token in ("prostat", "простат", "prostate")):
             continue
-        if rpj and not any(
-            token in searchable for token in ("prostat", "простат", "prostate")
-        ):
-            continue
-        result.append(item)
-    return result
+        item = dict(row)
+        item["area_label"] = AREA_LABELS.get(row.get("therapeutic_area"), row.get("therapeutic_area"))
+        item["modality_label"] = MODALITY_LABELS.get(row.get("modality"), row.get("modality"))
+        item["phase_label"] = PHASE_LABELS.get(row.get("max_phase"), row.get("max_phase"))
+        item["in_feed"] = row["molecule_id"] in feed
+        items.append(item)
+        if len(items) >= limit:
+            break
+    return items
 
 
 def _dossiers() -> list[dict[str, Any]]:
@@ -190,6 +324,36 @@ def _get_dossier(molecule_id: str | None) -> dict[str, Any] | None:
     if not molecule_id:
         return None
     return next((d for d in _dossiers() if d.get("molecule_id") == molecule_id), None)
+
+
+def _dossier_any(molecule_id: str | None) -> dict[str, Any] | None:
+    dossier = _get_dossier(molecule_id)
+    if dossier:
+        return dossier
+    if not molecule_id:
+        return None
+    try:
+        return ondemand.dossier(molecule_id)
+    except (KeyError, FileNotFoundError, ValueError):
+        return None
+
+
+def _dossier_choices(limit: int = 20) -> list[dict[str, Any]]:
+    built = _dossiers()
+    seen = {item["molecule_id"] for item in built}
+    choices = [
+        {"molecule_id": item["molecule_id"], "name": item.get("name"), "score": item.get("score"),
+         "built": True}
+        for item in built
+    ]
+    for row in ondemand.catalog()[:limit]:
+        if row["molecule_id"] in seen:
+            continue
+        choices.append(
+            {"molecule_id": row["molecule_id"], "name": row.get("display_name"),
+             "score": row.get("score"), "built": False}
+        )
+    return choices
 
 
 def _latest_cutoff() -> str | None:
@@ -242,7 +406,7 @@ def radar_page(
     payload = feed()
     labels = meta()["labels"]
     filters = {"q": q, "area": area, "phase": phase, "rpj": rpj}
-    items = _filter_feed_items(payload["items"], q, area, phase, rpj)
+    items = _catalog_items(q, area, phase, rpj)
     latest = payload["slices"][-1] if payload["slices"] else {}
     coverage = latest.get("coverage", {}).get("by_area", {})
     return _page(
@@ -251,6 +415,8 @@ def radar_page(
         section="radar",
         feed=payload,
         items=items,
+        total_catalog=len(ondemand.catalog()),
+        in_feed=len(_feed_ids()),
         filters=filters,
         area_labels=labels["areas"],
         phase_labels=labels["phases"],
@@ -267,7 +433,7 @@ def radar_fragment(
     phase: str = "",
     rpj: bool = False,
 ) -> HTMLResponse:
-    items = _filter_feed_items(feed()["items"], q, area, phase, rpj)
+    items = _catalog_items(q, area, phase, rpj)
     return _page(
         request,
         "partials/radar_table.html",
@@ -283,13 +449,31 @@ def slices_page(request: Request) -> HTMLResponse:
     return _page(request, "slices.html", section="slices", feed=payload, area_labels=labels, changes=_change_rows())
 
 
-def _dossier_context(molecule_id: str | None, tab: str = "clinical") -> dict[str, Any]:
-    dossier = _get_dossier(molecule_id)
+def _dossier_context(molecule_id: str | None, tab: str = "card") -> dict[str, Any]:
+    dossier = _dossier_any(molecule_id)
     report = _read("run_report.json", {})
+    validation = next(
+        (row for row in _read("clinical.json", []) if row.get("molecule_id") == molecule_id),
+        None,
+    )
+    economics_row = next(
+        (row for row in _read("economics.json", {}).get("rows", [])
+         if row.get("molecule_id") == molecule_id),
+        None,
+    )
+    card = None
+    if dossier:
+        try:
+            card = card_mod.build_card(dossier, economics_row=economics_row, validation=validation)
+        except (KeyError, ValueError, TypeError):
+            card = None
     return {
         "dossier": dossier,
         "dossiers": _dossiers(),
-        "tab": tab if tab in {"clinical", "statistics", "quality"} else "clinical",
+        "choices": _dossier_choices(),
+        "card": card,
+        "tab": tab if tab in {"card", "clinical", "statistics", "quality"} else "card",
+        "validation": validation,
         "quality": report.get("quality", {}),
         "slice_date": _latest_cutoff(),
         "generated_at": report.get("generated_at"),
@@ -297,17 +481,24 @@ def _dossier_context(molecule_id: str | None, tab: str = "clinical") -> dict[str
 
 
 @app.get("/dossier", response_class=HTMLResponse, include_in_schema=False)
-def dossier_page(request: Request, molecule_id: str | None = None, tab: str = "clinical") -> HTMLResponse:
-    context = _dossier_context(molecule_id or (_dossiers()[0]["molecule_id"] if _dossiers() else None), tab)
-    return _page(request, "dossier.html", section="dossier", **context)
+def dossier_page(
+    request: Request,
+    molecule_id: str | None = None,
+    tab: str = "card",
+    q: str = "",
+) -> HTMLResponse:
+    matches = _catalog_items(q, limit=30) if q else []
+    default_id = molecule_id or (_dossiers()[0]["molecule_id"] if _dossiers() else None)
+    context = _dossier_context(default_id, tab)
+    return _page(request, "dossier.html", section="dossier", matches=matches, q=q, **context)
 
 
 @app.get("/dossier/{molecule_id}", response_class=HTMLResponse, include_in_schema=False)
-def dossier_candidate_page(request: Request, molecule_id: str, tab: str = "clinical") -> HTMLResponse:
+def dossier_candidate_page(request: Request, molecule_id: str, tab: str = "card") -> HTMLResponse:
     context = _dossier_context(molecule_id, tab)
     if not context["dossier"]:
         raise HTTPException(status_code=404, detail="Досье не построено")
-    return _page(request, "dossier.html", section="dossier", **context)
+    return _page(request, "dossier.html", section="dossier", matches=[], q="", **context)
 
 
 @app.get("/fragments/dossier", response_class=HTMLResponse, include_in_schema=False)
@@ -316,7 +507,7 @@ def dossier_selection_fragment(request: Request, molecule_id: str | None = None)
 
 
 @app.get("/fragments/dossier/{molecule_id}", response_class=HTMLResponse, include_in_schema=False)
-def dossier_tab_fragment(request: Request, molecule_id: str, tab: str = "clinical") -> HTMLResponse:
+def dossier_tab_fragment(request: Request, molecule_id: str, tab: str = "card") -> HTMLResponse:
     context = _dossier_context(molecule_id, tab)
     if not context["dossier"]:
         raise HTTPException(status_code=404, detail="Досье не построено")
@@ -325,10 +516,91 @@ def dossier_tab_fragment(request: Request, molecule_id: str, tab: str = "clinica
 
 @app.get("/dossier/{molecule_id}/print", response_class=HTMLResponse, include_in_schema=False)
 def print_dossier(request: Request, molecule_id: str) -> HTMLResponse:
-    context = _dossier_context(molecule_id, "clinical")
+    context = _dossier_context(molecule_id, "card")
     if not context["dossier"]:
         raise HTTPException(status_code=404, detail="Досье не построено")
     return _page(request, "print_dossier.html", **context)
+
+
+def _card_for(molecule_id: str) -> dict[str, Any]:
+    context = _dossier_context(molecule_id, "card")
+    if not context["dossier"]:
+        raise HTTPException(status_code=404, detail="Молекула не найдена в каталоге")
+    if not context["card"]:
+        raise HTTPException(status_code=422, detail="Недостаточно данных для карточки")
+    return context["card"]
+
+
+@app.get("/exports/dossier/{molecule_id}.pdf", include_in_schema=False)
+def dossier_pdf(molecule_id: str) -> Response:
+    card = _card_for(molecule_id)
+    filename = f"card-{molecule_id}.pdf"
+    return Response(
+        content=card_mod.render_pdf(card),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/exports/dossier/{molecule_id}.xlsx", include_in_schema=False)
+def dossier_xlsx(molecule_id: str) -> Response:
+    card = _card_for(molecule_id)
+    filename = f"card-{molecule_id}.xlsx"
+    return Response(
+        content=card_mod.render_xlsx(card),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/catalog")
+def catalog_api(q: str = "", area: str = "", phase: str = "", limit: int = 50) -> dict[str, Any]:
+    items = _catalog_items(q, area, phase, False, limit=max(1, min(limit, 200)))
+    return {"total": len(ondemand.catalog()), "items": items}
+
+
+@app.get("/watchlist", response_class=HTMLResponse, include_in_schema=False)
+def watchlist_page(request: Request) -> HTMLResponse:
+    payload = watchlist.refresh()
+    return _page(
+        request,
+        "watchlist.html",
+        section="watchlist",
+        watch=watchlist.load(),
+        notifications=payload,
+    )
+
+
+@app.post("/watch/{molecule_id}", include_in_schema=False)
+def watch_molecule(molecule_id: str) -> RedirectResponse:
+    try:
+        watchlist.subscribe(molecule_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return RedirectResponse(f"/dossier/{molecule_id}?tab=card", status_code=303)
+
+
+@app.post("/unwatch/{molecule_id}", include_in_schema=False)
+def unwatch_molecule(molecule_id: str) -> RedirectResponse:
+    watchlist.unsubscribe(molecule_id)
+    return RedirectResponse("/watchlist", status_code=303)
+
+
+@app.post("/notifications/read", include_in_schema=False)
+def read_notifications(item_id: str = "") -> RedirectResponse:
+    watchlist.mark_read(item_id or None)
+    return RedirectResponse("/watchlist", status_code=303)
+
+
+@app.get("/api/watchlist")
+def watchlist_api() -> dict[str, Any]:
+    return {"subscriptions": watchlist.load()["subscriptions"],
+            "notifications": watchlist.notifications()}
+
+
+@app.get("/api/notifications")
+def notifications_api() -> dict[str, Any]:
+    return watchlist.notifications()
 
 
 def _market_for(dossier: dict[str, Any], price: float | None, share: float | None, launch_year: int | None) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -384,6 +656,81 @@ def economy_fragment(
     if not market_data.get("ok"):
         raise HTTPException(status_code=422, detail="Недостаточно данных для экономического расчёта")
     return _page(request, "partials/economy_results.html", dossier=dossier, market=market_data, assumptions=assumptions)
+
+
+QUADRANT_LABELS = {
+    "priority": ("Приоритет", "обе оси сильные"),
+    "science_only": ("Наука сильна", "экономика не сходится"),
+    "economics_only": ("Экономика сильна", "доказательств мало"),
+    "low_both": ("Обе оси слабые", "ни наука, ни экономика"),
+    "econ_not_assessed": ("Экономика не оценена", "нет профиля"),
+    "science_not_assessed": ("Наука не оценена", "нет среза"),
+}
+
+
+def _economics_rows(payload: dict[str, Any], quadrant: str) -> list[dict[str, Any]]:
+    rows = payload.get("rows", [])
+    if quadrant:
+        rows = [row for row in rows if row.get("quadrant") == quadrant]
+    return rows
+
+
+def _economics_points(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    points = []
+    for row in payload.get("rows", []):
+        science = (row.get("science") or {}).get("score")
+        econ = (row.get("economics") or {}).get("score")
+        if science is None or econ is None:
+            continue
+        points.append(
+            {
+                "name": row.get("name"),
+                "x": round(30 + science * 2.8, 1),
+                "y": round(230 - econ * 1.8, 1),
+                "science": science,
+                "economics": econ,
+                "quadrant": row.get("quadrant"),
+            }
+        )
+    return points
+
+
+@app.get("/prostate", response_class=HTMLResponse, include_in_schema=False)
+def prostate_page(request: Request) -> HTMLResponse:
+    return _page(request, "prostate.html", section="prostate", payload=_prostate_payload())
+
+
+@app.get("/economics", response_class=HTMLResponse, include_in_schema=False)
+def economics_page(request: Request, quadrant: str = "") -> HTMLResponse:
+    payload = _economics_payload()
+    return _page(
+        request,
+        "economics.html",
+        section="economics",
+        payload=payload,
+        rows=_economics_rows(payload, quadrant),
+        points=_economics_points(payload),
+        quadrant=quadrant,
+        labels=QUADRANT_LABELS,
+    )
+
+
+@app.get("/fragments/economics", response_class=HTMLResponse, include_in_schema=False)
+def economics_fragment(request: Request, quadrant: str = "") -> HTMLResponse:
+    payload = _economics_payload()
+    return _page(
+        request,
+        "partials/economics_table.html",
+        rows=_economics_rows(payload, quadrant),
+        quadrant=quadrant,
+        labels=QUADRANT_LABELS,
+    )
+
+
+@app.get("/quality", response_class=HTMLResponse, include_in_schema=False)
+def quality_page(request: Request) -> HTMLResponse:
+    audit = _read("quality_audit.json", {})
+    return _page(request, "quality.html", section="quality", audit=audit)
 
 
 def _csv_response(filename: str, rows: list[list[Any]]) -> StreamingResponse:

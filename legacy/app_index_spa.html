@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар перспективных молекул — Изварино Фарма</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --ink:#16202a; --muted:#5b6774;
+    --line:#dfe3e8; --accent:#0d5c63; --accent-soft:#e6f1f1;
+    --warn:#b45309; --warn-soft:#fdf1e0; --bad:#a4262c; --good:#1f6f43;
+    --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+  .head{display:flex;align-items:center;gap:20px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand b{font-size:16px;letter-spacing:.2px}
+  .brand span{color:var(--muted);font-size:12.5px}
+  .spacer{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+  .pill.ok{border-color:#bfe0cc;background:#eef8f1;color:var(--good)}
+  .pill.warn{border-color:#f0d3a8;background:var(--warn-soft);color:var(--warn)}
+  .pill.bad{border-color:#efc4c4;background:#fdeeee;color:var(--bad)}
+  main{padding:24px 0 60px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .kpi .v{font-size:24px;font-weight:650;letter-spacing:-.3px}
+  .kpi .l{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
+  @media(max-width:1080px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .card h2{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;
+    text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;background:#fafbfc}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#f7fafb}
+  tbody tr.sel{background:var(--accent-soft)}
+  .name{font-weight:600}
+  .sub{color:var(--muted);font-size:12.5px}
+  .score{display:flex;align-items:center;gap:8px;min-width:110px}
+  .bar{height:6px;width:64px;background:#eceff2;border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;background:#eef1f4;color:#3c4855}
+  .tag.new{background:#e8f4ec;color:var(--good)}
+  .tag.neg{background:#fdeeee;color:var(--bad)}
+  .tag.obs{background:var(--warn-soft);color:var(--warn)}
+  .empty{padding:28px 18px;color:var(--muted);font-size:14px}
+  .tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line);background:#fff}
+  .tabs button{border:0;background:none;padding:12px 10px;font-size:13px;color:var(--muted);
+    border-bottom:2px solid transparent;cursor:pointer}
+  .tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  .tabbody{padding:16px 18px}
+  h3{margin:18px 0 8px;font-size:14px}
+  h3:first-child{margin-top:0}
+  dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13.5px}
+  dt{color:var(--muted)}
+  dd{margin:0}
+  .rec{border-left:3px solid var(--accent);background:#f7fbfb;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px}
+  .rec b{font-size:15px}
+  .muted{color:var(--muted);font-size:13px}
+  .comp{margin-bottom:10px}
+  .comp .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+  .comp .bar{width:100%;height:5px}
+  .inset{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafbfc}
+  .evt{border-bottom:1px dashed var(--line);padding:8px 0;font-size:13px}
+  .evt:last-child{border-bottom:0}
+  .evt a{color:var(--accent);text-decoration:none}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .calc label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 3px}
+  .calc input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .note{font-size:12.5px;color:var(--warn);background:var(--warn-soft);border:1px solid #f0d3a8;
+    padding:8px 10px;border-radius:8px;margin-top:10px}
+  .src{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .src:last-child{border-bottom:0}
+  .src .st{font-weight:600;white-space:nowrap}
+  .st.live{color:var(--good)} .st.unavailable{color:var(--bad)} .st.manual_export{color:var(--warn)} .st.cache{color:var(--warn)}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.6}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .scroll{max-height:520px;overflow:auto}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .nav{display:flex;gap:4px;background:#eef1f4;padding:3px;border-radius:9px}
+  .nav button{border:0;background:none;padding:7px 12px;border-radius:7px;font:inherit;font-size:13px;
+    color:var(--muted);cursor:pointer}
+  .nav button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+  .badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;vertical-align:middle}
+  .badge.data{background:#e8f4ec;color:var(--good)}
+  .badge.assumption{background:var(--warn-soft);color:var(--warn)}
+  .funnel{display:grid;gap:6px}
+  .fstep{display:grid;grid-template-columns:minmax(180px,1.4fr) 70px 90px 90px;gap:10px;align-items:center;
+    font-size:13px;border-bottom:1px dashed var(--line);padding:6px 0}
+  .fstep .lbl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .fstep .num{text-align:right;font-variant-numeric:tabular-nums}
+  .fstep .bar{height:5px;width:100%;background:#eceff2;border-radius:3px;overflow:hidden}
+  .fstep .bar i{display:block;height:100%;background:var(--accent)}
+  .scn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.scn{grid-template-columns:1fr}}
+  .scn .box{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fafbfc}
+  .scn .box h4{margin:0 0 6px;font-size:15px}
+  .metric{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .metric:last-child{border-bottom:0}
+  .metric b{font-variant-numeric:tabular-nums}
+  .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .inputs label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+  .inputs input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;
+    font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .econ-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+  @media(max-width:980px){.econ-grid{grid-template-columns:1fr}}
+  .scatter{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fafbfc}
+  .scatter .grid{stroke:#e6eaee;stroke-width:1}
+  .scatter .axis{stroke:#c2cad3;stroke-width:1}
+  .scatter .pt{fill:var(--accent);opacity:.85}
+  .scatter .lbl{font-size:9px;fill:#5b6774}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">
+    <b>Изварино Фарма · Радар молекул</b>
+    <span>Прототип: поиск → дедупликация → оценка → досье → расчёт РФ</span>
+  </div>
+  <nav class="nav">
+    <button class="on" data-view="radar">Радар молекул</button>
+    <button data-view="prostate">РПЖ-кейс</button>
+  </nav>
+  <div class="spacer"></div>
+  <span class="pill" id="runmeta">загрузка…</span>
+  <span class="pill" id="quality">—</span>
+</div></header>
+
+<main class="wrap" id="view-radar">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <section class="card">
+      <h2>Выпуск радара</h2>
+      <div id="feed"><div class="empty">Загрузка…</div></div>
+    </section>
+    <aside class="card" id="detail">
+      <h2>Досье кандидата</h2>
+      <div class="empty">Выберите кандидата в таблице, чтобы открыть досье, скоринг, исследования и расчёт по РФ.</div>
+    </aside>
+  </div>
+
+  <div class="split" style="margin-top:20px">
+    <section class="card">
+      <h2>Дифф срезов A → B</h2>
+      <div class="tabbody" id="diff"><div class="empty">Нет данных диффа</div></div>
+    </section>
+    <section class="card">
+      <h2>Источники и ограничения</h2>
+      <div class="tabbody" id="sources"><div class="empty">Нет данных</div></div>
+    </section>
+  </div>
+
+  <p class="foot">
+    Балл — приоритизация, а не вердикт: он складывается из зрелости фазы, качества доказательств,
+    дифференциации, конкуренции, дефицита терапии в РФ и производственной реализуемости.
+    Все допущения по РФ и эпидемиологии помечены как демонстрационные и редактируются в расчёте.
+    Даты события, публикации и загрузки хранятся раздельно.
+  </p>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Аудит качества и клиническая сопоставимость</h2>
+    <div class="tabbody" id="audit"><div class="empty">Запустите <code>python -m radar.cli reports</code></div></div>
+  </section>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Две независимые оценки: наука × экономика</h2>
+    <div class="tabbody" id="economics"><div class="empty">Запустите <code>python -m radar.cli economics</code></div></div>
+  </section>
+</main>
+
+<main class="wrap" id="view-prostate" hidden>
+  <div class="kpis" id="p-kpis"></div>
+
+  <div class="split">
+    <section class="card">
+      <h2>Позиционирование олапариба</h2>
+      <div class="tabbody" id="p-scenarios"><div class="empty">Загрузка…</div></div>
+    </section>
+    <section class="card">
+      <h2>Регистрация и доказательная база</h2>
+      <div class="tabbody" id="p-registration"><div class="empty">Загрузка…</div></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Когорта: воронка от новых случаев к пациентам на терапии</h2>
+    <div class="tabbody">
+      <div id="p-cohort"><div class="empty">Загрузка…</div></div>
+      <div class="inputs" id="p-cohort-inputs"></div>
+      <div style="margin-top:10px"><button class="btn primary" id="p-cohort-btn">Пересчитать когорту</button></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Экономика: стоимость схемы, CER / ICER, бюджет</h2>
+    <div class="tabbody" id="p-econ"><div class="empty">Загрузка…</div></div>
+  </section>
+
+  <div class="split" style="margin-top:20px">
+    <section class="card">
+      <h2>Сравнение исследований mCRPC</h2>
+      <div class="tabbody scroll" id="p-trials"><div class="empty">Загрузка…</div></div>
+    </section>
+    <section class="card">
+      <h2>Решение по компании</h2>
+      <div class="tabbody" id="p-decision"><div class="empty">Загрузка…</div></div>
+    </section>
+  </div>
+
+  <p class="foot" id="p-limits"></p>
+</main>
+
+<script>
+const state = { feed:null, selected:null, dossier:null };
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function boot(){
+  try{
+    const r = await fetch('/api/feed');
+    state.feed = await r.json();
+  }catch(e){
+    document.getElementById('feed').innerHTML = '<div class="empty">Радар ещё не запускался: выполните <code>python -m radar.cli run</code>.</div>';
+    return;
+  }
+  renderMeta(); renderKpis(); renderFeed(); renderDiff(); renderSources(); loadQuality(); loadEconomics();
+}
+
+const estate = { data:null, filter:'all' };
+const qstate = { audit:null, clinical:{} };
+
+async function loadEconomics(){
+  try{
+    const r = await fetch('/api/economics');
+    estate.data = r.ok ? await r.json() : null;
+  }catch(e){ estate.data = null; }
+  renderEconomics();
+}
+
+const QUADRANTS = {
+  priority: ['Приоритет', 'обе оси сильные'],
+  science_only: ['Наука сильна', 'экономика слабая'],
+  economics_only: ['Экономика сильна', 'доказательств мало'],
+  low_both: ['Обе оси слабые', 'ни наука, ни экономика'],
+  econ_not_assessed: ['Экономика не оценена', 'нет профиля'],
+  science_not_assessed: ['Наука не оценена', 'нет среза'],
+};
+
+function fmtMln(v){
+  if (v === null || v === undefined) return '—';
+  if (Math.abs(v) >= 1e9) return (v / 1e9).toFixed(2) + ' млрд';
+  if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(1) + ' млн';
+  return fmt(v);
+}
+
+function renderEconomics(){
+  const el = document.getElementById('economics');
+  const d = estate.data;
+  if (!d){ el.innerHTML = '<div class="empty">Экономическая ось не собрана: <code>python -m radar.cli economics</code></div>'; return; }
+  const s = d.summary || {};
+  const chips = ['priority','science_only','economics_only','low_both','econ_not_assessed']
+    .map(q => `<span class="tag">${QUADRANTS[q][0]}: ${(s.by_quadrant||{})[q]||0}</span>`).join(' ');
+  const rows = (d.rows || []).filter(r => estate.filter === 'all' || r.quadrant === estate.filter);
+  const scored = (d.rows || []).filter(r => r.science.score != null && r.economics.score != null);
+
+  const table = `<table><thead><tr>
+      <th>Кандидат</th><th>Наука</th><th>Экономика</th><th>Квадрант</th><th>ICER</th><th>Пик выручки</th>
+    </tr></thead><tbody>${rows.map(r => {
+      const q = QUADRANTS[r.quadrant] || [r.quadrant, ''];
+      return `<tr>
+        <td class="name">${esc(r.name)}<div class="sub">${esc((r.science.area)||'')}</div></td>
+        <td><b>${r.science.score == null ? '—' : r.science.score}</b><div class="sub">${esc(r.science.phase||'')}</div></td>
+        <td><b>${r.economics.score == null ? '—' : r.economics.score}</b><div class="sub">${esc(r.economics.status||'')}</div></td>
+        <td><span class="tag ${r.quadrant === 'priority' ? 'new' : (r.quadrant === 'low_both' ? 'neg' : '')}">${esc(q[0])}</span></td>
+        <td>${r.economics.icer_rub ? fmtMln(r.economics.icer_rub) + ' ₽' : '—'}</td>
+        <td>${r.economics.peak_revenue_rub ? fmtMln(r.economics.peak_revenue_rub) + ' ₽' : '—'}</td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+
+  el.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="pill">оценено: ${s.assessed || 0}</span>
+      <span class="pill">без профиля: ${s.not_assessed || 0}</span>
+      ${chips}
+    </div>
+    <div class="filters">
+      <button data-q="all" class="${estate.filter==='all'?'on':''}">Все</button>
+      ${Object.entries(QUADRANTS).map(([k,v]) =>
+        `<button data-q="${k}" class="${estate.filter===k?'on':''}">${v[0]}</button>`).join('')}
+    </div>
+    <div class="econ-grid">
+      <div class="scroll">${table}</div>
+      <div>
+        ${scatterSvg(scored)}
+        <p class="muted" style="margin-top:8px">Порог квадранта — 60 по каждой оси. Оси независимы:
+        экономический балл не использует клинический и наоборот.</p>
+      </div>
+    </div>`;
+  el.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+    estate.filter = b.dataset.q; renderEconomics();
+  });
+}
+
+function scatterSvg(points){
+  const W = 340, H = 250, pad = 30;
+  const x = v => pad + (v / 100) * (W - pad - 10);
+  const y = v => H - pad - (v / 100) * (H - pad - 10);
+  const grid = [0,25,50,75,100].map(v =>
+    `<line class="grid" x1="${x(v)}" y1="${y(0)}" x2="${x(v)}" y2="${y(100)}"/>` +
+    `<line class="grid" x1="${x(0)}" y1="${y(v)}" x2="${x(100)}" y2="${y(v)}"/>`).join('');
+  const dots = points.map(p => `
+    <circle class="pt" cx="${x(p.science.score)}" cy="${y(p.economics.score)}" r="4">
+      <title>${esc(p.name)}: наука ${p.science.score}, экономика ${p.economics.score}</title>
+    </circle>`).join('');
+  return `<svg class="scatter" viewBox="0 0 ${W} ${H}" role="img" aria-label="Наука и экономика">
+    ${grid}
+    <line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(100)}" y2="${y(0)}"/>
+    <line class="axis" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(100)}"/>
+    <line class="axis" x1="${x(60)}" y1="${y(0)}" x2="${x(60)}" y2="${y(100)}" stroke-dasharray="3 3"/>
+    <line class="axis" x1="${x(0)}" y1="${y(60)}" x2="${x(100)}" y2="${y(60)}" stroke-dasharray="3 3"/>
+    ${dots}
+    <text class="lbl" x="${x(50)}" y="${H-8}">наука →</text>
+    <text class="lbl" x="6" y="${y(50)}" transform="rotate(-90 6 ${y(50)})">экономика →</text>
+  </svg>`;
+}
+
+
+async function loadQuality(){
+  try{
+    const a = await fetch('/api/audit');
+    if (a.ok) qstate.audit = await a.json();
+  }catch(e){ qstate.audit = null; }
+  try{
+    const c = await fetch('/api/clinical');
+    if (c.ok) qstate.clinical = Object.fromEntries((await c.json()).map(x => [x.molecule_id, x]));
+  }catch(e){ qstate.clinical = {}; }
+  renderAudit();
+}
+
+function renderAudit(){
+  const el = document.getElementById('audit');
+  const a = qstate.audit;
+  if (!a){
+    el.innerHTML = '<div class="empty">Аудит не собран. Выполните <code>python -m radar.cli reports</code>.</div>';
+    return;
+  }
+  const checks = Object.entries(a.checks || {}).map(([k,v]) =>
+    `<div class="src"><div>${esc(k)}</div><div class="st ${v?'live':'unavailable'}">${v?'OK':'замечание'}</div></div>`).join('');
+  const missing = Object.entries(a.missing?.events || {}).map(([k,v]) =>
+    `<div class="metric"><span>${esc(k)}</span><b>${v.count} · ${Math.round(v.share*100)}%</b></div>`).join('');
+  const overlaps = (a.cohort_overlaps || []).slice(0,5).map(p =>
+    `<div class="metric"><span>${esc(p.a)} ↔ ${esc(p.b)}</span><b>J=${p.biomarker_jaccard}</b></div>`).join('')
+    || '<p class="muted">Пересечений выше порога нет</p>';
+  const verdicts = Object.values(qstate.clinical).reduce((acc,x)=>{acc[x.verdict]=(acc[x.verdict]||0)+1;return acc;},{});
+
+  el.innerHTML = `<div class="split">
+    <div>
+      <h3>Проверки</h3>${checks}
+      <h3 style="margin-top:14px">Пропуски в событиях</h3>${missing}
+    </div>
+    <div>
+      <h3>Клиническая сопоставимость</h3>
+      <p class="muted">${Object.entries(verdicts).map(([k,v])=>`${k}: ${v}`).join(' · ') || 'нет данных'}</p>
+      <h3>Пересечения когорт</h3>${overlaps}
+      <p class="muted" style="margin-top:10px">Всего событий: ${a.totals.events} · молекул: ${a.totals.molecules}</p>
+    </div>
+  </div>`;
+}
+
+function renderMeta(){
+  const f = state.feed, run = f.run || {};
+  document.getElementById('runmeta').textContent = f.generated_at
+    ? 'обновлено ' + new Date(f.generated_at).toLocaleString('ru-RU') : 'нет данных';
+  const q = run.quality || {};
+  const el = document.getElementById('quality');
+  if (q.all_passed){ el.className='pill ok'; el.textContent='проверки качества: OK'; }
+  else { el.className='pill warn'; el.textContent='проверки качества: замечания'; }
+}
+
+function renderKpis(){
+  const f = state.feed, run = f.run || {}, d = run.diff || {};
+  const srcs = (f.slices || []).flatMap(s => s.sources || []);
+  const unavailable = srcs.filter(s => s.status === 'unavailable').length;
+  const kpis = [
+    ['Кандидатов в выпуске', f.items.length],
+    ['Событий в свежем срезе', fmt(d.events_b ?? 0)],
+    ['Молекул после склейки', fmt(d.molecules_b ?? 0)],
+    ['Новых молекул A→B', fmt(d.new_molecules ?? 0)],
+    ['Источников недоступно', unavailable],
+    ['Время прогона, с', fmt(run.runtime_sec ?? 0)],
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(([l,v]) =>
+    `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+}
+
+function deltaTag(m){
+  const d = m.delta || {};
+  if (d.kind === 'new_molecule') return '<span class="tag new">новая</span>';
+  const parts = [];
+  if (d.phase_up) parts.push('фаза ↑ ' + d.phase_up.to);
+  if (d.new_trials) parts.push('+' + d.new_trials + ' иссл.');
+  if (d.negative_status) parts.push('остановка');
+  if (parts.length) return `<span class="tag obs">${parts.join(', ')}</span>`;
+  return '';
+}
+
+function renderFeed(){
+  const items = state.feed.items || [];
+  if (!items.length){ document.getElementById('feed').innerHTML = '<div class="empty">Выпуск пуст</div>'; return; }
+  const rows = items.map(m => `
+    <tr data-id="${m.molecule_id}">
+      <td class="name">${esc(m.display_name)}<div class="sub">${esc(m.area_label)} · ${esc(m.modality_label)}</div></td>
+      <td>${esc(m.phase_label)}<div class="sub">${m.n_events} иссл.</div></td>
+      <td>
+        <div class="score"><div class="bar"><i style="width:${Math.min(100,m.score)}%"></i></div><b>${m.score}</b></div>
+      </td>
+      <td>${deltaTag(m)}</td>
+      <td>${m.has_dossier ? `<span class="tag">${esc(m.dossier_action)}</span>` : '<span class="sub">—</span>'}</td>
+    </tr>`).join('');
+  document.getElementById('feed').innerHTML = `
+    <table><thead><tr><th>Кандидат</th><th>Фаза</th><th>Балл</th><th>Изменения</th><th>Рекомендация</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+  document.querySelectorAll('#feed tbody tr').forEach(tr => tr.addEventListener('click', () => select(tr.dataset.id)));
+}
+
+async function select(id){
+  state.selected = id;
+  document.querySelectorAll('#feed tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === id));
+  document.getElementById('detail').innerHTML = '<h2>Досье кандидата</h2><div class="empty">Загрузка…</div>';
+  const r = await fetch('/api/molecule/' + id);
+  if (!r.ok){ document.getElementById('detail').innerHTML = '<div class="empty">Не удалось загрузить</div>'; return; }
+  state.dossier = await r.json();
+  renderDetail();
+}
+
+function renderDetail(){
+  const data = state.dossier, m = data.molecule, d = data.dossier;
+  if (!d){
+    document.getElementById('detail').innerHTML = `<h2>${esc(m.display_name)}</h2>
+      <div class="tabbody"><p class="muted">Досье для этого кандидата не строилось: выберите одного из первых трёх в выпуске.</p></div>`;
+    return;
+  }
+  const rec = d.recommendation;
+  const comps = (d.score_breakdown || {}).components || {};
+  const labels = {clinical_maturity:'Зрелость',evidence_quality:'Доказательства',differentiation:'Дифференциация',
+    competition_gap:'Конкуренция',ru_access_gap:'Дефицит в РФ',manufacturability:'Производство'};
+  const compHtml = Object.entries(labels).map(([k,l]) => {
+    const v = comps[k]?.value;
+    return `<div class="comp"><div class="row"><span>${l}</span><span>${v==null?'нет данных':Math.round(v*100)}</span></div>
+      <div class="bar"><i style="width:${v==null?0:v*100}%"></i></div></div>`;
+  }).join('');
+
+  const trials = (d.trials||[]).map(t => `
+    <div class="evt">
+      <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.registry_id)}</a>
+      · <b>${esc(t.phase)}</b> · ${esc(t.status)} · n=${t.enrollment ?? '—'} · ${esc((t.countries||[]).slice(0,2).join(', '))}
+      <div class="sub">${esc(t.title)}</div>
+      <div class="sub">обновлено ${esc(t.event_date||'—')} · загружено ${esc((t.retrieved_at||'').slice(0,10))}</div>
+    </div>`).join('') || '<p class="muted">Нет исследований</p>';
+
+  const gaps = (d.data_gaps||[]).map(g => `<li>${esc(g)}</li>`).join('') || '<li>нет</li>';
+  const cmp = qstate.clinical[m.molecule_id];
+  const cmpTag = cmp
+    ? `<span class="tag ${cmp.verdict === 'comparable' ? 'new' : 'obs'}">сопоставимость: ${esc(cmp.verdict)}</span>`
+    : '';
+
+  document.getElementById('detail').innerHTML = `
+    <h2>${esc(d.name)}</h2>
+    <div class="tabs">
+      <button class="on" data-tab="dossier">Досье</button>
+      <button data-tab="score">Скоринг</button>
+      <button data-tab="trials">Исследования</button>
+      <button data-tab="calc">Расчёт РФ</button>
+    </div>
+    <div class="tabbody" data-pane="dossier">
+      <div class="rec"><b>${esc(rec.action.toUpperCase())}</b><div class="muted">${esc(rec.rationale)}</div></div>
+      <div class="badges">
+        <span class="tag">${esc(d.area)}</span><span class="tag">${esc(d.modality)}</span>
+        <span class="tag">фаза ${esc(d.max_phase)}</span><span class="tag">${d.score}/100</span>${cmpTag}
+      </div>
+      <dl>
+        <dt>Когорта</dt><dd>${esc(d.cohort.definition)}</dd>
+        <dt>Биомаркеры</dt><dd>${esc((d.cohort.biomarkers||[]).join(', ') || 'нет данных')}</dd>
+        <dt>Альтернативы</dt><dd>${esc((d.competitors||[]).map(c=>c.name).slice(0,4).join(', ') || 'не извлечены')}</dd>
+        <dt>Альтернативы в РФ</dt><dd>${d.ru_practice.registered_alternatives ?? 'нет данных'} — ${esc(d.ru_practice.note)}</dd>
+        <dt>Патентный статус</dt><dd>${esc(d.patents.status)}</dd>
+        <dt>Основной риск</dt><dd>${esc(rec.main_risk)}</dd>
+      </dl>
+      <h3>Пробелы в данных</h3><ul class="muted">${gaps}</ul>
+      <h3>Условия пересмотра</h3><ul class="muted">${(rec.revision_triggers||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+    <div class="tabbody" data-pane="score" hidden>${compHtml}
+      <p class="muted" style="margin-top:12px">Формула: <code>${esc((d.score_breakdown||{}).formula||'')}</code></p>
+    </div>
+    <div class="tabbody" data-pane="trials" hidden><div class="scroll">${trials}</div></div>
+    <div class="tabbody" data-pane="calc" hidden>
+      <div class="calc" id="calc"></div>
+    </div>`;
+
+  document.querySelectorAll('#detail .tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#detail .tabs button').forEach(x => x.classList.toggle('on', x===b));
+    document.querySelectorAll('#detail [data-pane]').forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab);
+    if (b.dataset.tab === 'calc') renderCalc();
+  }));
+}
+
+function renderCalc(){
+  const d = state.dossier.dossier;
+  const a = (d.market && d.market.assumptions) || {};
+  const fields = [
+    ['population_patients','Численность когорты (пациенты)'],
+    ['eligible_fraction','Доля подходящих (0–1)'],
+    ['access_rate','Доступ к терапии (0–1)'],
+    ['share','Доля назначений (0–1)'],
+    ['months','Длительность курса, мес.'],
+    ['packs_per_month','Упаковок в месяц'],
+    ['price_per_pack_rub','Цена упаковки, ₽'],
+  ];
+  document.getElementById('calc').innerHTML = `
+    <div class="row2">${fields.map(([k,l]) => `
+      <div><label>${l}</label><input data-k="${k}" type="number" step="any" value="${a[k] ?? ''}"></div>`).join('')}
+    </div>
+    <div class="note">Параметры по умолчанию — демонстрационные допущения кейса. Замените их выгрузкой ГРЛС и статистикой, затем пересчитайте.</div>
+    <div style="margin-top:12px"><button class="btn primary" id="recalc">Пересчитать</button></div>
+    <div id="calcOut" style="margin-top:14px"></div>`;
+  document.getElementById('recalc').addEventListener('click', async () => {
+    const body = {};
+    document.querySelectorAll('#calc input').forEach(i => body[i.dataset.k] = parseFloat(i.value));
+    const r = await fetch('/api/market', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const out = await r.json();
+    document.getElementById('calcOut').innerHTML = out.ok ? scenarioTable(out) : `<p class="muted">Не заданы: ${out.missing.join(', ')}</p>`;
+  });
+  if (d.market && d.market.ok) document.getElementById('calcOut').innerHTML = scenarioTable(d.market);
+}
+
+function scenarioTable(m){
+  const rows = Object.entries(m.scenarios).map(([k,v]) => `
+    <tr><td>${k}</td><td>${Math.round(v.access_rate*100)}%</td><td>${Math.round(v.share*100)}%</td>
+    <td>${fmt(v.patients_treated)}</td><td>${fmt(v.packs)}</td><td><b>${fmt(v.revenue_mln_rub)} млн ₽</b></td></tr>`).join('');
+  return `<table><thead><tr><th>Сценарий</th><th>Доступ</th><th>Доля</th><th>Пациенты</th><th>Упаковки</th><th>Выручка</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="muted">Когорта: ${fmt(m.cohort_patients)} пациентов. Чувствительность: +1 п.п. доли ≈ ${fmt(m.sensitivity.revenue_per_1pp_share_rub)} ₽.</p>`;
+}
+
+function renderDiff(){
+  const el = document.getElementById('diff');
+  if (!state.feed.run || !state.feed.run.diff){ el.innerHTML = '<div class="empty">Нет данных диффа</div>'; return; }
+  const s = state.feed.run.diff;
+  el.innerHTML = `<dl>
+    <dt>Срез A</dt><dd>${s.events_a} событий, ${s.molecules_a} молекул</dd>
+    <dt>Срез B</dt><dd>${s.events_b} событий, ${s.molecules_b} молекул</dd>
+    <dt>Новые молекулы</dt><dd>${s.new_molecules}</dd>
+    <dt>Изменения</dt><dd>${s.changed_molecules}</dd>
+    <dt>Новые события</dt><dd>${s.new_events}</dd>
+    <dt>Исчезли</dt><dd>${s.disappeared_molecules}</dd>
+  </dl>
+  <p class="muted" style="margin-top:10px">Дифф строится по дате последнего обновления записи в реестре, а не по дате запуска исследования.</p>`;
+}
+
+function renderSources(){
+  const el = document.getElementById('sources');
+  const latest = (state.feed.slices || []).slice(-1)[0];
+  if (!latest){ el.innerHTML = '<div class="empty">Нет данных</div>'; return; }
+  const srcs = latest.sources || [];
+  const labels = {live:'живые данные', cache:'локальный снимок', unavailable:'недоступен', manual_export:'ручной экспорт'};
+  el.innerHTML = `
+    <div class="muted" style="margin-bottom:8px">Срез ${esc(latest.cutoff)} · ${latest.counts.events} событий</div>
+    ${srcs.map(s => `<div class="src">
+      <div><b>${esc(s.source)}</b> · ${esc(s.geography)}<div class="sub">${esc(s.note)}</div></div>
+      <div class="st ${s.status}">${labels[s.status] || s.status}${s.records?` (${s.records})`:''}</div>
+    </div>`).join('')}
+    <h3>Ограничения</h3>
+    <ul class="muted">${(state.feed.run.limitations||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
+}
+
+const pstate = { data:null, cohort:null, econ:{}, params:{} };
+
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+function switchView(view){
+  document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('on', x.dataset.view === view));
+  document.getElementById('view-radar').hidden = view !== 'radar';
+  document.getElementById('view-prostate').hidden = view !== 'prostate';
+  if (view === 'prostate' && !pstate.data) loadProstate();
+}
+
+async function loadProstate(){
+  const el = document.getElementById('p-scenarios');
+  try{
+    const r = await fetch('/api/prostate');
+    if (!r.ok) throw new Error((await r.json()).detail || 'Не удалось загрузить кейс');
+    pstate.data = await r.json();
+  }catch(e){
+    el.innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+    return;
+  }
+  pstate.cohort = pstate.data.cohort;
+  pstate.data.scenarios.forEach(s => pstate.econ[s.key] = s.economics);
+  renderProstate();
+}
+
+const pBadge = kind => kind === 'data'
+  ? '<span class="badge data">данные</span>'
+  : '<span class="badge assumption">допущение</span>';
+
+function renderProstate(){
+  const d = pstate.data;
+  const rf = Object.fromEntries((d.registry.rf_stats || []).map(x => [x.indicator, x.value]));
+  const inc = rf['Пациенты с впервые в жизни установленным диагнозом C61, взяты на учёт'] || 0;
+  const onreg = rf['На учете на конец года'] || 0;
+  document.getElementById('p-kpis').innerHTML = [
+    ['Новых случаев РПЖ, 2024', fmt(inc)],
+    ['На учёте на конец года', fmt(onreg)],
+    ['mCRPC 1-я линия, оценка/год', fmt(d.scenarios[1].patients_per_year.base)],
+    ['BRCA/HRR ниша, оценка/год', fmt(d.scenarios[0].patients_per_year.base)],
+    ['Горизонт модели, мес', d.scenarios[0].economics.horizon_months],
+    ['Проверки модуля', d.quality.all_passed ? 'OK' : 'замечания'],
+  ].map(([l,v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  renderScenarios();
+  renderRegistration();
+  renderCohort();
+  renderCohortInputs();
+  renderEcon();
+  renderTrials();
+  renderDecision();
+  document.getElementById('p-limits').innerHTML =
+    '<b>Ограничения:</b> ' + (d.limitations || []).map(esc).join(' · ');
+}
+
+function renderScenarios(){
+  const boxes = pstate.data.scenarios.map(s => {
+    const e = pstate.econ[s.key] || s.economics;
+    return `<div class="box">
+      <h4>${esc(s.label)}</h4>
+      <div class="sub" style="margin-bottom:8px">${esc(s.trial_name)} · ${esc(s.phase)} · N=${s.n ?? '—'}</div>
+      <div class="metric"><span>Пациентов/год (база)</span><b>${fmt(s.patients_per_year.base)}</b></div>
+      <div class="metric"><span>rPFS, мес</span><b>${s.pfs_months.new} против ${s.pfs_months.comparator}</b></div>
+      <div class="metric"><span>HR</span><b>${s.hr ?? '—'}</b></div>
+      <div class="metric"><span>ICER, ₽/год rPFS</span><b>${e.incremental.icer_rub_per_pfs_year ? fmt(e.incremental.icer_rub_per_pfs_year) : '—'}</b></div>
+      <div class="metric"><span>Решение</span><b>${esc(s.decision.action)}</b></div>
+      <p class="muted" style="margin:10px 0 0">${esc(s.positioning)}</p>
+    </div>`;
+  }).join('');
+  document.getElementById('p-scenarios').innerHTML = `<div class="scn">${boxes}</div>`;
+}
+
+function renderRegistration(){
+  const c = pstate.data.candidate;
+  const r = c.registration || {};
+  const status = r.grls_status || 'не сверен';
+  document.getElementById('p-registration').innerHTML = `
+    <dl>
+      <dt>Препарат</dt><dd><b>${esc(c.brand_ru)}</b> · ${esc(c.inn)} · ${esc(c.mechanism)}</dd>
+      <dt>Регистрация РФ</dt><dd>${esc(r.product || 'нет данных')}</dd>
+      <dt>Показание</dt><dd>${esc(r.indication || 'не подтверждено')}</dd>
+      <dt>Статус ГРЛС</dt><dd><span class="badge assumption">${esc(status)}</span></dd>
+      <dt>Уровень проверки</dt><dd>${esc(r.verification_level || '—')}</dd>
+    </dl>
+    <h3>Источники</h3>
+    <ul class="muted">${(r.sources || []).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join('') || '<li>нет</li>'}</ul>`;
+}
+
+function renderCohort(){
+  const c = pstate.cohort;
+  const blocks = Object.entries(c.scenarios).map(([key, s]) => {
+    const steps = s.funnel.map(st => `
+      <div class="fstep">
+        <div class="lbl">${esc(st.label)} ${pBadge(st.kind)}</div>
+        <div class="num">${Math.round(st.factor * 1000) / 10}%</div>
+        <div class="bar"><i style="width:${Math.min(100, st.factor * 100)}%"></i></div>
+        <div class="num">${fmt(st.patients)}</div>
+      </div>`).join('');
+    return `<div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">${esc(s.label)}</h3>
+        <div class="muted">${fmt(s.patients_per_year.base)}/год · диапазон ${fmt(s.patients_per_year.low)}–${fmt(s.patients_per_year.high)}</div>
+      </div>
+      <div class="funnel" style="margin-top:8px">${steps}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('p-cohort').innerHTML = blocks +
+    `<p class="muted">${esc(c.method)}</p>
+     <ul class="muted">${(c.warnings || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul>`;
+}
+
+function renderCohortInputs(){
+  const items = pstate.data.assumptions.cohort;
+  document.getElementById('p-cohort-inputs').innerHTML = items.map(a => `
+    <div>
+      <label>${esc(a.label)} ${pBadge(a.kind)}</label>
+      <input type="number" step="any" data-ckey="${a.key}" value="${a.value}">
+    </div>`).join('');
+  document.getElementById('p-cohort-btn').onclick = recalcCohort;
+}
+
+async function recalcCohort(){
+  const assumptions = {};
+  document.querySelectorAll('[data-ckey]').forEach(i => assumptions[i.dataset.ckey] = {value: parseFloat(i.value)});
+  const r = await fetch('/api/prostate/cohort', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({assumptions})});
+  if (!r.ok){ return; }
+  pstate.cohort = await r.json();
+  pstate.data.scenarios.forEach(s => {
+    s.patients_per_year = pstate.cohort.scenarios[s.key].patients_per_year;
+  });
+  renderCohort(); renderScenarios();
+  for (const s of pstate.data.scenarios) await recalcEcon(s.key);
+}
+
+function econDefaults(){
+  return Object.fromEntries((pstate.data.assumptions.economics || []).map(a => [a.key, a.value]));
+}
+
+function econInputs(key, e, defaults){
+  const p = pstate.params[key] || {};
+  const scenario = pstate.data.scenarios.find(s => s.key === key);
+  const price = p.price_per_pack_rub ?? defaults.price_per_pack_rub;
+  const rawComp = scenario.with_partner ? defaults.partner_monthly_rub : defaults.comparator_monthly_rub;
+  const comp = p.comparator_monthly_rub ?? rawComp;
+  const share = p.substitution_share ?? e.budget.substitution_share;
+  return `<div class="inputs">
+    <div><label>Цена упаковки, ₽</label><input type="number" data-ekey="${key}" data-param="price_per_pack_rub" value="${price}"></div>
+    <div><label>Сравнение, ₽/мес</label><input type="number" data-ekey="${key}" data-param="comparator_monthly_rub" value="${comp}"></div>
+    <div><label>Доля замещения</label><input type="number" step="0.01" data-ekey="${key}" data-param="substitution_share" value="${share}"></div>
+  </div>
+  <div style="margin-top:8px"><button class="btn" data-erecalc="${key}">Пересчитать сценарий</button></div>`;
+}
+
+function renderEcon(){
+  const defaults = econDefaults();
+  const blocks = pstate.data.scenarios.map(s => {
+    const e = pstate.econ[s.key];
+    return `<div class="box" style="margin-bottom:14px">
+      <h4>${esc(s.label)}</h4>
+      <div class="metric"><span>Схема, ₽/мес</span><b>${fmt(e.regimen.total_monthly_rub)}</b></div>
+      <div class="metric"><span>Схема, ₽/год</span><b>${fmt(e.regimen.total_annual_rub)}</b></div>
+      <div class="metric"><span>Упаковок/мес</span><b>${e.regimen.packs_per_month}</b></div>
+      <div class="metric"><span>CER, ₽/год rPFS (новая / сравнение)</span><b>${fmt(e.cer_rub_per_pfs_year.new)} / ${fmt(e.cer_rub_per_pfs_year.comparator)}</b></div>
+      <div class="metric"><span>ICER, ₽/год rPFS</span><b>${e.incremental.icer_rub_per_pfs_year ? fmt(e.incremental.icer_rub_per_pfs_year) : '—'}</b></div>
+      <div class="metric"><span>Δ QALY · ICUR, ₽/QALY</span><b>${e.qaly.delta} · ${e.qaly.icur_rub_per_qaly ? fmt(e.qaly.icur_rub_per_qaly) : '—'}</b></div>
+      <div class="metric"><span>Бюджет, ₽/год при замещении</span><b>${fmt(e.budget.impact_rub)}</b></div>
+      <div class="metric"><span>LTV на пациента, ₽</span><b>${fmt(e.ltv_rub_per_patient)}</b></div>
+      ${econInputs(s.key, e, defaults)}
+    </div>`;
+  }).join('');
+  document.getElementById('p-econ').innerHTML = `<div class="scn">${blocks}</div>
+    <p class="muted" style="margin-top:10px">${esc(pstate.econ[pstate.data.scenarios[0].key].formula)}</p>
+    <ul class="muted">${(pstate.econ[pstate.data.scenarios[0].key].caveats || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+
+  document.querySelectorAll('[data-erecalc]').forEach(b => b.onclick = () => recalcEcon(b.dataset.erecalc));
+}
+
+async function recalcEcon(key){
+  const params = {};
+  document.querySelectorAll(`[data-ekey="${key}"]`).forEach(i => params[i.dataset.param] = parseFloat(i.value));
+  pstate.params[key] = params;
+  const cohort = pstate.data.scenarios.find(s => s.key === key).patients_per_year.base;
+  const r = await fetch('/api/prostate/econ', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({scenario:key, params, cohort_patients: cohort})});
+  if (!r.ok) return;
+  pstate.econ[key] = await r.json();
+  renderEcon(); renderScenarios();
+}
+
+function renderTrials(){
+  const rows = (pstate.data.registry.trials || []).map(t => `
+    <tr style="${t.is_candidate ? 'background:#f3f9f9' : ''}">
+      <td><b>${esc(t.id)}</b><div class="sub">${esc(t.name)}</div></td>
+      <td>${esc(t.phase)}<div class="sub">N=${t.n ?? '—'}</div></td>
+      <td>${esc(t.regimen)}<div class="sub">vs ${esc(t.comparator)}</div></td>
+      <td>${esc(t.endpoint_type || '')}<div class="sub">${esc((t.endpoint_result || '').slice(0, 90))}</div></td>
+      <td>${esc((t.os || '').slice(0, 70))}</td>
+    </tr>`).join('');
+  document.getElementById('p-trials').innerHTML = `
+    <table><thead><tr><th>Исследование</th><th>Фаза</th><th>Схема</th><th>Точка прогрессирования</th><th>OS</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
+function renderDecision(){
+  const blocks = pstate.data.scenarios.map(s => `
+    <div class="rec">
+      <b>${esc(s.label)}: ${esc(s.decision.action.toUpperCase())}</b>
+      <div class="muted">${esc(s.decision.rationale)}</div>
+    </div>
+    <dl>
+      <dt>Альтернатива</dt><dd>${esc(s.decision.alternative || '—')}</dd>
+      <dt>Основной риск</dt><dd>${esc(s.decision.main_risk)}</dd>
+    </dl>
+    <h3>Условия пересмотра</h3>
+    <ul class="muted">${(s.decision.triggers || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+  document.getElementById('p-decision').innerHTML = blocks;
+}
+
+boot();
+</script>
+</body>
+</html>

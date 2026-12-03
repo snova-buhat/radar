@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}РПЖ-кейс{% endblock %}
+{% block content %}
+<h1 class="view-title">Рак предстательной железы <span class="subtle">олапариб · два позиционирования</span></h1>
+<p class="subline">Когорта от годового потока новых случаев, экономика на rPFS, решения по каждому сценарию. Все допущения помечены.</p>
+{% set rf = {} %}{% for item in payload.registry.rf_stats %}{% set _ = rf.update({item.indicator: item.value}) %}{% endfor %}
+<div class="kpis">
+  <article class="kpi"><div class="kpi-label">Новых случаев РПЖ, 2024</div><div class="kpi-value">{{ (rf.get('Пациенты с впервые в жизни установленным диагнозом C61, взяты на учет') or 0)|int }}</div></article>
+  <article class="kpi"><div class="kpi-label">На учёте на конец года</div><div class="kpi-value">{{ (rf.get('На учете на конец года') or 0)|int }}</div></article>
+  <article class="kpi"><div class="kpi-label">Монотерапия, пациентов/год</div><div class="kpi-value">{{ payload.scenarios[0].patients_per_year.base }}</div></article>
+  <article class="kpi"><div class="kpi-label">Комбинация, пациентов/год</div><div class="kpi-value">{{ payload.scenarios[1].patients_per_year.base }}</div></article>
+</div>
+
+<div class="economy-grid">
+  <section class="panel"><div class="panel-head">Позиционирование</div><div class="panel-body">
+    {% for s in payload.scenarios %}
+    <article class="report-box" style="margin-bottom:14px">
+      <h2>{{ s.label }}</h2>
+      <p class="subtle">{{ s.trial_name }} · фаза {{ s.phase }} · N={{ s.n }}</p>
+      <dl class="kv">
+        <dt>Пациентов/год</dt><dd>{{ s.patients_per_year.base }} ({{ s.patients_per_year.low }}–{{ s.patients_per_year.high }})</dd>
+        <dt>rPFS</dt><dd>{{ s.pfs_months.new }} против {{ s.pfs_months.comparator }} мес · HR {{ s.hr or '—' }}</dd>
+        <dt>ICER</dt><dd>{% if s.economics.incremental.icer_rub_per_pfs_year %}{{ (s.economics.incremental.icer_rub_per_pfs_year / 1000000)|round(1) }} млн ₽/год rPFS{% else %}—{% endif %}</dd>
+      </dl>
+      <span class="decision-badge">{{ s.decision.action|upper }}</span>
+      <p>{{ s.positioning }}</p>
+    </article>
+    {% endfor %}
+  </div></section>
+
+  <section class="panel"><div class="panel-head">Регистрация и доказательная база</div><div class="panel-body">
+    {% set reg = payload.candidate.registration or {} %}
+    <dl class="kv">
+      <dt>Препарат</dt><dd>{{ payload.candidate.brand_ru }} · {{ payload.candidate.inn }} · {{ payload.candidate.mechanism }}</dd>
+      <dt>Регистрация РФ</dt><dd>{{ reg.product or 'нет данных' }}</dd>
+      <dt>Показание</dt><dd>{{ reg.indication or 'не подтверждено' }}</dd>
+      <dt>Статус ГРЛС</dt><dd><span class="tag">{{ reg.grls_status or 'не сверен' }}</span></dd>
+    </dl>
+    <h3>Ограничения</h3>
+    <ul class="muted">{% for item in payload.limitations %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div></section>
+</div>
+
+<section class="panel spaced"><div class="panel-head">Когорта: воронка от новых случаев</div><div class="panel-body">
+  {% for key, c in payload.cohort.scenarios.items() %}
+  <h3>{{ c.label }} · {{ c.patients_per_year.base }} пациентов/год</h3>
+  <div class="table-wrap"><table><thead><tr><th>Шаг</th><th>Тип</th><th>Доля</th><th>Пациенты</th></tr></thead><tbody>
+    {% for step in c.funnel %}<tr><td>{{ step.label }}</td><td><span class="tag">{{ 'данные' if step.kind == 'data' else 'допущение' }}</span></td><td>{{ (step.factor * 100)|round(1) }}%</td><td>{{ step.patients }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endfor %}
+</div></section>
+
+<section class="panel spaced"><div class="panel-head">Экономика сценариев</div><div class="table-wrap"><table><thead><tr><th>Сценарий</th><th>Схема, ₽/мес</th><th>Схема, ₽/год</th><th>ICER, ₽/год rPFS</th><th>Бюджет, ₽/год</th><th>LTV, ₽</th></tr></thead><tbody>
+  {% for s in payload.scenarios %}<tr>
+    <td>{{ s.label }}</td>
+    <td>{{ s.economics.regimen.total_monthly_rub }}</td>
+    <td>{{ s.economics.regimen.total_annual_rub }}</td>
+    <td>{{ s.economics.incremental.icer_rub_per_pfs_year or '—' }}</td>
+    <td>{{ s.economics.budget.impact_rub }}</td>
+    <td>{{ s.economics.ltv_rub_per_patient }}</td>
+  </tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="panel spaced"><div class="panel-head">Исследования mCRPC</div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Исследование</th><th>Фаза</th><th>N</th><th>Схема</th><th>Точка</th></tr></thead><tbody>
+  {% for t in payload.registry.trials %}<tr>
+    <td>{{ t.id }}</td><td><strong>{{ t.name }}</strong><small>{{ t.population }}</small></td>
+    <td>{{ t.phase }}</td><td>{{ t.n }}</td><td>{{ t.regimen }}<small>vs {{ t.comparator }}</small></td>
+    <td>{{ t.endpoint_type }}<small>{{ (t.endpoint_result or '')[:120] }}</small></td>
+  </tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="panel spaced"><div class="panel-head">Решения и условия пересмотра</div><div class="panel-body">
+  {% for s in payload.scenarios %}
+  <article class="report-box" style="margin-bottom:12px">
+    <h2>{{ s.label }} · {{ s.decision.action }}</h2>
+    <p>{{ s.decision.rationale }}</p>
+    <p class="subtle">Основной риск: {{ s.decision.main_risk }}</p>
+    <p class="subtle">Альтернатива: {{ s.decision.alternative or '—' }}</p>
+    <ul class="muted">{% for t in s.decision.triggers %}<li>{{ t }}</li>{% endfor %}</ul>
+  </article>
+  {% endfor %}
+</div></section>
+<p class="footer-note">Эффект — rPFS, не OS и не QALY. Цены и часть допущений демонстрационные. Численность mCRPC публично не публикуется.</p>
+{% endblock %}

@@ -1,0 +1,10 @@
+<div class="table-wrap"><table><thead><tr><th>Кандидат</th><th>Наука</th><th>Экономика</th><th>Квадрант</th><th>ICER</th><th>Пик выручки</th></tr></thead><tbody>
+{% for row in rows %}<tr>
+  <td><strong>{{ row.name }}</strong><small>{{ row.science.area or row.condition or '' }}</small></td>
+  <td>{% if row.science.score is not none %}<span class="score-pill">{{ row.science.score }}</span>{% else %}—{% endif %}<small>{{ row.science.phase or '' }}</small></td>
+  <td>{% if row.economics.score is not none %}<span class="score-pill">{{ row.economics.score }}</span>{% else %}—{% endif %}<small>{{ row.economics.status }}{% if row.economics.mode == 'screening' %} · скрининг{% endif %}</small></td>
+  <td><span class="tag">{{ (labels.get(row.quadrant) or (row.quadrant, ''))[0] }}</span></td>
+  <td>{% if row.economics.icer_rub %}{{ (row.economics.icer_rub / 1000000)|round(1) }} млн ₽{% else %}—{% endif %}</td>
+  <td>{% if row.economics.peak_revenue_rub %}{{ (row.economics.peak_revenue_rub / 1000000000)|round(2) }} млрд ₽{% else %}—{% endif %}</td>
+</tr>{% else %}<tr><td colspan="6"><div class="empty">По выбранному квадранту кандидатов нет.</div></td></tr>{% endfor %}
+</tbody></table></div>

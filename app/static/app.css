@@ -7,3 +7,28 @@
 .report-actions{margin:6px 0 10px}
 .print-page .print-hint{display:block}
 @media print{.print-page .print-hint{display:none!important}}
+.scatter{width:100%;height:auto;background:#fffdf5;border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#f3e3e0;color:var(--wine);font-size:11px;font-weight:600}
+table small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav-badge{margin-left:auto;background:#f3e3e0;color:var(--wine);border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700}
+.drug-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.card-title{margin:0 0 6px;font-size:22px;letter-spacing:.02em;color:var(--teal,#0c4e54)}
+.card-name{background:#01696f;color:#fff;font-size:18px;font-weight:700;padding:8px 12px;border-radius:6px}
+.card-subtitle{background:#eaf3f3;color:#0c4e54;font-weight:700;padding:6px 12px;margin-top:4px;border-radius:4px}
+.card-patent{color:#28251d;font-size:12px;padding:6px 12px}
+.card-section{background:#1b474d;color:#fff;font-weight:700;padding:6px 12px;margin-top:12px;border-radius:4px;font-size:13px}
+.card-table{width:100%;border-collapse:collapse}
+.card-table th{width:38%;text-align:left;vertical-align:top;padding:6px 10px;background:#f7f6f2;color:#0c4e54;font-size:12px;border-bottom:1px solid var(--line)}
+.card-table td{padding:6px 10px;vertical-align:top;font-size:12px;border-bottom:1px solid var(--line)}
+.card-conclusion{background:#eaf3f3;padding:10px 12px;border-radius:4px;margin-top:4px;font-weight:600}
+.card-gaps,.card-sources{font-size:11px;color:#6b5a60;margin-top:10px}
+.card-footer{font-size:10px;color:#8a6874;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.notice-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fffdf8}
+.notice-item.unread{border-left:4px solid var(--wine);background:#fff7f2}
+.notice-item .actions{display:flex;gap:6px;margin-top:6px}
+.notice-item form{margin:0}
+@media print{.brandbar,.sidebar,.actions,.footer-note,.print-hint{display:none!important}.layout{display:block}.workarea{padding:0}.drug-card{border:0;box-shadow:none;padding:0}}
+
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
+.nav-icon.bell{width:16px;height:16px;fill:#2F6FED;flex:0 0 auto}

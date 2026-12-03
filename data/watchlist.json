@@ -1,0 +1,68 @@
+{
+  "subscriptions": [
+    {
+      "molecule_id": "mol_65e362a0ff60a0bd",
+      "name": "Olaparib",
+      "area": "oncology",
+      "created_at": "2026-12-03T16:41:48+00:00",
+      "last_checked": "2026-10-30",
+      "snapshot": {
+        "NCT07069335": {
+          "phase": "1",
+          "status": "RECRUITING",
+          "countries": [
+            "South Korea"
+          ]
+        },
+        "NCT05900895": {
+          "phase": "1",
+          "status": "RECRUITING",
+          "countries": [
+            "United States"
+          ]
+        },
+        "NCT06650709": {
+          "phase": "2",
+          "status": "NOT_YET_RECRUITING",
+          "countries": []
+        },
+        "NCT05522491": {
+          "phase": "2",
+          "status": "NOT_YET_RECRUITING",
+          "countries": []
+        },
+        "NCT07850973": {
+          "phase": "1/2",
+          "status": "NOT_YET_RECRUITING",
+          "countries": [
+            "United States"
+          ]
+        },
+        "NCT07460180": {
+          "phase": "1/2",
+          "status": "RECRUITING",
+          "countries": [
+            "Netherlands"
+          ]
+        },
+        "NCT06739395": {
+          "phase": "2",
+          "status": "RECRUITING",
+          "countries": [
+            "China"
+          ]
+        },
+        "NCT07090369": {
+          "phase": "1",
+          "status": "WITHDRAWN",
+          "countries": [
+            "Australia"
+          ]
+        }
+      },
+      "channels": {
+        "inbox": true
+      }
+    }
+  ]
+}

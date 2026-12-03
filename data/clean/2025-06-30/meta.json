@@ -2,7 +2,7 @@
   "slice_id": "2025-06-30",
   "label": "Срез A",
   "cutoff": "2025-06-30",
-  "built_at": "2026-11-29T18:52:51+00:00",
+  "built_at": "2026-12-03T17:26:26+00:00",
   "window_start": "2024-07-01",
   "window_end": "2026-11-29",
   "sources": [
@@ -20,7 +20,7 @@
       "geography": "JP",
       "status": "manual_export",
       "records": 0,
-      "fetched_at": "2026-11-29T18:52:37+00:00",
+      "fetched_at": "2026-12-03T17:26:14+00:00",
       "note": "Прочитан ручной экспорт: 0 записей",
       "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
     },
@@ -29,27 +29,27 @@
       "geography": "CN",
       "status": "unavailable",
       "records": 0,
-      "fetched_at": "2026-11-29T18:52:37+00:00",
+      "fetched_at": "2026-12-03T17:26:14+00:00",
       "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
       "url": "https://www.chinadrugtrials.org.cn"
     }
   ],
   "counts": {
-    "events": 2052,
-    "molecules": 1593,
+    "events": 2023,
+    "molecules": 1566,
     "raw_records": 2635
   },
   "raw_files": [],
   "coverage": {
-    "studies": 2052,
-    "with_us_site": 284,
+    "studies": 2023,
+    "with_us_site": 283,
     "with_jp_site": 14,
-    "with_cn_site": 757,
+    "with_cn_site": 740,
     "top_countries": {
-      "China": 757,
-      "United States": 284,
+      "China": 740,
+      "United States": 283,
       "Egypt": 61,
-      "South Korea": 58,
+      "South Korea": 57,
       "Australia": 45,
       "Canada": 37,
       "Germany": 25,
@@ -60,12 +60,12 @@
       "India": 18
     },
     "by_area": {
-      "oncology": 950,
-      "other": 487,
+      "oncology": 926,
+      "other": 483,
       "immunology": 90,
       "endocrinology": 80,
       "cardiology": 67,
-      "infectious": 64,
+      "infectious": 63,
       "neurology": 61,
       "psychiatry": 35,
       "respiratory": 34,
@@ -81,10 +81,10 @@
       "rare_genetic": 2
     },
     "by_modality": {
-      "small_molecule": 1448,
-      "biologic": 375,
+      "small_molecule": 1425,
+      "biologic": 370,
       "cell_therapy": 133,
-      "oligonucleotide": 51,
+      "oligonucleotide": 50,
       "vaccine": 20,
       "gene_therapy": 16,
       "device": 9

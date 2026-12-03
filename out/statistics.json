@@ -1,0 +1,533 @@
+{
+  "slice": {
+    "slice_id": "2026-11-29",
+    "label": "Срез B",
+    "cutoff": "2026-11-29",
+    "built_at": "2026-12-03T17:28:23+00:00",
+    "window_start": "2024-07-01",
+    "window_end": "2026-11-29",
+    "sources": [
+      {
+        "source": "clinicaltrials_gov",
+        "geography": "US",
+        "status": "cache",
+        "records": 19328,
+        "fetched_at": "2026-11-29T18:39:59+00:00",
+        "note": "Прочитано из локального снимка без обращения к сети",
+        "url": "https://clinicaltrials.gov/api/v2/studies"
+      },
+      {
+        "source": "jrct",
+        "geography": "JP",
+        "status": "manual_export",
+        "records": 0,
+        "fetched_at": "2026-12-03T17:26:28+00:00",
+        "note": "Прочитан ручной экспорт: 0 записей",
+        "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
+      },
+      {
+        "source": "cde_chictr",
+        "geography": "CN",
+        "status": "unavailable",
+        "records": 0,
+        "fetched_at": "2026-12-03T17:26:28+00:00",
+        "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
+        "url": "https://www.chinadrugtrials.org.cn"
+      }
+    ],
+    "counts": {
+      "events": 15952,
+      "molecules": 9338,
+      "raw_records": 19328
+    },
+    "raw_files": [],
+    "coverage": {
+      "studies": 15952,
+      "with_us_site": 6130,
+      "with_jp_site": 477,
+      "with_cn_site": 4644,
+      "top_countries": {
+        "United States": 6130,
+        "China": 4644,
+        "Australia": 1007,
+        "Spain": 835,
+        "Canada": 802,
+        "France": 769,
+        "United Kingdom": 715,
+        "Germany": 702,
+        "South Korea": 629,
+        "Italy": 551,
+        "Japan": 477,
+        "Poland": 397
+      },
+      "by_area": {
+        "oncology": 7235,
+        "other": 3042,
+        "endocrinology": 810,
+        "immunology": 767,
+        "infectious": 638,
+        "neurology": 627,
+        "cardiology": 513,
+        "psychiatry": 381,
+        "respiratory": 347,
+        "dermatology": 267,
+        "nephrology": 242,
+        "gastroenterology": 235,
+        "musculoskeletal": 204,
+        "hematology": 181,
+        "ophthalmology": 143,
+        "rheumatology": 133,
+        "gynecology": 101,
+        "urology": 54,
+        "rare_genetic": 32
+      },
+      "by_modality": {
+        "small_molecule": 10826,
+        "biologic": 3276,
+        "cell_therapy": 894,
+        "oligonucleotide": 422,
+        "vaccine": 279,
+        "gene_therapy": 170,
+        "device": 85
+      }
+    }
+  },
+  "totals": {
+    "events": 15952,
+    "molecules": 9338
+  },
+  "by_area": {
+    "oncology": 7235,
+    "other": 3042,
+    "endocrinology": 810,
+    "immunology": 767,
+    "infectious": 638,
+    "neurology": 627,
+    "cardiology": 513,
+    "psychiatry": 381,
+    "respiratory": 347,
+    "dermatology": 267,
+    "nephrology": 242,
+    "gastroenterology": 235,
+    "musculoskeletal": 204,
+    "hematology": 181,
+    "ophthalmology": 143,
+    "rheumatology": 133,
+    "gynecology": 101,
+    "urology": 54,
+    "rare_genetic": 32
+  },
+  "by_phase": {
+    "2": 7319,
+    "1": 5683,
+    "1/2": 2262,
+    "2/3": 688
+  },
+  "by_modality": {
+    "small_molecule": 10826,
+    "biologic": 3276,
+    "cell_therapy": 894,
+    "oligonucleotide": 422,
+    "vaccine": 279,
+    "gene_therapy": 170,
+    "device": 85
+  },
+  "top_countries": {
+    "United States": 6130,
+    "China": 4644,
+    "Australia": 1007,
+    "Spain": 835,
+    "Canada": 802,
+    "France": 769,
+    "United Kingdom": 715,
+    "Germany": 702,
+    "South Korea": 629,
+    "Italy": 551,
+    "Japan": 477,
+    "Poland": 397
+  },
+  "molecules_by_max_phase": [
+    {
+      "phase": "1",
+      "label": "I",
+      "molecules": 3400
+    },
+    {
+      "phase": "1/2",
+      "label": "I/II",
+      "molecules": 1416
+    },
+    {
+      "phase": "2",
+      "label": "II",
+      "molecules": 3945
+    },
+    {
+      "phase": "2/3",
+      "label": "II/III",
+      "molecules": 577
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "root",
+        "label": "Радар",
+        "type": "root"
+      },
+      {
+        "id": "area:oncology",
+        "label": "Онкология",
+        "type": "area",
+        "value": 7235
+      },
+      {
+        "id": "area:other",
+        "label": "Прочее / не классифицировано",
+        "type": "area",
+        "value": 3042
+      },
+      {
+        "id": "area:endocrinology",
+        "label": "Эндокринология",
+        "type": "area",
+        "value": 810
+      },
+      {
+        "id": "area:immunology",
+        "label": "Иммунология",
+        "type": "area",
+        "value": 767
+      },
+      {
+        "id": "area:infectious",
+        "label": "Инфекционные болезни",
+        "type": "area",
+        "value": 638
+      },
+      {
+        "id": "area:neurology",
+        "label": "Неврология",
+        "type": "area",
+        "value": 627
+      },
+      {
+        "id": "area:cardiology",
+        "label": "Кардиология",
+        "type": "area",
+        "value": 513
+      },
+      {
+        "id": "area:psychiatry",
+        "label": "Психиатрия",
+        "type": "area",
+        "value": 381
+      },
+      {
+        "id": "area:respiratory",
+        "label": "Пульмонология",
+        "type": "area",
+        "value": 347
+      },
+      {
+        "id": "area:dermatology",
+        "label": "Дерматология",
+        "type": "area",
+        "value": 267
+      },
+      {
+        "id": "mol:mol_8b145f19d3fd35b6",
+        "label": "Rapamycin",
+        "type": "molecule",
+        "value": 93.7,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_96b39fe0544280c8",
+        "label": "Valsartan",
+        "type": "molecule",
+        "value": 84.7,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_ae5122a1096f7b9e",
+        "label": "STSP-0902",
+        "type": "molecule",
+        "value": 83.6,
+        "phase": "2"
+      },
+      {
+        "id": "mol:mol_33c9a705a95582c7",
+        "label": "Visugromab RDE",
+        "type": "molecule",
+        "value": 83.4,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_bc483ed50f103770",
+        "label": "SYH2062",
+        "type": "molecule",
+        "value": 83.1,
+        "phase": "2"
+      },
+      {
+        "id": "mol:mol_9e1c5cb512297660",
+        "label": "Upadacitinib",
+        "type": "molecule",
+        "value": 82.7,
+        "phase": "2"
+      },
+      {
+        "id": "mol:mol_e629f4af674c9817",
+        "label": "Colchicine",
+        "type": "molecule",
+        "value": 82.2,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_3c3eef33e1629e4f",
+        "label": "Y-6",
+        "type": "molecule",
+        "value": 81.9,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_107379f6accf0292",
+        "label": "danicamtiv",
+        "type": "molecule",
+        "value": 81.9,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_9dfa1afeb736ef7d",
+        "label": "BR005-036C",
+        "type": "molecule",
+        "value": 81.9,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_42fc53a23150d061",
+        "label": "Intraosseous Vancomycin",
+        "type": "molecule",
+        "value": 81.9,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_2228b31bb2279dba",
+        "label": "Eplontersen",
+        "type": "molecule",
+        "value": 81.9,
+        "phase": "2"
+      },
+      {
+        "id": "mol:mol_5f715006adc42d95",
+        "label": "BL-B01D1",
+        "type": "molecule",
+        "value": 81.8,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_8aaaf633cde6ed20",
+        "label": "B001",
+        "type": "molecule",
+        "value": 81.7,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_8300014ab702124f",
+        "label": "ISL",
+        "type": "molecule",
+        "value": 81.5,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_ba91d2fd9e9d6d9a",
+        "label": "PORT-77",
+        "type": "molecule",
+        "value": 81.3,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_5fa617ea1f7b58d5",
+        "label": "Baclofen",
+        "type": "molecule",
+        "value": 81.3,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_f030a38883ee319b",
+        "label": "Ceftriaxone",
+        "type": "molecule",
+        "value": 81.3,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_a93ad0c5d0afdc65",
+        "label": "Nebivolol+ Standard care arm",
+        "type": "molecule",
+        "value": 81.1,
+        "phase": "2/3"
+      },
+      {
+        "id": "mol:mol_c81f9074b34ecdc9",
+        "label": "HSK39004 Dry Powder Inhaler - BID",
+        "type": "molecule",
+        "value": 81.0,
+        "phase": "2"
+      }
+    ],
+    "edges": [
+      {
+        "source": "root",
+        "target": "area:oncology",
+        "value": 7235
+      },
+      {
+        "source": "root",
+        "target": "area:other",
+        "value": 3042
+      },
+      {
+        "source": "root",
+        "target": "area:endocrinology",
+        "value": 810
+      },
+      {
+        "source": "root",
+        "target": "area:immunology",
+        "value": 767
+      },
+      {
+        "source": "root",
+        "target": "area:infectious",
+        "value": 638
+      },
+      {
+        "source": "root",
+        "target": "area:neurology",
+        "value": 627
+      },
+      {
+        "source": "root",
+        "target": "area:cardiology",
+        "value": 513
+      },
+      {
+        "source": "root",
+        "target": "area:psychiatry",
+        "value": 381
+      },
+      {
+        "source": "root",
+        "target": "area:respiratory",
+        "value": 347
+      },
+      {
+        "source": "root",
+        "target": "area:dermatology",
+        "value": 267
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_8b145f19d3fd35b6",
+        "value": 1
+      },
+      {
+        "source": "area:cardiology",
+        "target": "mol:mol_96b39fe0544280c8",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_ae5122a1096f7b9e",
+        "value": 1
+      },
+      {
+        "source": "area:oncology",
+        "target": "mol:mol_33c9a705a95582c7",
+        "value": 1
+      },
+      {
+        "source": "area:cardiology",
+        "target": "mol:mol_bc483ed50f103770",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_9e1c5cb512297660",
+        "value": 1
+      },
+      {
+        "source": "area:cardiology",
+        "target": "mol:mol_e629f4af674c9817",
+        "value": 1
+      },
+      {
+        "source": "area:cardiology",
+        "target": "mol:mol_3c3eef33e1629e4f",
+        "value": 1
+      },
+      {
+        "source": "area:cardiology",
+        "target": "mol:mol_107379f6accf0292",
+        "value": 1
+      },
+      {
+        "source": "area:neurology",
+        "target": "mol:mol_9dfa1afeb736ef7d",
+        "value": 1
+      },
+      {
+        "source": "area:musculoskeletal",
+        "target": "mol:mol_42fc53a23150d061",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_2228b31bb2279dba",
+        "value": 1
+      },
+      {
+        "source": "area:oncology",
+        "target": "mol:mol_5f715006adc42d95",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_8aaaf633cde6ed20",
+        "value": 1
+      },
+      {
+        "source": "area:infectious",
+        "target": "mol:mol_8300014ab702124f",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_ba91d2fd9e9d6d9a",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_5fa617ea1f7b58d5",
+        "value": 1
+      },
+      {
+        "source": "area:other",
+        "target": "mol:mol_f030a38883ee319b",
+        "value": 1
+      },
+      {
+        "source": "area:endocrinology",
+        "target": "mol:mol_a93ad0c5d0afdc65",
+        "value": 1
+      },
+      {
+        "source": "area:respiratory",
+        "target": "mol:mol_c81f9074b34ecdc9",
+        "value": 1
+      }
+    ]
+  },
+  "markdown": "# Отчёт по общей статистике\n\nСрез: Срез B · 2026-11-29\n\nСобытий: 15952 · молекул: 9338\n\n## Направления\n| Направление | События |\n|---|---|\n| Онкология | 7235 |\n| Прочее / не классифицировано | 3042 |\n| Эндокринология | 810 |\n| Иммунология | 767 |\n| Инфекционные болезни | 638 |\n| Неврология | 627 |\n| Кардиология | 513 |\n| Психиатрия | 381 |\n| Пульмонология | 347 |\n| Дерматология | 267 |\n| Нефрология | 242 |\n| Гастроэнтерология | 235 |\n| Опорно-двигательный аппарат | 204 |\n| Гематология | 181 |\n| Офтальмология | 143 |\n| Ревматология | 133 |\n| Гинекология | 101 |\n| Урология | 54 |\n| Редкие генетические заболевания | 32 |\n\n## Фазы\n| Фаза | События |\n|---|---|\n| II | 7319 |\n| I | 5683 |\n| I/II | 2262 |\n| II/III | 688 |\n\n## Модальности\n| Модальность | События |\n|---|---|\n| Малая молекула | 10826 |\n| Биопрепарат (антитело/белок) | 3276 |\n| Клеточная терапия | 894 |\n| Олигонуклеотид | 422 |\n| Вакцина | 279 |\n| Генная терапия | 170 |\n| Медицинское изделие | 85 |\n\n## Воронка молекул по максимальной фазе\n| Фаза | Молекул |\n|---|---|\n| I | 3400 |\n| I/II | 1416 |\n| II | 3945 |\n| II/III | 577 |\n\n## Топ стран проведения\n- United States: 6130\n- China: 4644\n- Australia: 1007\n- Spain: 835\n- Canada: 802\n- France: 769\n- United Kingdom: 715\n- Germany: 702\n- South Korea: 629\n- Italy: 551\n- Japan: 477\n- Poland: 397\n\nДанные для графа: `out/statistics.json → graph` (узлы: направления и топ-20 молекул, рёбра: вложенность)."
+}
