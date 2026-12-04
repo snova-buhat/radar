@@ -78,6 +78,15 @@ class MarketTests(unittest.TestCase):
         # 1 п.п. = 500 * 0.6 * 0.01 = 3 пациента; 3 * 6 * 40000 = 720 000
         self.assertEqual(out["sensitivity"]["revenue_per_1pp_share_rub"], 720_000)
 
+    def test_rates_are_bounded_and_scenario_multipliers_cannot_exceed_one(self):
+        out = compute(self.base(), MULT)
+        self.assertEqual(out["scenarios"]["high"]["access_rate"], 0.72)
+        self.assertEqual(out["scenarios"]["high"]["share"], 0.3)
+        with self.assertRaises(ValueError):
+            compute(self.base(eligible_fraction=1.1), MULT)
+        with self.assertRaises(ValueError):
+            compute(self.base(months=-1), MULT)
+
 
 if __name__ == "__main__":
     unittest.main()

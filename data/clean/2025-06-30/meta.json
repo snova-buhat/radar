@@ -2,7 +2,7 @@
   "slice_id": "2025-06-30",
   "label": "Срез A",
   "cutoff": "2025-06-30",
-  "built_at": "2026-12-03T20:56:46+00:00",
+  "built_at": "2026-12-04T02:57:39+00:00",
   "window_start": "2024-07-01",
   "window_end": "2026-11-29",
   "sources": [
@@ -10,67 +10,76 @@
       "source": "clinicaltrials_gov",
       "geography": "US",
       "status": "cache",
-      "records": 2635,
-      "fetched_at": "2026-11-29T18:38:42+00:00",
+      "records": 2611,
+      "fetched_at": "2026-12-04T02:15:22+00:00",
       "note": "Прочитано из локального снимка без обращения к сети",
-      "url": "https://clinicaltrials.gov/api/v2/studies"
+      "url": "https://clinicaltrials.gov/api/v2/studies",
+      "rejected_records": 0,
+      "coverage_type": "international_registry_records",
+      "errors": []
     },
     {
       "source": "jrct",
       "geography": "JP",
-      "status": "manual_export",
+      "status": "empty",
       "records": 0,
-      "fetched_at": "2026-12-03T20:56:20+00:00",
-      "note": "Прочитан ручной экспорт: 0 записей",
-      "url": "/home/snobu/Documents/Qwen/radar/data/manual/jp_export.csv"
+      "fetched_at": "2026-12-04T02:57:33+00:00",
+      "note": "Импортировано: 0; отклонено: 0. Шаблон пуст: страна не покрыта ручными данными.",
+      "url": "/mnt/c/Users/GAME STORE/PycharmProjects/radar/data/manual/jp_export.csv",
+      "rejected_records": 0,
+      "coverage_type": "national_registry_manual_export",
+      "errors": []
     },
     {
       "source": "cde_chictr",
       "geography": "CN",
-      "status": "unavailable",
+      "status": "empty",
       "records": 0,
-      "fetched_at": "2026-12-03T20:56:20+00:00",
-      "note": "CDE и ChiCTR закрыты антибот-защитой (HTTP 202 / JS-челлендж). Ожидается ручной экспорт data/manual/cn_export.csv.",
-      "url": "https://www.chinadrugtrials.org.cn"
+      "fetched_at": "2026-12-04T02:57:33+00:00",
+      "note": "Импортировано: 0; отклонено: 0. Шаблон пуст: страна не покрыта ручными данными.",
+      "url": "/mnt/c/Users/GAME STORE/PycharmProjects/radar/data/manual/cn_export.csv",
+      "rejected_records": 0,
+      "coverage_type": "national_registry_manual_export",
+      "errors": []
     }
   ],
   "counts": {
-    "events": 2023,
-    "molecules": 1564,
-    "raw_records": 2635
+    "events": 2017,
+    "molecules": 1588,
+    "raw_records": 2611
   },
   "raw_files": [],
   "coverage": {
-    "studies": 2023,
+    "studies": 2017,
     "with_us_site": 283,
     "with_jp_site": 14,
-    "with_cn_site": 740,
+    "with_cn_site": 736,
     "top_countries": {
-      "China": 740,
+      "China": 736,
       "United States": 283,
       "Egypt": 61,
       "South Korea": 57,
       "Australia": 45,
       "Canada": 37,
       "Germany": 25,
-      "France": 23,
-      "United Kingdom": 21,
+      "France": 25,
       "Pakistan": 21,
+      "United Kingdom": 21,
       "Netherlands": 20,
       "India": 18
     },
     "by_area": {
-      "oncology": 926,
-      "other": 483,
-      "immunology": 90,
+      "oncology": 924,
+      "other": 481,
+      "immunology": 89,
       "endocrinology": 80,
-      "cardiology": 67,
-      "infectious": 63,
+      "cardiology": 68,
+      "infectious": 62,
       "neurology": 61,
       "psychiatry": 35,
       "respiratory": 34,
-      "nephrology": 28,
       "dermatology": 28,
+      "nephrology": 27,
       "gastroenterology": 25,
       "hematology": 23,
       "musculoskeletal": 21,
@@ -81,13 +90,43 @@
       "rare_genetic": 2
     },
     "by_modality": {
-      "small_molecule": 1425,
-      "biologic": 370,
-      "cell_therapy": 133,
-      "oligonucleotide": 50,
-      "vaccine": 20,
-      "gene_therapy": 16,
-      "device": 9
+      "uncertain": 1330,
+      "biologic": 446,
+      "small_molecule": 204,
+      "cell_therapy": 19,
+      "gene_therapy": 14,
+      "oligonucleotide": 3,
+      "device": 1
+    },
+    "source_coverage": {
+      "clinicaltrials_gov": {
+        "status": "cache",
+        "loaded_records": 2611,
+        "rejected_records": 0,
+        "updated_at": "2026-12-04T02:15:22+00:00",
+        "reason": "Прочитано из локального снимка без обращения к сети",
+        "coverage_type": "international_registry_records"
+      },
+      "jrct": {
+        "status": "empty",
+        "loaded_records": 0,
+        "rejected_records": 0,
+        "updated_at": "2026-12-04T02:57:33+00:00",
+        "reason": "Импортировано: 0; отклонено: 0. Шаблон пуст: страна не покрыта ручными данными.",
+        "coverage_type": "national_registry_manual_export"
+      },
+      "cde_chictr": {
+        "status": "empty",
+        "loaded_records": 0,
+        "rejected_records": 0,
+        "updated_at": "2026-12-04T02:57:33+00:00",
+        "reason": "Импортировано: 0; отклонено: 0. Шаблон пуст: страна не покрыта ручными данными.",
+        "coverage_type": "national_registry_manual_export"
+      }
+    },
+    "international_site_counts_not_national_coverage": {
+      "JP": 14,
+      "CN": 736
     }
   }
 }

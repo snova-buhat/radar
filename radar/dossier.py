@@ -9,78 +9,11 @@ from __future__ import annotations
 from typing import Any
 
 from .models import AREA_LABELS, MODALITY_LABELS, PHASE_LABELS, STATUS_LABELS, Event, Molecule
-
-BIG_PHARMA_HINTS = (
-    "novartis", "pfizer", "roche", "sanofi", "astrazeneca", "merck", "lilly",
-    "gsk", "bayer", "takeda", "amgen", "biogen", "abbvie", "bms",
-    "bristol", "johnson", "janssen", "boehringer", "novo nordisk",
-)
-
+from .catalog_quality import site_provenance
 
 def decide(mol: Molecule, events: list[Event], rights_known: bool = False) -> dict[str, Any]:
-    negative = sum(mol.statuses.get(s, 0) for s in ("TERMINATED", "WITHDRAWN", "SUSPENDED"))
-    phase_rank = {"n/a": 0, "e1": 1, "1": 2, "1/2": 3, "2": 4, "2/3": 5, "3": 6, "4": 7}
-    rank = phase_rank.get(mol.max_phase, 0)
-    ru_component = (mol.score_breakdown.get("components", {}).get("ru_access_gap") or {}).get("value")
-    sponsor_text = " ".join(mol.sponsors).lower()
-    is_big_pharma = any(h in sponsor_text for h in BIG_PHARMA_HINTS)
-
-    if negative and negative >= max(1, mol.n_events // 2):
-        action, reason = "снизить приоритет", "существенная доля исследований остановлена или отозвана"
-    elif rank <= 2 and mol.score < 60:
-        action, reason = "наблюдать", "ранняя фаза и умеренный балл не оправдывают затрат на вход"
-    elif mol.score >= 70:
-        if rights_known and mol.modality == "small_molecule" and (ru_component or 0) >= 0.7:
-            action, reason = "производство", "зрелая модальность, дефицит альтернатив в РФ, реализуемый перенос технологии"
-        elif is_big_pharma:
-            action, reason = "лицензирование", "права концентрируются у крупного игрока, вход возможен через сделку"
-        else:
-            action, reason = "собственная разработка", "высокий балл при умеренной конкуренции и дефиците терапии в РФ"
-    elif mol.score >= 58:
-        action, reason = "наблюдать", "потенциал есть, но доказательств и данных по РФ недостаточно"
-    else:
-        action, reason = "наблюдать", "низкий интегральный балл"
-
-    components = mol.score_breakdown.get("components", {})
-    ranked = sorted(
-        ((k, v.get("value")) for k, v in components.items() if v.get("value") is not None),
-        key=lambda kv: kv[1],
-        reverse=True,
-    )
-    weakest = ranked[-1][0] if ranked else "evidence_quality"
-
-    triggers = [
-        "публикация итоговых результатов текущей фазы",
-        "старт или остановка исследования III фазы",
-        "появление зарегистрированной альтернативы в РФ",
-        "изменение цены или доли назначений более чем на 20%",
-        "раскрытие патентного статуса и территории прав",
-    ]
-    if negative:
-        triggers.insert(0, "снятие или подтверждение статуса остановки исследования")
-    if not rights_known:
-        triggers.insert(0, "подтверждение прав (Роспатент/ЕАПВ) до решения о производстве")
-
-    return {
-        "action": action,
-        "rationale": reason,
-        "main_risk": _risk_text(weakest, components),
-        "revision_triggers": triggers,
-        "weakest_component": weakest,
-    }
-
-
-def _risk_text(component: str, components: dict[str, Any]) -> str:
-    labels = {
-        "clinical_maturity": "ранняя фаза: вероятность провала остаётся высокой",
-        "evidence_quality": "слабый дизайн доказательств: нет рандомизации или значимой конечной точки",
-        "differentiation": "высокая плотность конкурентов и отсутствие биомаркерной определённости",
-        "competition_gap": "на направление приходится много сопоставимых кандидатов",
-        "ru_access_gap": "в РФ уже есть доступные альтернативы, барьер входа выше",
-        "manufacturability": "производственная реализуемость ограничена модальностью",
-    }
-    detail = (components.get(component) or {}).get("rationale", "")
-    return f"{labels.get(component, component)}. {detail}".strip()
+    from .recommendation import recommend
+    return recommend(mol, events)
 
 
 def build_dossier(
@@ -105,6 +38,7 @@ def build_dossier(
     trials = [
         {
             "registry_id": e.registry_id,
+            "source": e.source,
             "title": e.title,
             "phase": e.phase,
             "status": e.status,
@@ -115,6 +49,9 @@ def build_dossier(
             "posted_date": e.posted_date,
             "source_url": e.source_url,
             "retrieved_at": e.retrieved_at,
+            "site_geography": site_provenance(e),
+            "lineage": e.extraction.get('lineage') or {'original_name':e.molecule_name,'registry_id':e.registry_id,'source_url':e.source_url,'note':'legacy name; original intervention not available'},
+            "candidate_classification": e.extraction.get('candidate_classification') or {'status':'legacy_unverified'},
             "endpoints": e.extraction.get("endpoints") or [],
             "design_flags": e.extraction.get("design_flags") or {},
             "comparators": e.extraction.get("comparators") or [],
@@ -204,6 +141,14 @@ def render_markdown(d: dict[str, Any]) -> str:
     add(f"**Рекомендуемое действие:** {rec['action'].upper()}")
     add("")
     add(f"**Главное основание:** {rec['rationale']}.")
+    add("")
+    add(f"**Статус:** {rec.get('status', rec['action'])} · **Путь:** {rec.get('path') or 'недостаточно данных для выбора пути'} · "
+        f"**Уверенность:** {rec.get('confidence', 'низкая')} — {rec.get('confidence_reason', '')}")
+    add(f"**Факторы за:** {'; '.join(rec.get('pros') or []) or 'не установлены'}")
+    add(f"**Факторы против:** {'; '.join(rec.get('cons') or []) or 'не установлены'}")
+    add(f"**Критические пробелы:** {'; '.join(rec.get('critical_gaps') or []) or 'не указаны'}")
+    add(f"**Обновлено:** {rec.get('updated_at') or 'не указано'}")
+    add(f"> {rec.get('warning', 'Эвристическая рекомендация для экспертного рассмотрения, не автоматическое решение компании')}")
     add("")
     add(f"**Основной риск:** {rec['main_risk']}.")
     add("")
@@ -298,12 +243,48 @@ def render_markdown(d: dict[str, Any]) -> str:
         add(f"- Пересмотреть при: {t}")
     add("")
 
-    add("## 10. Пробелы в данных")
+    scoring = d.get("score_breakdown") or {}
+    clinical = scoring.get("clinical_profile") or {}
+    add("## 10. Профиль скоринга")
+    add(f"Модель `{scoring.get('model_version', 'unknown')}` — предварительная, не валидирована. "
+        f"Статус: **{scoring.get('status', 'insufficient_data')}**; покрытие весов: "
+        f"{(scoring.get('completeness') or 0):.1%}; научно-клинический профиль: "
+        f"{clinical['score'] if clinical.get('score') is not None else 'недостаточно данных'}/100. "
+        "Коммерческий профиль и профиль стратегии не оценены без необходимых входных данных.")
+    gates = scoring.get("gates") or {}
+    add(f"Гейты пройдены: {'да' if gates.get('passed') else 'нет'}; блокеры: "
+        f"{', '.join(gates.get('blockers') or []) or 'нет'}.")
+    add("")
+    add("| Компонент | Балл 0–1 | Вес | Вклад, п.п. | Обоснование / ограничение |")
+    add("|---|---:|---:|---:|---|")
+    components = scoring.get("components") or {}
+    for key, component in components.items():
+        value = component.get("value")
+        rationale = str(component.get("rationale") or "").replace("|", "\\|")
+        rationale += f"; источник: {component.get('source_status', 'missing')}; " \
+                     f"уверенность: {component.get('confidence', 'не оценена')}"
+        limitations = "; ".join(component.get("limitations") or [])
+        if limitations:
+            rationale += f"; Ограничения: {limitations}"
+        add(f"| {key} | {value if value is not None else 'нет данных'} | "
+            f"{(scoring.get('weights') or {}).get(key, '—')} | "
+            f"{(scoring.get('contributions') or {}).get(key, '—')} | {rationale} |")
+    sensitivity = scoring.get("sensitivity") or {}
+    if sensitivity:
+        add("")
+        add(f"Чувствительность top-{sensitivity.get('top_k', '—')}: удержание "
+            f"{sensitivity.get('top_k_retention', '—')}; диапазон места "
+            f"{(sensitivity.get('rank_range') or {}).get('min', '—')}–"
+            f"{(sensitivity.get('rank_range') or {}).get('max', '—')} при изменении каждого веса на ±25%. "
+            "Это сценарный анализ, не интервал неопределённости.")
+    add("")
+
+    add("## 11. Пробелы в данных")
     for gap in d["data_gaps"]:
         add(f"- {gap}")
     add("")
 
-    add("## 11. Источники")
+    add("## 12. Источники")
     add("| Источник | Ссылка | Дата события | Дата загрузки |")
     add("|---|---|---|---|")
     for source, url, event_date, retrieved in d["sources"]:

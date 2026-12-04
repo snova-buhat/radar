@@ -1,10 +1,12 @@
-"""Фабрики тестовых объектов."""
+"""Фабрики исключительно синтетических тестовых объектов (synthetic_test_data)."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from radar.models import Event, Molecule
+
+SYNTHETIC_TEST_DATA = True
 
 
 def make_event(**over: Any) -> Event:
@@ -33,11 +35,12 @@ def make_event(**over: Any) -> Event:
         source_url="https://clinicaltrials.gov/study/NCT00000001",
         provenance="live",
         extraction={
+            "synthetic_test_data": True,
             "biomarkers": ["EGFR"],
             "endpoints": ["overall_survival"],
             "line_of_therapy": ["second_line"],
             "design_flags": {"randomized": True, "blinded": True, "active_comparator": False},
-            "fields_present": {"endpoints": True},
+            "fields_present": {"endpoints": True, "eligibility": True},
             "comparators": ["Docetaxel"],
         },
     )

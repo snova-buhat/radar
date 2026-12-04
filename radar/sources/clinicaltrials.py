@@ -143,6 +143,7 @@ def fetch_slice(
         note=f"Страниц: {pages}, записей: {len(studies)}",
         url=API,
         fetched_at=page_meta[-1]["fetched_at"] if page_meta else utc_now(),
+        coverage_type="international_registry_records",
     )
 
 
@@ -174,6 +175,7 @@ def load_raw_slice(slice_id: str) -> SourceResult | None:
         note="Прочитано из локального снимка без обращения к сети",
         url=API,
         fetched_at=fetched or utc_now(),
+        coverage_type="international_registry_records",
     )
 
 

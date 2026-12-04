@@ -61,6 +61,14 @@ def _mtime(slice_id: str) -> float:
 @lru_cache(maxsize=4)
 def _read_catalog(slice_id: str, mtime: float) -> tuple[dict[str, Any], ...]:
     df = pd.read_csv(CLEAN / slice_id / "molecules.csv")
+    event_path=CLEAN / slice_id / 'events.csv'
+    sources={}
+    if event_path.exists():
+        for e in pd.read_csv(event_path,keep_default_na=False).to_dict(orient='records'):
+            ext=_json(e.get('extraction'),{})
+            sources.setdefault(e['molecule_id'],[]).append({'source':e['source'],'registry_id':e['registry_id'],
+                'url':e['source_url'],'countries':_split(e.get('countries')),
+                'origin':(ext.get('site_geography') or {}).get('origin','legacy_countries_field_unverified')})
     rows = []
     for raw in df.to_dict(orient="records"):
         for field in LIST_FIELDS:
@@ -70,20 +78,25 @@ def _read_catalog(slice_id: str, mtime: float) -> tuple[dict[str, Any], ...]:
                                ("n_trials_by_country", {})):
             if field in raw:
                 raw[field] = _json(raw.get(field), default)
-        raw["score"] = float(raw.get("score") or 0)
+        score=raw.get("score")
+        raw["score"] = None if score is None or pd.isna(score) else float(score)
         raw["n_events"] = int(raw.get("n_events") or 0)
+        raw['site_countries']=sorted((raw.get('n_trials_by_country') or {}).keys())
+        raw['geography_origin']='aggregated_event_site_countries; never registry.geography'
+        raw['study_sources']=sources.get(raw['molecule_id'],[])
         rows.append(raw)
-    rows.sort(key=lambda row: row["score"], reverse=True)
+    rows.sort(key=lambda row: (row["score"] is None, -(row["score"] or 0), row["molecule_id"]))
     return tuple(rows)
 
 
-def catalog(slice_id: str | None = None) -> tuple[dict[str, Any], ...]:
+def catalog(slice_id: str | None = None, include_excluded: bool = False) -> tuple[dict[str, Any], ...]:
     sid = slice_id or latest_slice()
-    return _read_catalog(sid, _mtime(sid))
+    rows=_read_catalog(sid, _mtime(sid))
+    return rows if include_excluded else tuple(r for r in rows if r.get('modality')=='small_molecule')
 
 
 def find(molecule_id: str, slice_id: str | None = None) -> dict[str, Any] | None:
-    return next((row for row in catalog(slice_id) if row["molecule_id"] == molecule_id), None)
+    return next((row for row in catalog(slice_id, include_excluded=True) if row["molecule_id"] == molecule_id), None)
 
 
 def search(
@@ -170,7 +183,7 @@ def _to_molecule(row: dict[str, Any]) -> Molecule:
         last_event_date=row.get("last_event_date"),
         statuses=row.get("statuses") or {},
         delta=row.get("delta") or {},
-        score=float(row.get("score") or 0),
+        score=float(row["score"]) if row.get("score") is not None else None,
         score_breakdown=row.get("score_breakdown") or {},
         data_gaps=row.get("data_gaps") if isinstance(row.get("data_gaps"), list) else _split(row.get("data_gaps")),
         events=row.get("events") if isinstance(row.get("events"), list) else _split(row.get("events")),

@@ -476,7 +476,7 @@ def calc_course_cost_per_patient(r: RegimenCostParams, horizon_years: Optional[f
 
 # ───────────────────────── Блок 4 ─────────────────────────
 def calc_cer_icer(new_cost_per_patient, new_eff: EfficacyParams, comp_cost_per_patient, comp_eff: EfficacyParams,
-                  gdp_per_capita_rub: float = 1_350_000.0, trace=None, wtp_multiplier: float = 3.0) -> Dict[str, Any]:
+                  gdp_per_capita_rub: float = 1_350_000.0, trace=None, wtp_multiplier: Optional[float] = None) -> Dict[str, Any]:
     if new_eff.effect_unit != comp_eff.effect_unit:
         raise ValueError("Единицы эффекта должны совпадать")
     if abs(new_eff.horizon_years - comp_eff.horizon_years) > EPS:
@@ -485,7 +485,7 @@ def calc_cer_icer(new_cost_per_patient, new_eff: EfficacyParams, comp_cost_per_p
     cer_comp = comp_cost_per_patient / comp_eff.effect_value if comp_eff.effect_value > 0 else None
     dC = new_cost_per_patient - comp_cost_per_patient
     dE = new_eff.effect_value - comp_eff.effect_value
-    thr = wtp_multiplier * gdp_per_capita_rub if new_eff.effect_unit == "QALY" else None
+    thr = wtp_multiplier * gdp_per_capita_rub if new_eff.effect_unit == "QALY" and wtp_multiplier is not None else None
     icer, status, within = None, "", None
     if abs(dE) < EPS:
         status = "Нулевая разница эффектов — выводится только ΔC"
@@ -507,10 +507,13 @@ def calc_cer_icer(new_cost_per_patient, new_eff: EfficacyParams, comp_cost_per_p
             "cer_comp_rub": round(cer_comp, 2) if cer_comp is not None else None,
             "delta_cost_rub": round(dC, 2), "delta_effect": round(dE, 4),
             "icer_rub": round(icer, 2) if icer is not None else None, "icer_note": status,
-            "wtp_multiplier": wtp_multiplier, "wtp_threshold_3x_gdp_rub": round(thr, 2) if thr else None, "within_3x_gdp_threshold": within}
+            "wtp_multiplier": wtp_multiplier, "wtp_threshold_rub_per_qaly": round(thr, 2) if thr else None,
+            "wtp_threshold_3x_gdp_rub": round(thr, 2) if thr else None, "within_3x_gdp_threshold": within}
 
 
-def calc_max_price_at_wtp(r, new_eff, comp_cost, comp_eff, gdp_per_capita_rub, wtp_multiplier: float = 3.0) -> Optional[float]:
+def calc_max_price_at_wtp(r, new_eff, comp_cost, comp_eff, gdp_per_capita_rub, wtp_multiplier: Optional[float] = None) -> Optional[float]:
+    if wtp_multiplier is None:
+        return None
     dE = new_eff.effect_value - comp_eff.effect_value
     if new_eff.effect_unit != "QALY" or dE <= EPS:
         return None

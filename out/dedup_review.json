@@ -1,0 +1,4191 @@
+{
+  "pairs": [
+    {
+      "primary": "Adebelimab",
+      "candidate_id": "mol_368292d984c3aa4a",
+      "candidate_name": "Adebrelimab",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Adebelimab",
+          "interventions": [
+            {
+              "name": "Adebelimab Combined with Apatinib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Adebelimab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06771154",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06771154",
+          "resolution_rule": "cache",
+          "resolution_key": "adebelimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Adebelimab",
+          "interventions": [
+            {
+              "name": "Radiation Therapy",
+              "type": "RADIATION",
+              "other_names": []
+            },
+            {
+              "name": "Adebelimab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Bevacizumab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Cisplatin or carboplatin",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07638852",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07638852",
+          "resolution_rule": "cache",
+          "resolution_key": "adebelimab",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Pemetrexed 500 mg/m2",
+      "candidate_id": "mol_07965263fff924e4",
+      "candidate_name": "Intrathecal Pemetrexed",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Pemetrexed 500 mg/m2",
+          "interventions": [
+            {
+              "name": "Pemetrexed 500 mg/m2",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "carboplatin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Sintilimab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06688656",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06688656",
+          "resolution_rule": "cache",
+          "resolution_key": "pemetrexed",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "PanCytoVir™ 100 mg/mL oral suspension",
+      "candidate_id": "mol_baec2829ab6c0aff",
+      "candidate_name": "PanCytoVirTM",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "PanCytoVir™ 100 mg/mL oral suspension",
+          "interventions": [
+            {
+              "name": "PanCytoVir™ 100 mg/mL oral suspension",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Probenecid 500 mg",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06025344",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06025344",
+          "resolution_rule": "cache",
+          "resolution_key": "pancytovirtm",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Gemcitabine, Cisplatin",
+      "candidate_id": "mol_8e51db81f093616f",
+      "candidate_name": "Gemcitabine + cisplatin",
+      "similarity": 0.9545,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Gemcitabine, Cisplatin",
+          "interventions": [
+            {
+              "name": "Gemcitabine, Cisplatin",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06927128",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06927128",
+          "resolution_rule": "cache",
+          "resolution_key": "gemcitabine cisplatin",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "gemcitabine + cisplatine",
+      "candidate_id": "mol_8e51db81f093616f",
+      "candidate_name": "Gemcitabine + cisplatin",
+      "similarity": 0.9787,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "gemcitabine + cisplatine",
+          "interventions": [
+            {
+              "name": "gemcitabine + cisplatine",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06623162",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06623162",
+          "resolution_rule": "cache",
+          "resolution_key": "gemcitabine + cisplatine",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Irinotecan liposome（40mg/m2）",
+      "candidate_id": "mol_22a8b9a43c2b6db5",
+      "candidate_name": "Irinotecan liposome",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Irinotecan liposome（40mg/m2）",
+          "interventions": [
+            {
+              "name": "Irinotecan liposome（40mg/m2）",
+              "type": "DRUG",
+              "other_names": [
+                "Irinotecan Liposome"
+              ]
+            },
+            {
+              "name": "Nab-paclitaxel",
+              "type": "DRUG",
+              "other_names": [
+                "Albumin Paclitaxel"
+              ]
+            },
+            {
+              "name": "Gemcitabine",
+              "type": "DRUG",
+              "other_names": [
+                "Gemcitabine injection"
+              ]
+            },
+            {
+              "name": "Irinotecan Liposome（60mg/m2）",
+              "type": "DRUG",
+              "other_names": [
+                "Irinotecan Liposome"
+              ]
+            }
+          ],
+          "registry_id": "NCT06513455",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06513455",
+          "resolution_rule": "cache",
+          "resolution_key": "irinotecan liposome",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Sugammadex 1 mg/kg",
+      "candidate_id": "mol_3d8ea999ee17851a",
+      "candidate_name": "sugammadex",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Sugammadex 1 mg/kg",
+          "interventions": [
+            {
+              "name": "Sugammadex 1 mg/kg",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Neostigmine + Atropine",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06794450",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06794450",
+          "resolution_rule": "cache",
+          "resolution_key": "sugammadex",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Immune Checkpoint Inhibitors",
+      "candidate_id": "mol_b718e1603ac92ef1",
+      "candidate_name": "Immune checkpoint inhibitor",
+      "similarity": 0.9818,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Immune Checkpoint Inhibitors",
+          "interventions": [
+            {
+              "name": "Quad shot",
+              "type": "RADIATION",
+              "other_names": []
+            },
+            {
+              "name": "Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07271602",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07271602",
+          "resolution_rule": "cache",
+          "resolution_key": "immune checkpoint inhibitors",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Immune Checkpoint Inhibitors",
+          "interventions": [
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "125I Seed Implantation",
+              "type": "OTHER",
+              "other_names": []
+            },
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07277777",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07277777",
+          "resolution_rule": "cache",
+          "resolution_key": "immune checkpoint inhibitors",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Immune Checkpoint Inhibitors",
+          "interventions": [
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07574047",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07574047",
+          "resolution_rule": "cache",
+          "resolution_key": "immune checkpoint inhibitors",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Immune Checkpoint Inhibitors",
+          "interventions": [
+            {
+              "name": "Proton radiotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            },
+            {
+              "name": "Immune Checkpoint Inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07034118",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07034118",
+          "resolution_rule": "cache",
+          "resolution_key": "immune checkpoint inhibitors",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Empagliflozin + Linagliptin filmcoated tablets",
+      "candidate_id": "mol_2d98c4a06534693d",
+      "candidate_name": "Empagliflozin + Linagliptin film-coated",
+      "similarity": 0.987,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Empagliflozin + Linagliptin filmcoated tablets",
+          "interventions": [
+            {
+              "name": "Empagliflozin + Linagliptin filmcoated tablets",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Glyxambi film-coated tablets",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07039890",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07039890",
+          "resolution_rule": "cache",
+          "resolution_key": "empagliflozin + linagliptin filmcoated",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Ivonescimab 20 mg/kg",
+      "candidate_id": "mol_93c20661bd380cd3",
+      "candidate_name": "Ivonescimab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Ivonescimab 20 mg/kg",
+          "interventions": [
+            {
+              "name": "Ivonescimab 20 mg/kg",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07565389",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07565389",
+          "resolution_rule": "new",
+          "resolution_key": "ivonescimab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Ketamine (0.5 mg/kg)",
+      "candidate_id": "mol_c92c3fe1e86a9a08",
+      "candidate_name": "Ketamine",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Ketamine (0.5 mg/kg)",
+          "interventions": [
+            {
+              "name": "Ketamine (0.5 mg/kg)",
+              "type": "DRUG",
+              "other_names": [
+                "Ketalar",
+                "Ketamine hydrochloride"
+              ]
+            },
+            {
+              "name": "Normal Saline (0.9% NaCl)",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07639359",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07639359",
+          "resolution_rule": "new",
+          "resolution_key": "ketamine",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Ketamine (0.5 mg/kg)",
+          "interventions": [
+            {
+              "name": "Ketamine (0.5 mg/kg)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Behavioural Activation Therapy",
+              "type": "BEHAVIORAL",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07801703",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07801703",
+          "resolution_rule": "cache",
+          "resolution_key": "ketamine",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Docetaxel 50mg/m2",
+      "candidate_id": "mol_0df4e05fbc3d8649",
+      "candidate_name": "Docetaxel",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Docetaxel 50mg/m2",
+          "interventions": [
+            {
+              "name": "Docetaxel 50mg/m2",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Docetaxel 60mg/m2",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Docetaxel 75 mg/m²",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "177Lu-PSMA-I&T",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07316686",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07316686",
+          "resolution_rule": "new",
+          "resolution_key": "docetaxel",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Risperidone 2 mg",
+      "candidate_id": "mol_8b0fb7f178138eab",
+      "candidate_name": "Risperidone",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Risperidone 2 mg",
+          "interventions": [
+            {
+              "name": "Structured Supportive Psychotherapy",
+              "type": "BEHAVIORAL",
+              "other_names": []
+            },
+            {
+              "name": "Risperidone 2 mg",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07477301",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07477301",
+          "resolution_rule": "new",
+          "resolution_key": "risperidone",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Antibody drug conjugate",
+      "candidate_id": "mol_ea839b28ffa68911",
+      "candidate_name": "Antibody-drug conjugate",
+      "similarity": 0.9565,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Antibody drug conjugate",
+          "interventions": [
+            {
+              "name": "Antibody drug conjugate",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07657130",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07657130",
+          "resolution_rule": "new",
+          "resolution_key": "antibody drug conjugate",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Neoadjuvant Therapy(QL1706+SOX Chemotherapy)",
+      "candidate_id": "mol_91139405a4a3c964",
+      "candidate_name": ": Neoadjuvant therapy",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Neoadjuvant Therapy(QL1706+SOX Chemotherapy)",
+          "interventions": [
+            {
+              "name": "Neoadjuvant Therapy(QL1706+SOX Chemotherapy)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Neoadjuvant Therapy(SOX Chemotherapy)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Radical surgery (D2)",
+              "type": "PROCEDURE",
+              "other_names": []
+            },
+            {
+              "name": "Drug: Adjuvant therapy(QL1706+SOX chemotherapy)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Drug: Adjuvant therapy(SOX chemotherapy)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06829797",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06829797",
+          "resolution_rule": "new",
+          "resolution_key": "neoadjuvant therapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Tenecteplase",
+      "candidate_id": "mol_c5b97f86359c01a6",
+      "candidate_name": "Tenecteplase",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Tenecteplase",
+          "interventions": [
+            {
+              "name": "Tenecteplase",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07375966",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07375966",
+          "resolution_rule": "new",
+          "resolution_key": "tenecteplase",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Tenecteplase",
+          "interventions": [
+            {
+              "name": "Tenecteplase",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07375953",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07375953",
+          "resolution_rule": "cache",
+          "resolution_key": "tenecteplase",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Gemcitabine&Cisplatin",
+      "candidate_id": "mol_8bf552ae2fe98453",
+      "candidate_name": "Gemcitabine, Cisplatin",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Gemcitabine&Cisplatin",
+          "interventions": [
+            {
+              "name": "Envafolimab plus Gemcitabine&Cisplatin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Gemcitabine&Cisplatin",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT04910386",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT04910386",
+          "resolution_rule": "new",
+          "resolution_key": "gemcitabine cisplatin",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Dalpiciclib",
+      "candidate_id": "mol_5f06ef56107ffe4b",
+      "candidate_name": "Dalpicilib",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Dalpiciclib",
+          "interventions": [
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": [
+                "SHR6390"
+              ]
+            },
+            {
+              "name": "Chidamide",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Enitinostat",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06556862",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06556862",
+          "resolution_rule": "new",
+          "resolution_key": "dalpiciclib",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Dalpiciclib",
+          "interventions": [
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Letrozole",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06650748",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06650748",
+          "resolution_rule": "cache",
+          "resolution_key": "dalpiciclib",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Dalpiciclib",
+          "interventions": [
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Trastuzumab (Herceptin)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Pertuzumab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Pyrotinib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Endocrine Therapy 1",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07610720",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07610720",
+          "resolution_rule": "cache",
+          "resolution_key": "dalpiciclib",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Dalpiciclib",
+          "interventions": [
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Endocrine Therapy (Tamoxifen, Anastrozol, Letrozole, Exemestane)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07101159",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07101159",
+          "resolution_rule": "cache",
+          "resolution_key": "dalpiciclib",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Dalpiciclib",
+          "interventions": [
+            {
+              "name": "Dalpiciclib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Endocrine Therapy of Physician's Choice",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Brain Radiotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07539753",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07539753",
+          "resolution_rule": "cache",
+          "resolution_key": "dalpiciclib",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Induction Chemo-Immunotherapy",
+      "candidate_id": "mol_85f39cab9e756916",
+      "candidate_name": "Induction chemoimmunotherapy",
+      "similarity": 0.9825,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Induction Chemo-Immunotherapy",
+          "interventions": [
+            {
+              "name": "Induction Chemo-Immunotherapy",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Lattice Radiotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07428148",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07428148",
+          "resolution_rule": "new",
+          "resolution_key": "induction chemo-immunotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Avelumab 10 mg/kg",
+      "candidate_id": "mol_8c7eab181809d331",
+      "candidate_name": "Avelumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Avelumab 10 mg/kg",
+          "interventions": [
+            {
+              "name": "Avelumab 10 mg/kg",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Screening",
+              "type": "PROCEDURE",
+              "other_names": []
+            },
+            {
+              "name": "Best Supportive Care (BSC)",
+              "type": "PROCEDURE",
+              "other_names": []
+            },
+            {
+              "name": "Follow-up plan",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07225374",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07225374",
+          "resolution_rule": "new",
+          "resolution_key": "avelumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "CART-EGFR-IL13Ra2 cells",
+      "candidate_id": "mol_7c1bd3477abf44af",
+      "candidate_name": "CART-EGFR-IL13Ra2 T cells",
+      "similarity": 0.9583,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "CART-EGFR-IL13Ra2 cells",
+          "interventions": [
+            {
+              "name": "CART-EGFR-IL13Ra2 cells",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Rituximab or Rituximab biosimilar",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Fludarabine + Cyclophosphamide combination",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06973096",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06973096",
+          "resolution_rule": "new",
+          "resolution_key": "cart-egfr-il13ra2 cells",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Tisleizumab(BGB-A317)",
+      "candidate_id": "mol_1fb1fa53d775a699",
+      "candidate_name": "Tislelizumab",
+      "similarity": 0.9565,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Tisleizumab(BGB-A317)",
+          "interventions": [
+            {
+              "name": "Tisleizumab(BGB-A317)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07300891",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07300891",
+          "resolution_rule": "new",
+          "resolution_key": "tisleizumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Bupivacain",
+      "candidate_id": "mol_faa8ad9a22816b03",
+      "candidate_name": "Bupivacaine",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Bupivacain",
+          "interventions": [
+            {
+              "name": "Bupivacain",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Dexmedetomidine & Bupivacaine.",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07140627",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07140627",
+          "resolution_rule": "new",
+          "resolution_key": "bupivacain",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Bupivacain",
+          "interventions": [
+            {
+              "name": "Bupivacain",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Normal Saline",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07429448",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07429448",
+          "resolution_rule": "cache",
+          "resolution_key": "bupivacain",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Bupivacain",
+          "interventions": [
+            {
+              "name": "Bupivacain",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06639503",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06639503",
+          "resolution_rule": "exact",
+          "resolution_key": "bupivacain",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Iruplinalkib tablets",
+      "candidate_id": "mol_3a523496032fc30c",
+      "candidate_name": "Iruplinalib",
+      "similarity": 0.9565,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Iruplinalkib tablets",
+          "interventions": [
+            {
+              "name": "Iruplinalkib tablets",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07330076",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07330076",
+          "resolution_rule": "new",
+          "resolution_key": "iruplinalkib",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "hydroxycarbamide",
+      "candidate_id": "mol_921a2946dba53d15",
+      "candidate_name": "Hydroxycarbamid",
+      "similarity": 0.9677,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "hydroxycarbamide",
+          "interventions": [
+            {
+              "name": "hydroxycarbamide",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07708714",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07708714",
+          "resolution_rule": "new",
+          "resolution_key": "hydroxycarbamide",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Ipilimumab (1mg/kg)",
+      "candidate_id": "mol_6781568aeac5c295",
+      "candidate_name": "Ipilimumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Ipilimumab (1mg/kg)",
+          "interventions": [
+            {
+              "name": "Ipilimumab (1mg/kg)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Sinitilimab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Nab-paclitaxel + Cisplatin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "IMRT combine with cisplatin concurrent chemotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07751055",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07751055",
+          "resolution_rule": "new",
+          "resolution_key": "ipilimumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Dual-target CAR-NK cell product",
+      "candidate_id": "mol_4ee8995785ea081b",
+      "candidate_name": "Dual-target CAR-NK cells",
+      "similarity": 0.9787,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Dual-target CAR-NK cell product",
+          "interventions": [
+            {
+              "name": "Dual-target CAR-NK cell product",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Cyclophosphamide",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "supportive",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07617753",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07617753",
+          "resolution_rule": "new",
+          "resolution_key": "dual-target car-nk cell",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Dual-target CAR-NK cell product",
+          "interventions": [
+            {
+              "name": "Dual-target CAR-NK cell product",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Lymphodepleting chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Standard supportive care",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07480954",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07480954",
+          "resolution_rule": "cache",
+          "resolution_key": "dual-target car-nk cell",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Gemcitabine (1000 mg/m2)",
+      "candidate_id": "mol_15fb49a649e30a26",
+      "candidate_name": "Gemcitabine",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Gemcitabine (1000 mg/m2)",
+          "interventions": [
+            {
+              "name": "Gemcitabine (1000 mg/m2)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Nab-paclitaxel (Abraxane)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "NLM-001",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Botensilimab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Balstililmab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07578337",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07578337",
+          "resolution_rule": "new",
+          "resolution_key": "gemcitabine",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Gemcitabine (1000 mg/m2)",
+          "interventions": [
+            {
+              "name": "Gemcitabine (1000 mg/m2)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Nab-paclitaxel",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "L-glutamine",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07864571",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07864571",
+          "resolution_rule": "cache",
+          "resolution_key": "gemcitabine",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Platinum Based Chemotherapy",
+      "candidate_id": "mol_e6540a2e3281132b",
+      "candidate_name": "Platinum-based chemotherapy",
+      "similarity": 0.963,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Platinum Based Chemotherapy",
+          "interventions": [
+            {
+              "name": "Secondary cytoreductive surgery",
+              "type": "PROCEDURE",
+              "other_names": []
+            },
+            {
+              "name": "Platinum Based Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07295132",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07295132",
+          "resolution_rule": "new",
+          "resolution_key": "platinum based chemotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "GBS-NN/NN2 vaccine",
+      "candidate_id": "mol_4877d49c9805fe47",
+      "candidate_name": "GBS-NN/NN2 vaccine",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "GBS-NN/NN2 vaccine",
+          "interventions": [
+            {
+              "name": "GBS-NN/NN2 vaccine",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Placebo",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07922226",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07922226",
+          "resolution_rule": "new",
+          "resolution_key": "gbs-nn/nn2 vaccine",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "GBS-NN/NN2 vaccine",
+          "interventions": [
+            {
+              "name": "GBS-NN/NN2 vaccine",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06592586",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06592586",
+          "resolution_rule": "new",
+          "resolution_key": "gbs-nn/nn2 vaccine",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "GBS-NN/NN2 vaccine",
+          "interventions": [
+            {
+              "name": "GBS-NN/NN2 vaccine",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Tdap vaccine",
+              "type": "DRUG",
+              "other_names": [
+                "Boostrix®"
+              ]
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06494475",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06494475",
+          "resolution_rule": "exact",
+          "resolution_key": "gbs-nn/nn2 vaccine",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "SHR-A1811 4.0mg/kg",
+      "candidate_id": "mol_e0fb13751760c828",
+      "candidate_name": "SHR-A1811",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "SHR-A1811 4.0mg/kg",
+          "interventions": [
+            {
+              "name": "SHR-A1811 4.0mg/kg",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Pyrotinib 240mg",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "SHR-A1811 4.8mg/kg",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Pyrotinib 320mg",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07132242",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07132242",
+          "resolution_rule": "new",
+          "resolution_key": "shr-a1811",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Pembolizumab",
+      "candidate_id": "mol_38a8424d0ce3a1dc",
+      "candidate_name": "Pembrolizumab",
+      "similarity": 0.96,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Pembolizumab",
+          "interventions": [
+            {
+              "name": "Postbiotix-HLA™ is a food supplement based on fermented FOS from Lactobacillus paracasei CNCM I-5220 postbiotic.",
+              "type": "DIETARY_SUPPLEMENT",
+              "other_names": []
+            },
+            {
+              "name": "placebo capsule",
+              "type": "DIETARY_SUPPLEMENT",
+              "other_names": []
+            },
+            {
+              "name": "Pembolizumab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07485296",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07485296",
+          "resolution_rule": "new",
+          "resolution_key": "pembolizumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Paclitaxel Oral Solution (50mg/qd)",
+      "candidate_id": "mol_9e173985478be96f",
+      "candidate_name": "Paclitaxel",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Paclitaxel Oral Solution (50mg/qd)",
+          "interventions": [
+            {
+              "name": "Paclitaxel Oral Solution (50mg/qd)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Paclitaxel Oral Solution (100mg/TIW)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Paclitaxel Oral Solution (OTD)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Paclitaxel Oral Solution (150mg/TIW)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Paclitaxel Oral Solution (200mg/TIW)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07602907",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07602907",
+          "resolution_rule": "new",
+          "resolution_key": "paclitaxel",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Nano-crystalline Megestrol Acetate Oral Suspension",
+      "candidate_id": "mol_c2e046c5e93f97ab",
+      "candidate_name": "Nanocrystalline Megestrol Acetate",
+      "similarity": 0.9851,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Nano-crystalline Megestrol Acetate Oral Suspension",
+          "interventions": [
+            {
+              "name": "Nano-crystalline Megestrol Acetate Oral Suspension",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Nano-crystalline Megestrol Acetate Oral Suspension placebo",
+              "type": "OTHER",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07092137",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07092137",
+          "resolution_rule": "new",
+          "resolution_key": "nano-crystalline megestrol acetate",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Ethinyl Estradioll/Levonorgestrel (EE/LNG)",
+      "candidate_id": "mol_c10d30943c8383ba",
+      "candidate_name": "Ethinyl Estradiol / Levonorgestrel",
+      "similarity": 0.9552,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Ethinyl Estradioll/Levonorgestrel (EE/LNG)",
+          "interventions": [
+            {
+              "name": "Ethinyl Estradioll/Levonorgestrel (EE/LNG)",
+              "type": "DRUG",
+              "other_names": [
+                "Portia® 21"
+              ]
+            },
+            {
+              "name": "Bemnifosbuvir/Ruzasvir (BEM/RZR)",
+              "type": "DRUG",
+              "other_names": [
+                "BEM (AT-527)/RZR (AT-038)"
+              ]
+            },
+            {
+              "name": "Bemnifosbuvir/Ruzasvir (BEM/RZR) + Ethinyl Estradioll/Levonorgestrel (EE/LNG)",
+              "type": "DRUG",
+              "other_names": [
+                "BEM (AT-527)/RZR (AT-038)",
+                "Portia® 21"
+              ]
+            }
+          ],
+          "registry_id": "NCT07272889",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07272889",
+          "resolution_rule": "new",
+          "resolution_key": "ethinyl estradioll/levonorgestrel",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Flotufolastat F-18 Injection",
+      "candidate_id": "mol_edc44624181541f1",
+      "candidate_name": "Flotufolastat F18",
+      "similarity": 0.9714,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Flotufolastat F-18 Injection",
+          "interventions": [
+            {
+              "name": "Flotufolastat F-18 Injection",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07149831",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07149831",
+          "resolution_rule": "new",
+          "resolution_key": "flotufolastat f-18",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "5mg/kg omalizumab injection",
+      "candidate_id": "mol_cab81a97f62d43c6",
+      "candidate_name": "Omalizumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "5mg/kg omalizumab injection",
+          "interventions": [
+            {
+              "name": "5mg/kg omalizumab injection",
+              "type": "DRUG",
+              "other_names": [
+                "Xolair"
+              ]
+            },
+            {
+              "name": "15mg/kg omalizumab injection",
+              "type": "DRUG",
+              "other_names": [
+                "Xolair"
+              ]
+            }
+          ],
+          "registry_id": "NCT06943534",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06943534",
+          "resolution_rule": "new",
+          "resolution_key": "omalizumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Trastzumab Deruxtecan",
+      "candidate_id": "mol_4ee2ce808793050e",
+      "candidate_name": "Trastuzumab deruxtecan",
+      "similarity": 0.9767,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Trastzumab Deruxtecan",
+          "interventions": [
+            {
+              "name": "Trastzumab Deruxtecan",
+              "type": "DRUG",
+              "other_names": [
+                "T-DXd",
+                "Enhertu",
+                "DS-8201"
+              ]
+            },
+            {
+              "name": "Bevacizumab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Platinum Based Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07340164",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07340164",
+          "resolution_rule": "new",
+          "resolution_key": "trastzumab deruxtecan",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Pembrolizumab 25 mg/ml",
+      "candidate_id": "mol_38a8424d0ce3a1dc",
+      "candidate_name": "Pembrolizumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Pembrolizumab 25 mg/ml",
+          "interventions": [
+            {
+              "name": "Pembrolizumab 25 mg/ml",
+              "type": "DRUG",
+              "other_names": [
+                "keytruda"
+              ]
+            },
+            {
+              "name": "Paclitaxel injection",
+              "type": "DRUG",
+              "other_names": [
+                "Taxol"
+              ]
+            }
+          ],
+          "registry_id": "NCT06078384",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06078384",
+          "resolution_rule": "new",
+          "resolution_key": "pembrolizumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "FOLFOX regimen",
+      "candidate_id": "mol_cc51e065559baa3c",
+      "candidate_name": "FOLFOX4 regimen",
+      "similarity": 0.9655,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "FOLFOX regimen",
+          "interventions": [
+            {
+              "name": "FOLFOX regimen",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "CAPOX regimen",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06475352",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06475352",
+          "resolution_rule": "new",
+          "resolution_key": "folfox regimen",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "FOLFOX regimen",
+          "interventions": [
+            {
+              "name": "FOLFOX regimen",
+              "type": "DRUG",
+              "other_names": [
+                "HAIC"
+              ]
+            },
+            {
+              "name": "Immunotherapy",
+              "type": "DRUG",
+              "other_names": [
+                "sintilimab"
+              ]
+            },
+            {
+              "name": "targeted therapy",
+              "type": "DRUG",
+              "other_names": [
+                "bevacizumab"
+              ]
+            },
+            {
+              "name": "cTACE",
+              "type": "DEVICE",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07522411",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07522411",
+          "resolution_rule": "cache",
+          "resolution_key": "folfox regimen",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Intranasal Dexmedetomidine (4 mcg/kg)",
+      "candidate_id": "mol_f63a57475533a30f",
+      "candidate_name": "Intranasal dexmedetomidine",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Intranasal Dexmedetomidine (4 mcg/kg)",
+          "interventions": [
+            {
+              "name": "Intranasal Dexmedetomidine (4 mcg/kg)",
+              "type": "DRUG",
+              "other_names": [
+                "Precedex"
+              ]
+            },
+            {
+              "name": "Intranasal Fentanyl (2 mcg/kg)",
+              "type": "DRUG",
+              "other_names": [
+                "Fentanyl Citrate"
+              ]
+            },
+            {
+              "name": "Intranasal Midazolam (5 mg/kg)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT05057689",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT05057689",
+          "resolution_rule": "new",
+          "resolution_key": "intranasal dexmedetomidine",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Iparomlimab and Tuvonralimab (QL1706)",
+      "candidate_id": "mol_661d8a54a0cb8e46",
+      "candidate_name": "Iparomlimab and Tuvonralimab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "SOX Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07315854",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07315854",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Oxaliplatin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Capectitabine Tablets",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06932068",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06932068",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Aromatase Inhibitor (AI)",
+              "type": "DRUG",
+              "other_names": [
+                "Exemestane",
+                "Anastrozole",
+                "Letrozole"
+              ]
+            },
+            {
+              "name": "CDK4/6 inhibitor",
+              "type": "DRUG",
+              "other_names": [
+                "Abemaciclib",
+                "Ribociclib"
+              ]
+            },
+            {
+              "name": "Ovarian function suppression",
+              "type": "DRUG",
+              "other_names": [
+                "Goserelin",
+                "Leuprorelin",
+                "Triptorelin"
+              ]
+            }
+          ],
+          "registry_id": "NCT07782840",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07782840",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07369986",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07369986",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Lenvatinib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Radiotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            },
+            {
+              "name": "hepatic arterial infusion chemotherapy (HAIC)",
+              "type": "PROCEDURE",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07776080",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07776080",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "nab-P-SOX（nab-paclitaxel, oxaliplatin, S-1）",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07867392",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07867392",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": [
+                "QL1706"
+              ]
+            },
+            {
+              "name": "Fruquintinib",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Heterogeneous Radiotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07502014",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07502014",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Gemcitabine and Cisplatin Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07733115",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07733115",
+          "resolution_rule": "new",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Partial hepatectomy",
+              "type": "PROCEDURE",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06954116",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06954116",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        },
+        {
+          "original_name": "Iparomlimab and Tuvonralimab (QL1706)",
+          "interventions": [
+            {
+              "name": "Iparomlimab and Tuvonralimab (QL1706)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Paclitaxel",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Cisplatin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Carboplatin",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07646301",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07646301",
+          "resolution_rule": "cache",
+          "resolution_key": "iparomlimab and tuvonralimab",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Durvalumab 50 MG/ML",
+      "candidate_id": "mol_99527e432d52c2b3",
+      "candidate_name": "Durvalumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Durvalumab 50 MG/ML",
+          "interventions": [
+            {
+              "name": "Durvalumab 50 MG/ML",
+              "type": "DRUG",
+              "other_names": [
+                "Imfinzi®",
+                "MEDI4736"
+              ]
+            }
+          ],
+          "registry_id": "NCT07149363",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07149363",
+          "resolution_rule": "new",
+          "resolution_key": "durvalumab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Pemigatinb",
+      "candidate_id": "mol_aa64e3c279a4ce77",
+      "candidate_name": "Pemigatinib",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Pemigatinb",
+          "interventions": [
+            {
+              "name": "Pemigatinb",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "PD-1 inhibitors",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07786766",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07786766",
+          "resolution_rule": "new",
+          "resolution_key": "pemigatinb",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Selumetinib 25mg/m2",
+      "candidate_id": "mol_7121b63039056154",
+      "candidate_name": "Selumetinib",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Selumetinib 25mg/m2",
+          "interventions": [
+            {
+              "name": "Selumetinib 25mg/m2",
+              "type": "DRUG",
+              "other_names": [
+                "Koselugo",
+                "AZD6244"
+              ]
+            },
+            {
+              "name": "Luvometinib",
+              "type": "DRUG",
+              "other_names": [
+                "FCN-159"
+              ]
+            },
+            {
+              "name": "Serplulimab",
+              "type": "DRUG",
+              "other_names": [
+                "HLX10"
+              ]
+            }
+          ],
+          "registry_id": "NCT07713745",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07713745",
+          "resolution_rule": "new",
+          "resolution_key": "selumetinib",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Atezolizumab & Bevacizumab",
+      "candidate_id": "mol_ee72f2c52278eb8a",
+      "candidate_name": "Atezolizumab & Bevacizumab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Atezolizumab & Bevacizumab",
+          "interventions": [
+            {
+              "name": "Fecal microbiota transplantation (FMT)",
+              "type": "OTHER",
+              "other_names": []
+            },
+            {
+              "name": "Atezolizumab & Bevacizumab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07276100",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07276100",
+          "resolution_rule": "new",
+          "resolution_key": "atezolizumab bevacizumab",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Atezolizumab & Bevacizumab",
+          "interventions": [
+            {
+              "name": "Atezolizumab & Bevacizumab",
+              "type": "BIOLOGICAL",
+              "other_names": [
+                "AtezoBev",
+                "AVASTIN",
+                "TECENTRIQ"
+              ]
+            },
+            {
+              "name": "Yttrium-90 (Y-90)",
+              "type": "DRUG",
+              "other_names": [
+                "YTTRIGA"
+              ]
+            },
+            {
+              "name": "Stereotactic body radiotherapy (SBRT)",
+              "type": "RADIATION",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06725121",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06725121",
+          "resolution_rule": "cache",
+          "resolution_key": "atezolizumab bevacizumab",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Trastuzumab Rezetecan (SHR-A1811) injection; high dose",
+      "candidate_id": "mol_61baf47bdd4290f1",
+      "candidate_name": "Trastuzumab Rezetecan",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Trastuzumab Rezetecan (SHR-A1811) injection; high dose",
+          "interventions": [
+            {
+              "name": "Trastuzumab Rezetecan (SHR-A1811) injection; high dose",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Trastuzumab Rezetecan (SHR-A1811) injection; low dose",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07796763",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07796763",
+          "resolution_rule": "new",
+          "resolution_key": "trastuzumab rezetecan",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "RLF-OD032 100 mg/mL oral suspension",
+      "candidate_id": "mol_bbdab9d8004a8d13",
+      "candidate_name": "RLF-OD032",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "RLF-OD032 100 mg/mL oral suspension",
+          "interventions": [
+            {
+              "name": "RLF-OD032 100 mg/mL oral suspension",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Kuvan 100 MG Powder for Oral Solution",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06987773",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06987773",
+          "resolution_rule": "new",
+          "resolution_key": "rlf-od032",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Gemcitabin",
+      "candidate_id": "mol_15fb49a649e30a26",
+      "candidate_name": "Gemcitabine",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Gemcitabin",
+          "interventions": [
+            {
+              "name": "Gemcitabin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Docetaxel",
+              "type": "DRUG",
+              "other_names": [
+                "Taxotere"
+              ]
+            },
+            {
+              "name": "Mitomicin C",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07747740",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07747740",
+          "resolution_rule": "new",
+          "resolution_key": "gemcitabin",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Ethinyl Estradiol + Levonorgestrel",
+      "candidate_id": "mol_c10d30943c8383ba",
+      "candidate_name": "Ethinyl Estradiol / Levonorgestrel",
+      "similarity": 0.9706,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Ethinyl Estradiol + Levonorgestrel",
+          "interventions": [
+            {
+              "name": "Ethinyl Estradiol + Levonorgestrel",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "ABBV-722",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07502417",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07502417",
+          "resolution_rule": "new",
+          "resolution_key": "ethinyl estradiol + levonorgestrel",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Infigratinib",
+      "candidate_id": "mol_121c9826a83a304d",
+      "candidate_name": "infigratinib",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Infigratinib",
+          "interventions": [
+            {
+              "name": "Infigratinib",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07393373",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07393373",
+          "resolution_rule": "new",
+          "resolution_key": "infigratinib",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Toripalimab+Chemotherapy",
+      "candidate_id": "mol_9d4c3a9afe6a03fa",
+      "candidate_name": "Toripalimab + Chemotherapy",
+      "similarity": 0.96,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Toripalimab+Chemotherapy",
+          "interventions": [
+            {
+              "name": "Toripalimab+Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Toripalimab+Chemotherapy followed by consolidation toripalimab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06426511",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06426511",
+          "resolution_rule": "new",
+          "resolution_key": "toripalimab+chemotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "verapamil extended release capsule",
+      "candidate_id": "mol_805906238d7d1cbd",
+      "candidate_name": "verapamil extended-release",
+      "similarity": 0.9615,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "verapamil extended release capsule",
+          "interventions": [
+            {
+              "name": "Anti-thymocyte globulin (ATG)",
+              "type": "DRUG",
+              "other_names": [
+                "Thymoglobulin"
+              ]
+            },
+            {
+              "name": "verapamil extended release capsule",
+              "type": "DRUG",
+              "other_names": [
+                "Calan",
+                "Isoptin"
+              ]
+            }
+          ],
+          "registry_id": "NCT06455319",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06455319",
+          "resolution_rule": "new",
+          "resolution_key": "verapamil extended release",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "iC9-CAR.B7-H3 T cell infusion",
+      "candidate_id": "mol_055ad4fe56246ff7",
+      "candidate_name": "iC9-CAR.B7-H3 T cells",
+      "similarity": 0.9756,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "iC9-CAR.B7-H3 T cell infusion",
+          "interventions": [
+            {
+              "name": "iC9-CAR.B7-H3 T cell infusion",
+              "type": "BIOLOGICAL",
+              "other_names": [
+                "Cellular Therapy"
+              ]
+            }
+          ],
+          "registry_id": "NCT06158139",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06158139",
+          "resolution_rule": "new",
+          "resolution_key": "ic9-car b7-h3 t cell",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "CagriSema",
+      "candidate_id": "mol_b6e6771173bbab60",
+      "candidate_name": "CagriSema",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "CagriSema",
+          "interventions": [
+            {
+              "name": "CagriSema",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Placebo CagriSema",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07357740",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07357740",
+          "resolution_rule": "new",
+          "resolution_key": "cagrisema",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Pembrolizumab + Enfortumab Vedotin",
+      "candidate_id": "mol_a93de7e147c10fe1",
+      "candidate_name": "Pembrolizumab & Enfortumab Vedotin",
+      "similarity": 0.9697,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Pembrolizumab + Enfortumab Vedotin",
+          "interventions": [
+            {
+              "name": "Pembrolizumab + Enfortumab Vedotin",
+              "type": "DRUG",
+              "other_names": [
+                "KEYTRUDA + PADCEV"
+              ]
+            }
+          ],
+          "registry_id": "NCT06302569",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06302569",
+          "resolution_rule": "new",
+          "resolution_key": "pembrolizumab + enfortumab vedotin",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "bexmarilimab",
+      "candidate_id": "mol_83923b456e10125e",
+      "candidate_name": "bexmarilimab",
+      "similarity": 1.0,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "bexmarilimab",
+          "interventions": [
+            {
+              "name": "bexmarilimab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Doxorubicin",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07460986",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07460986",
+          "resolution_rule": "new",
+          "resolution_key": "bexmarilimab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "trastuzumab derxutecan",
+      "candidate_id": "mol_4ee2ce808793050e",
+      "candidate_name": "Trastuzumab deruxtecan",
+      "similarity": 0.9545,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "trastuzumab derxutecan",
+          "interventions": [
+            {
+              "name": "trastuzumab derxutecan",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06680596",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06680596",
+          "resolution_rule": "new",
+          "resolution_key": "trastuzumab derxutecan",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Trastuzumab-Deruxtecan (T-DXd)",
+      "candidate_id": "mol_4ee2ce808793050e",
+      "candidate_name": "Trastuzumab deruxtecan",
+      "similarity": 0.9545,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Trastuzumab-Deruxtecan (T-DXd)",
+          "interventions": [
+            {
+              "name": "Trastuzumab-Deruxtecan (T-DXd)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Capecitabine",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Bevacizumab",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07407465",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07407465",
+          "resolution_rule": "new",
+          "resolution_key": "trastuzumab-deruxtecan",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "LUCAR-G79D T cells",
+      "candidate_id": "mol_81bfed144b5e3da3",
+      "candidate_name": "LUCAR-G79 T cells",
+      "similarity": 0.9714,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "LUCAR-G79D T cells",
+          "interventions": [
+            {
+              "name": "LUCAR-G79D T cells",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07331272",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07331272",
+          "resolution_rule": "new",
+          "resolution_key": "lucar-g79d t cells",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Atezolizumb",
+      "candidate_id": "mol_f2d2afff45e30d18",
+      "candidate_name": "Atezolizumab",
+      "similarity": 0.9565,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Atezolizumb",
+          "interventions": [
+            {
+              "name": "Cytokine Induced Memory-Like Natural Killer Cells",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Atezolizumb",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "CIML-NK cell therapy",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07011004",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07011004",
+          "resolution_rule": "new",
+          "resolution_key": "atezolizumb",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Flotufolastat F 18",
+      "candidate_id": "mol_edc44624181541f1",
+      "candidate_name": "Flotufolastat F18",
+      "similarity": 0.9714,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Flotufolastat F 18",
+          "interventions": [
+            {
+              "name": "Flotufolastat F 18",
+              "type": "DRUG",
+              "other_names": [
+                "(18)F-rhPSMA-7.3",
+                "POSLUMA"
+              ]
+            }
+          ],
+          "registry_id": "NCT07220720",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07220720",
+          "resolution_rule": "new",
+          "resolution_key": "flotufolastat f 18",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "balcinrenone/ dapagliflozin",
+      "candidate_id": "mol_4adb9e5ed81507c0",
+      "candidate_name": "balcinrenone/dapagliflozin",
+      "similarity": 0.9811,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "balcinrenone/ dapagliflozin",
+          "interventions": [
+            {
+              "name": "balcinrenone/ dapagliflozin",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "quinidine",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06979388",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06979388",
+          "resolution_rule": "new",
+          "resolution_key": "balcinrenone/ dapagliflozin",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Immunochemotherapy",
+      "candidate_id": "mol_2ef5b2ef142300e2",
+      "candidate_name": "Immuno-chemotherapy",
+      "similarity": 0.973,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Immunochemotherapy",
+          "interventions": [
+            {
+              "name": "Cytoreductive surgery",
+              "type": "PROCEDURE",
+              "other_names": []
+            },
+            {
+              "name": "Immunochemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07177105",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07177105",
+          "resolution_rule": "new",
+          "resolution_key": "immunochemotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Neoadjuvant chemoimmunotherapy",
+      "candidate_id": "mol_3bbe32d01b873fbd",
+      "candidate_name": "Neoadjuvant Chemo-Immunotherapy",
+      "similarity": 0.9836,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Neoadjuvant chemoimmunotherapy",
+          "interventions": [
+            {
+              "name": "Neoadjuvant chemoradiotherapy followed by immunotherapy",
+              "type": "RADIATION",
+              "other_names": []
+            },
+            {
+              "name": "Neoadjuvant chemoimmunotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06509568",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06509568",
+          "resolution_rule": "new",
+          "resolution_key": "neoadjuvant chemoimmunotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Antibody-Drug Conjugates",
+      "candidate_id": "mol_ea839b28ffa68911",
+      "candidate_name": "Antibody-drug conjugate",
+      "similarity": 0.9787,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Antibody-Drug Conjugates",
+          "interventions": [
+            {
+              "name": "scalp cooling",
+              "type": "DEVICE",
+              "other_names": []
+            },
+            {
+              "name": "photographs via the Belle.AI app",
+              "type": "OTHER",
+              "other_names": []
+            },
+            {
+              "name": "Antibody-Drug Conjugates",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07474558",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07474558",
+          "resolution_rule": "new",
+          "resolution_key": "antibody-drug conjugates",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "piflufolastat F 18",
+      "candidate_id": "mol_a9a12104a217932c",
+      "candidate_name": "Piflufolastat F18",
+      "similarity": 0.9714,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "piflufolastat F 18",
+          "interventions": [
+            {
+              "name": "piflufolastat F 18",
+              "type": "DRUG",
+              "other_names": [
+                "PYLARIFY"
+              ]
+            }
+          ],
+          "registry_id": "NCT07084909",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07084909",
+          "resolution_rule": "new",
+          "resolution_key": "piflufolastat f 18",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Trimethoprim Sulfamethoxazole",
+      "candidate_id": "mol_8a81a8580b85d26d",
+      "candidate_name": "Trimethoprim / Sulfamethoxazole",
+      "similarity": 0.9667,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Trimethoprim Sulfamethoxazole",
+          "interventions": [
+            {
+              "name": "Trimethoprim Sulfamethoxazole",
+              "type": "DRUG",
+              "other_names": [
+                "Co-Trimoxazole"
+              ]
+            },
+            {
+              "name": "Amoxycillin/clavulanic acid",
+              "type": "DRUG",
+              "other_names": [
+                "Ciprofloxacin"
+              ]
+            },
+            {
+              "name": "Immune Globulin Intravenous",
+              "type": "BIOLOGICAL",
+              "other_names": [
+                "Immune Globulin Subcutaneous"
+              ]
+            }
+          ],
+          "registry_id": "NCT07202091",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07202091",
+          "resolution_rule": "new",
+          "resolution_key": "trimethoprim sulfamethoxazole",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "CD7 CAR-γδT cell（QH106）",
+      "candidate_id": "mol_5b5e78eb20f723b4",
+      "candidate_name": "CD7 CAR-T cells",
+      "similarity": 0.9655,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "CD7 CAR-γδT cell（QH106）",
+          "interventions": [
+            {
+              "name": "CD7 CAR-γδT cell（QH106）",
+              "type": "BIOLOGICAL",
+              "other_names": []
+            },
+            {
+              "name": "Fludarabine (FLU)",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Cyclophosphamide (CTX)",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07120607",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07120607",
+          "resolution_rule": "new",
+          "resolution_key": "cd7 car-t cell",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Xanomeline/ Trospium Chloride",
+      "candidate_id": "mol_8c24335f6fe3a7ad",
+      "candidate_name": "Xanomeline/Trospium Chloride",
+      "similarity": 0.9825,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Xanomeline/ Trospium Chloride",
+          "interventions": [
+            {
+              "name": "Xanomeline/ Trospium Chloride",
+              "type": "DRUG",
+              "other_names": [
+                "BMS-986510",
+                "KarXT"
+              ]
+            }
+          ],
+          "registry_id": "NCT07204418",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07204418",
+          "resolution_rule": "new",
+          "resolution_key": "xanomeline/ trospium chloride",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Systemic Chemotherapy",
+      "candidate_id": "mol_fd037f5d72f7e5b4",
+      "candidate_name": "Systematic chemotherapy",
+      "similarity": 0.9545,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Systemic Chemotherapy",
+          "interventions": [
+            {
+              "name": "Biospecimen Collection",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Biological Sample Collection",
+                "Biospecimen Collected",
+                "Sample Collection",
+                "Specimen Collection"
+              ]
+            },
+            {
+              "name": "Computed Tomography",
+              "type": "PROCEDURE",
+              "other_names": [
+                "CAT",
+                "CAT Scan",
+                "Computed Axial Tomography",
+                "Computerized Axial Tomography",
+                "Computerized axial tomography (procedure)",
+                "Computerized Tomography",
+                "Computerized Tomography (CT) scan",
+                "CT",
+                "CT Scan",
+                "Diagnostic CAT Scan",
+                "Diagnostic CAT Scan Service Type",
+                "tomography"
+              ]
+            },
+            {
+              "name": "Immunotherapy",
+              "type": "OTHER",
+              "other_names": [
+                "Immunological",
+                "Immunological Therapy",
+                "Immunologically Directed Therapy"
+              ]
+            },
+            {
+              "name": "Magnetic Resonance Imaging",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Magnetic Resonance",
+                "Magnetic Resonance Imaging (MRI)",
+                "Magnetic resonance imaging (procedure)",
+                "Magnetic Resonance Imaging Scan",
+                "Medical Imaging, Magnetic Resonance / Nuclear Magnetic Resonance",
+                "MR",
+                "MR Imaging",
+                "MRI",
+                "MRI Scan",
+                "MRIs",
+                "NMR Imaging",
+                "NMRI",
+                "Nuclear Magnetic Resonance Imaging",
+                "sMRI",
+                "Structural MRI"
+              ]
+            },
+            {
+              "name": "Positron Emission Tomography",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Medical Imaging, Positron Emission Tomography",
+                "PET",
+                "PET Scan",
+                "Positron emission tomography (procedure)",
+                "Positron Emission Tomography Scan",
+                "Positron-Emission Tomography",
+                "PT"
+              ]
+            },
+            {
+              "name": "Radiation Therapy",
+              "type": "RADIATION",
+              "other_names": [
+                "Cancer Radiotherapy",
+                "Energy Type",
+                "ENERGY_TYPE",
+                "Irradiate",
+                "Irradiated",
+                "Irradiation",
+                "Radiation",
+                "Radiation Therapy, NOS",
+                "Radiotherapeutics",
+                "Radiotherapy",
+                "RT",
+                "Therapy, Radiation"
+              ]
+            },
+            {
+              "name": "Systemic Chemotherapy",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Targeted Therapy",
+              "type": "OTHER",
+              "other_names": [
+                "Target/Mechanism",
+                "Targeted",
+                "Targeting Therapy"
+              ]
+            }
+          ],
+          "registry_id": "NCT07835789",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07835789",
+          "resolution_rule": "new",
+          "resolution_key": "systemic chemotherapy",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Cyclophosphamid",
+      "candidate_id": "mol_9f137877851be5dd",
+      "candidate_name": "Cyclophosphamide",
+      "similarity": 0.9677,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Cyclophosphamid",
+          "interventions": [
+            {
+              "name": "Cyclophosphamid",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Fludarabine",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Interleukin 2 subcutaneous injection",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "HS-IT101 monotherapy",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07770802",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07770802",
+          "resolution_rule": "new",
+          "resolution_key": "cyclophosphamid",
+          "identity_confidence": "unreviewed_name"
+        },
+        {
+          "original_name": "Cyclophosphamid",
+          "interventions": [
+            {
+              "name": "Cyclophosphamid",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Fludarabine",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Interleukin 2 subcutaneous injection",
+              "type": "DRUG",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT07830342",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT07830342",
+          "resolution_rule": "cache",
+          "resolution_key": "cyclophosphamid",
+          "identity_confidence": "derived_exact_or_code"
+        }
+      ]
+    },
+    {
+      "primary": "Granulocyte Colony-Stimulating Factor",
+      "candidate_id": "mol_0a7b17768adfc4d3",
+      "candidate_name": "Granulocyte Colony Stimulating Factor",
+      "similarity": 0.973,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Granulocyte Colony-Stimulating Factor",
+          "interventions": [
+            {
+              "name": "Allogeneic Hematopoietic Stem Cell Transplantation",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Allogeneic",
+                "Allogeneic Hematopoietic Cell Transplantation",
+                "Allogeneic Stem Cell Transplantation",
+                "HSC",
+                "HSCT",
+                "Stem Cell Transplantation, Allogeneic"
+              ]
+            },
+            {
+              "name": "Biospecimen Collection",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Biological Sample Collection",
+                "Biospecimen Collected",
+                "Specimen Collection"
+              ]
+            },
+            {
+              "name": "Granulocyte Colony-Stimulating Factor",
+              "type": "DRUG",
+              "other_names": [
+                "Colony Stimulating Factor 3",
+                "Colony-Stimulating Factor (Granulocyte)",
+                "Colony-Stimulating Factor 3",
+                "CSF3",
+                "G CSF",
+                "G-CSF",
+                "GCSF",
+                "Granulocyte Colony Stimulating Factor",
+                "Pluripoietin"
+              ]
+            },
+            {
+              "name": "Hematopoietic Cell Transplantation Conditioning Regimen",
+              "type": "DRUG",
+              "other_names": [
+                "HCT Conditioning Regimen",
+                "HSCT Conditioning Regimen",
+                "Stem Cell Transplant Conditioning"
+              ]
+            },
+            {
+              "name": "Multi-peptide CMV-Modified Vaccinia Ankara Vaccine",
+              "type": "BIOLOGICAL",
+              "other_names": [
+                "CMV-MVA Triplex Vaccine",
+                "Multi-antigen CMV-Modified Vaccinia Ankara Vaccine"
+              ]
+            },
+            {
+              "name": "Pheresis",
+              "type": "PROCEDURE",
+              "other_names": [
+                "Apheresed",
+                "Apheresis",
+                "Blood Component Removal",
+                "Collection, Apheresis/Leukapheresis",
+                "Hemapheresis"
+              ]
+            },
+            {
+              "name": "Placebo Administration",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "Stem Cell Mobilization Therapy",
+              "type": "DRUG",
+              "other_names": [
+                "Chemomobilization",
+                "Hematopoietic Stem Cell Mobilization",
+                "Mobilization Therapy",
+                "Stem-cell mobilization"
+              ]
+            }
+          ],
+          "registry_id": "NCT06059391",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06059391",
+          "resolution_rule": "new",
+          "resolution_key": "granulocyte colony-stimulating factor",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    },
+    {
+      "primary": "Elrantamab",
+      "candidate_id": "mol_b3216cd2cc259d1f",
+      "candidate_name": "Elranatamab",
+      "similarity": 0.9524,
+      "rule": "fuzzy_name_only",
+      "decision": "pending",
+      "reason": "name similarity is not identity evidence",
+      "records": [
+        {
+          "original_name": "Elrantamab",
+          "interventions": [
+            {
+              "name": "Elrantamab",
+              "type": "DRUG",
+              "other_names": []
+            },
+            {
+              "name": "clonoSEQ",
+              "type": "DEVICE",
+              "other_names": []
+            }
+          ],
+          "registry_id": "NCT06483100",
+          "source": "clinicaltrials_gov",
+          "source_url": "https://clinicaltrials.gov/study/NCT06483100",
+          "resolution_rule": "new",
+          "resolution_key": "elrantamab",
+          "identity_confidence": "unreviewed_name"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "primary": "Disitamab Vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab Vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Becotatug Vedotin",
+      "keys": [
+        "becotatug vedotin",
+        "mrg003"
+      ],
+      "candidate_ids": [
+        "mol_2137bf483df15a5c",
+        "mol_e42af9f6e2a8c18a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Serplulimab",
+      "keys": [
+        "hlx10",
+        "serplulimab"
+      ],
+      "candidate_ids": [
+        "mol_3aada7e3c3609a8a",
+        "mol_ac401ce36614aa7f"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Mosunetuzumab",
+      "keys": [
+        "btct 4465a",
+        "btct-4465a",
+        "btct4465a",
+        "cd20",
+        "mosunetuzumab",
+        "rg 7828",
+        "rg-7828",
+        "rg7828",
+        "ro7030816"
+      ],
+      "candidate_ids": [
+        "mol_234e4901777f1e7b",
+        "mol_4731743c8ad83065"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab Vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin 25 mg",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Becotatug Vedotin (MRG003)",
+      "keys": [
+        "becotatug vedotin",
+        "mrg003"
+      ],
+      "candidate_ids": [
+        "mol_2137bf483df15a5c",
+        "mol_e42af9f6e2a8c18a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Survodutide",
+      "keys": [
+        "bi 456906",
+        "survodutide"
+      ],
+      "candidate_ids": [
+        "mol_081794b5f82cc7fe",
+        "mol_52d9a8ec7409d7ef"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Mosunetuzumab",
+      "keys": [
+        "btct 4465a",
+        "btct-4465a",
+        "btct4465a",
+        "cd20",
+        "mosunetuzumab",
+        "rg 7828",
+        "rg-7828",
+        "rg7828",
+        "ro7030816"
+      ],
+      "candidate_ids": [
+        "mol_234e4901777f1e7b",
+        "mol_4731743c8ad83065"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Navlimetostat",
+      "keys": [
+        "bms-986504",
+        "mrtx1719",
+        "navlimetostat"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Retlirafusp alfa",
+      "keys": [
+        "retlirafusp alfa",
+        "shr-1701"
+      ],
+      "candidate_ids": [
+        "mol_9f1e6ac43e8b77d2",
+        "mol_d43655545be62597"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "BMS-986504",
+      "keys": [
+        "bms-986504",
+        "mrtx1719"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Becotatug Vedotin",
+      "keys": [
+        "becotatug vedotin",
+        "mrg003"
+      ],
+      "candidate_ids": [
+        "mol_2137bf483df15a5c",
+        "mol_e42af9f6e2a8c18a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin 25 mg",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Becotatug Vedotin",
+      "keys": [
+        "becotatug vedotin",
+        "mrg003"
+      ],
+      "candidate_ids": [
+        "mol_2137bf483df15a5c",
+        "mol_e42af9f6e2a8c18a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin 25mg",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Serplulimab",
+      "keys": [
+        "hlx10",
+        "serplulimab"
+      ],
+      "candidate_ids": [
+        "mol_3aada7e3c3609a8a",
+        "mol_ac401ce36614aa7f"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Retlirafusp alfa",
+      "keys": [
+        "retlirafusp alfa",
+        "shr-1701"
+      ],
+      "candidate_ids": [
+        "mol_9f1e6ac43e8b77d2",
+        "mol_d43655545be62597"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Obrixtamig",
+      "keys": [
+        "bi 764532",
+        "obrixtamig"
+      ],
+      "candidate_ids": [
+        "mol_8b4a249c69a1f1fc",
+        "mol_a39bd3d0d03fb7d8"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "QH103 Cell Injection",
+      "keys": [
+        "cd19car-t cell",
+        "qh103 cell"
+      ],
+      "candidate_ids": [
+        "mol_9f137877851be5dd",
+        "mol_f5fdc79b593257da"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Nab paclitaxel",
+      "keys": [
+        "abi-007",
+        "nab paclitaxel"
+      ],
+      "candidate_ids": [
+        "mol_53a3b385d1a4a61c",
+        "mol_9482395f8036d356"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab Vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin 25 mg",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Becotatug Vedotin",
+      "keys": [
+        "becotatug vedotin",
+        "mrg003"
+      ],
+      "candidate_ids": [
+        "mol_2137bf483df15a5c",
+        "mol_e42af9f6e2a8c18a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "BMS-986504",
+      "keys": [
+        "bms-986504",
+        "mrtx1719"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48",
+        "rc48-adc"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin-assisted Psychotherapy",
+      "keys": [
+        "pex010",
+        "psilocybin-assisted psychotherapy"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_d65de6eaa0dcf303"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Navlimetostat",
+      "keys": [
+        "bms-986504",
+        "mrtx1719",
+        "navlimetostat"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Inavolisib",
+      "keys": [
+        "gdc-0077",
+        "inavolisib"
+      ],
+      "candidate_ids": [
+        "mol_12cf2ae9ef97f425",
+        "mol_67d90ed9a5282bc7"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Nivolumab",
+      "keys": [
+        "abp 206",
+        "bcd-263",
+        "bms 936558",
+        "bms-936558",
+        "bms936558",
+        "cmab819",
+        "mdx 1106",
+        "mdx-1106",
+        "mdx1106",
+        "nivolumab",
+        "ono 4538",
+        "ono-4538",
+        "ono4538"
+      ],
+      "candidate_ids": [
+        "mol_88e46ba3e5aa650f",
+        "mol_9be6eed7e526b617"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab vedotin(RC48)",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Mosunetuzumab",
+      "keys": [
+        "btct 4465a",
+        "btct-4465a",
+        "btct4465a",
+        "cd20",
+        "mosunetuzumab",
+        "rg 7828",
+        "rg-7828",
+        "rg7828",
+        "ro7030816"
+      ],
+      "candidate_ids": [
+        "mol_234e4901777f1e7b",
+        "mol_4731743c8ad83065"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "QLC5508",
+      "keys": [
+        "mhb088c",
+        "qlc5508"
+      ],
+      "candidate_ids": [
+        "mol_beacb506e26b9015",
+        "mol_ebe2e8cb8e0ffc05"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "brivekimig",
+      "keys": [
+        "brivekimig",
+        "sar442970"
+      ],
+      "candidate_ids": [
+        "mol_050df2e73be34883",
+        "mol_c17c2db9463cc4c9"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Vamifeport (PR formulation)",
+      "keys": [
+        "csl624",
+        "vamifeport"
+      ],
+      "candidate_ids": [
+        "mol_6bbc6026f77dc47e",
+        "mol_9e03e8e6b7dbf69b"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab Vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Navlimetostat",
+      "keys": [
+        "bms-986504",
+        "mrtx1719",
+        "navlimetostat"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Belantamab Mafodotin",
+      "keys": [
+        "belantamab mafodotin",
+        "gsk2857916"
+      ],
+      "candidate_ids": [
+        "mol_d9dc694ff8e74919",
+        "mol_feefd9883e5c314e"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "zongertinib",
+      "keys": [
+        "bi 1810631",
+        "zongertinib"
+      ],
+      "candidate_ids": [
+        "mol_a04d4a45ca0394d0",
+        "mol_f97de591c0f95b76"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Inavolisib",
+      "keys": [
+        "gdc-0077",
+        "inavolisib",
+        "ro7113755"
+      ],
+      "candidate_ids": [
+        "mol_12cf2ae9ef97f425",
+        "mol_67d90ed9a5282bc7"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "MK-7262",
+      "keys": [
+        "hrs-5346",
+        "mk-7262"
+      ],
+      "candidate_ids": [
+        "mol_550a5ee7b982f099",
+        "mol_e33f0a6c23ec8cbc"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Deucravacitinib",
+      "keys": [
+        "bms-986165",
+        "deucravacitinib"
+      ],
+      "candidate_ids": [
+        "mol_283994dcf23011a7",
+        "mol_8d1a86f0430f9073"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Navlimetostat",
+      "keys": [
+        "bms-986504",
+        "mrtx1719",
+        "navlimetostat"
+      ],
+      "candidate_ids": [
+        "mol_5e243b9e7a855b2c",
+        "mol_9d7283cc5fa671fb"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Brivekimig",
+      "keys": [
+        "brivekimig",
+        "sar442970"
+      ],
+      "candidate_ids": [
+        "mol_050df2e73be34883",
+        "mol_c17c2db9463cc4c9"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Repotrectinib",
+      "keys": [
+        "bms-986472",
+        "repotrectinib",
+        "tpx-0005"
+      ],
+      "candidate_ids": [
+        "mol_726d70867867c931",
+        "mol_9873ab7cfcc5847a"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Lifileucel",
+      "keys": [
+        "lifileucel",
+        "ln-144"
+      ],
+      "candidate_ids": [
+        "mol_175772ae59203655",
+        "mol_7b5e17b4ff041860"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Disitamab vedotin",
+      "keys": [
+        "disitamab vedotin",
+        "rc48"
+      ],
+      "candidate_ids": [
+        "mol_9d77245b04abde91",
+        "mol_b289221dcaee21d6"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    },
+    {
+      "primary": "Psilocybin high-dose",
+      "keys": [
+        "pex010",
+        "psilocybin"
+      ],
+      "candidate_ids": [
+        "mol_488dc799dd5dc8da",
+        "mol_8bfed83ec86a38b3"
+      ],
+      "reason": "conflicting_exact_or_code_aliases",
+      "action": "manual_review"
+    }
+  ],
+  "reviewer": null,
+  "note": "Read only: no authentication, no human decision simulated"
+}

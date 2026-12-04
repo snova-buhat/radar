@@ -43,6 +43,15 @@ def test_p8_indirect_flag_and_psa_reproducible():
     assert p1 == p2 and 0 <= p1["prob_cost_effective_at_3x_gdp"] <= 1
 
 
+def test_icer_has_no_universal_wtp_threshold_by_default():
+    result = calc_cer_icer(100, EfficacyParams(2, "QALY", 1), 80, EfficacyParams(1, "QALY", 1))
+    assert result["icer_rub"] == 20
+    assert result["wtp_threshold_rub_per_qaly"] is None
+    explicit = calc_cer_icer(100, EfficacyParams(2, "QALY", 1), 80, EfficacyParams(1, "QALY", 1),
+                             gdp_per_capita_rub=100, wtp_multiplier=2)
+    assert explicit["wtp_threshold_rub_per_qaly"] == 200
+
+
 # п.2
 def test_p2_rnpv_breakeven_multiplier_zeroes_npv():
     e = RouteEconomics("license", royalty_rate=.1, upfront_rub=10e6, capex_rub=50e6, opex_fixed_per_year_rub=2e6)

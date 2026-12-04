@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:56:41+00:00",
+  "generated_at": "2026-12-04T03:11:00+00:00",
   "source_profiles": "data/economics/profiles.json",
   "weights": {
     "wtp_headroom": 0.25,
@@ -14,10 +14,12 @@
   "summary": {
     "assessed": 61,
     "not_assessed": 0,
+    "scenario_only": 0,
+    "demo_assessed": 61,
     "invalid": 0,
     "by_quadrant": {
-      "priority": 28,
-      "science_only": 32,
+      "priority": 22,
+      "science_only": 38,
       "economics_only": 0,
       "low_both": 1,
       "econ_not_assessed": 0,
@@ -26,11 +28,209 @@
   },
   "rows": [
     {
+      "molecule_id": "mol_13d9cce407947b05",
+      "name": "Moxifloxacin",
+      "condition": "cardiology",
+      "science": {
+        "score": 64.0,
+        "phase": "2/3",
+        "area": "cardiology",
+        "name": "Moxifloxacin",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.9,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 5744959086.55,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 2354353379.37,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_30ef44e0662927ef",
+      "name": "atenolol",
+      "condition": "cardiology",
+      "science": {
+        "score": 70.3,
+        "phase": "2/3",
+        "area": "cardiology",
+        "name": "atenolol",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.9,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 5744959086.55,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 2354353379.37,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_8879c49a650fbef9",
+      "name": "Sorafenib",
+      "condition": "endocrinology",
+      "science": {
+        "score": 65.5,
+        "phase": "2/3",
+        "area": "endocrinology",
+        "name": "Sorafenib",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.9,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 12.80 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 12803051678.6,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 5246844674.01,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 44216.64
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
       "molecule_id": "mol_96b39fe0544280c8",
       "name": "Valsartan",
       "condition": "cardiology",
       "science": {
-        "score": 84.7,
+        "score": 80.7,
         "phase": "2/3",
         "area": "cardiology",
         "name": "Valsartan",
@@ -67,6 +267,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 5744959086.55,
         "icer_rub": 554778.31,
@@ -89,14 +292,14 @@
       ]
     },
     {
-      "molecule_id": "mol_c8d014f87b1c407f",
-      "name": "Ataciguat",
+      "molecule_id": "mol_bf51f4419f7aadc7",
+      "name": "Ranolazine",
       "condition": "cardiology",
       "science": {
-        "score": 80.2,
+        "score": 64.9,
         "phase": "2/3",
         "area": "cardiology",
-        "name": "Ataciguat",
+        "name": "Ranolazine",
         "verdict": null
       },
       "economics": {
@@ -130,6 +333,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 5744959086.55,
         "icer_rub": 554778.31,
@@ -152,14 +358,14 @@
       ]
     },
     {
-      "molecule_id": "mol_04451b1aaeb1b1d9",
-      "name": "GB08",
-      "condition": "endocrinology",
+      "molecule_id": "mol_ed9e737c75d91633",
+      "name": "Empagliflozin",
+      "condition": "cardiology",
       "science": {
-        "score": 80.3,
+        "score": 68.4,
         "phase": "2/3",
-        "area": "endocrinology",
-        "name": "GB08",
+        "area": "cardiology",
+        "name": "Empagliflozin",
         "verdict": null
       },
       "economics": {
@@ -172,7 +378,7 @@
           },
           "market_potential": {
             "value": 1.0,
-            "rationale": "пиковая выручка 12.80 млрд ₽ против ориентира 3 млрд"
+            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.972,
@@ -193,13 +399,82 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 12803051678.6,
+        "peak_revenue_rub": 5744959086.55,
         "icer_rub": 554778.31,
-        "budget_impact_rub": 5246844674.01,
+        "budget_impact_rub": 2354353379.37,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 289552.79,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_2ac65b6ea1a42b66",
+      "name": "Sotagliflozin",
+      "condition": "endocrinology",
+      "science": {
+        "score": 69.8,
+        "phase": "2",
+        "area": "endocrinology",
+        "name": "Sotagliflozin",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 9.69 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 9686811914.58,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 4976909525.1,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
         "patients_year": 44216.64
       },
       "quadrant": "priority",
@@ -215,585 +490,282 @@
       ]
     },
     {
-      "molecule_id": "mol_e629f4af674c9817",
-      "name": "Colchicine",
+      "molecule_id": "mol_3267a08d888aa411",
+      "name": "manidipine",
       "condition": "cardiology",
       "science": {
-        "score": 82.2,
-        "phase": "2/3",
-        "area": "cardiology",
-        "name": "Colchicine",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 5744959086.55,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 2354353379.37,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_a93ad0c5d0afdc65",
-      "name": "Nebivolol+ Standard care arm",
-      "condition": "endocrinology",
-      "science": {
-        "score": 81.1,
-        "phase": "2/3",
-        "area": "endocrinology",
-        "name": "Nebivolol+ Standard care arm",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 12.80 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 12803051678.6,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 5246844674.01,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 44216.64
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_92a4c16c8779aeee",
-      "name": "HRS8179",
-      "condition": "cardiology",
-      "science": {
-        "score": 80.2,
-        "phase": "2/3",
-        "area": "cardiology",
-        "name": "HRS8179",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 5744959086.55,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 2354353379.37,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_3c3eef33e1629e4f",
-      "name": "Y-6",
-      "condition": "cardiology",
-      "science": {
-        "score": 81.9,
-        "phase": "2/3",
-        "area": "cardiology",
-        "name": "Y-6",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 5744959086.55,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 2354353379.37,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_c9f17b0b78f5915a",
-      "name": "Foscelantan",
-      "condition": "endocrinology",
-      "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "endocrinology",
-        "name": "Foscelantan",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 12.80 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 12803051678.6,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 5246844674.01,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 44216.64
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_107379f6accf0292",
-      "name": "danicamtiv",
-      "condition": "cardiology",
-      "science": {
-        "score": 81.9,
-        "phase": "2/3",
-        "area": "cardiology",
-        "name": "danicamtiv",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 5744959086.55,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 2354353379.37,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_66d3a6481f2e7523",
-      "name": "Furosemide 40 Milligrams.",
-      "condition": "cardiology",
-      "science": {
-        "score": 80.2,
-        "phase": "2/3",
-        "area": "cardiology",
-        "name": "Furosemide 40 Milligrams.",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.9,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 5.74 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 5744959086.55,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 2354353379.37,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_bc483ed50f103770",
-      "name": "SYH2062",
-      "condition": "cardiology",
-      "science": {
-        "score": 83.1,
+        "score": 63.4,
         "phase": "2",
         "area": "cardiology",
-        "name": "SYH2062",
+        "name": "manidipine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 4.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 4346646371.93,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 2233228633.06,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_a5d00235fbb05116",
+      "name": "Fimepinostat",
+      "condition": "endocrinology",
+      "science": {
+        "score": 62.4,
+        "phase": "2",
+        "area": "endocrinology",
+        "name": "Fimepinostat",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 9.69 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 9686811914.58,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 4976909525.1,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 44216.64
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_cb252ea5dfd67f2e",
+      "name": "Dobutamine",
+      "condition": "cardiology",
+      "science": {
+        "score": 68.9,
+        "phase": "2",
+        "area": "cardiology",
+        "name": "Dobutamine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 1.0,
+            "rationale": "пиковая выручка 4.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 4346646371.93,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 2233228633.06,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_a842cb9cdf49f5dd",
+      "name": "Henggliflozin",
+      "condition": "cardiology",
+      "science": {
+        "score": 67.7,
+        "phase": "1/2",
+        "area": "cardiology",
+        "name": "Henggliflozin",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 67.6,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.926,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.991,
+            "rationale": "пиковая выручка 2.95 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.977,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 195 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 67.6,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 2948772139.67,
+        "icer_rub": 599005.62,
+        "budget_impact_rub": 1866113231.63,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 148621.64,
+        "patients_year": 19840.8
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_64310865d68657ea",
+      "name": "zelicapavir",
+      "condition": "infectious",
+      "science": {
+        "score": 66.4,
+        "phase": "2/3",
+        "area": "infectious",
+        "name": "zelicapavir",
         "verdict": "partial"
       },
       "economics": {
         "status": "scored",
-        "score": 67.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.93,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 4.35 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.973,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 4346646371.93,
-        "icer_rub": 568856.01,
-        "budget_impact_rub": 2233228633.06,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 219076.16,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_9e36bd793f3b2a2c",
-      "name": "Varenicline Tartrate",
-      "condition": "cardiology",
-      "science": {
-        "score": 79.7,
-        "phase": "2",
-        "area": "cardiology",
-        "name": "Varenicline Tartrate",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 67.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.93,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 1.0,
-            "rationale": "пиковая выручка 4.35 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.973,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 4346646371.93,
-        "icer_rub": 568856.01,
-        "budget_impact_rub": 2233228633.06,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 219076.16,
-        "patients_year": 19840.8
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_ccfffc202ee2e61d",
-      "name": "rifampin standard arm",
-      "condition": "infectious",
-      "science": {
-        "score": 80.2,
-        "phase": "2/3",
-        "area": "infectious",
-        "name": "rifampin standard arm",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
         "score": 66.0,
         "components": {
           "wtp_headroom": {
@@ -823,69 +795,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 2462125322.81,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 1009008591.15,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 8503.199999999999
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_8300014ab702124f",
-      "name": "ISL",
-      "condition": "infectious",
-      "science": {
-        "score": 81.5,
-        "phase": "2/3",
-        "area": "infectious",
-        "name": "ISL",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 66.0,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.906,
-            "rationale": "пиковая выручка 2.46 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 66.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 2462125322.81,
         "icer_rub": 554778.31,
@@ -912,7 +824,7 @@
       "name": "Vadadustat",
       "condition": "respiratory",
       "science": {
-        "score": 80.3,
+        "score": 74.1,
         "phase": "2/3",
         "area": "respiratory",
         "name": "Vadadustat",
@@ -949,6 +861,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 65.2,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 2256948212.57,
         "icer_rub": 554778.31,
@@ -971,14 +886,14 @@
       ]
     },
     {
-      "molecule_id": "mol_854409f2af705bd0",
-      "name": "colistimethate sodium",
+      "molecule_id": "mol_a4feef69a65989c4",
+      "name": "Ziresovir",
       "condition": "respiratory",
       "science": {
-        "score": 80.3,
+        "score": 64.1,
         "phase": "2/3",
         "area": "respiratory",
-        "name": "colistimethate sodium",
+        "name": "Ziresovir",
         "verdict": null
       },
       "economics": {
@@ -1012,6 +927,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 65.2,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 2256948212.57,
         "icer_rub": 554778.31,
@@ -1034,36 +952,36 @@
       ]
     },
     {
-      "molecule_id": "mol_ef7ce97fbfb79ef2",
-      "name": "steroids",
-      "condition": "respiratory",
+      "molecule_id": "mol_dd5001b919a858f9",
+      "name": "Fostemsavir",
+      "condition": "infectious",
       "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "respiratory",
-        "name": "steroids",
+        "score": 63.4,
+        "phase": "2",
+        "area": "infectious",
+        "name": "Fostemsavir",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 65.2,
+        "score": 63.6,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.867,
-            "rationale": "пиковая выручка 2.26 млрд ₽ против ориентира 3 млрд"
+            "value": 0.788,
+            "rationale": "пиковая выручка 1.86 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -1075,14 +993,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 63.6,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 2256948212.57,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 924924541.89,
+        "peak_revenue_rub": 1862848445.11,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 957097985.6,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 7794.599999999999
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 8503.199999999999
       },
       "quadrant": "priority",
       "provenance": {
@@ -1097,77 +1018,80 @@
       ]
     },
     {
-      "molecule_id": "mol_c310a796c80a175d",
-      "name": "chamomile gummy",
-      "condition": "psychiatry",
-      "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "psychiatry",
-        "name": "chamomile gummy",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 64.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.847,
-            "rationale": "пиковая выручка 2.15 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 2154359657.46,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 882882517.26,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 7440.300000000001
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_8dd6cdbad80a6b10",
-      "name": "RC1416",
+      "molecule_id": "mol_348e7f30e383e2e7",
+      "name": "Fostamatinib",
       "condition": "respiratory",
       "science": {
-        "score": 80.6,
+        "score": 62.5,
         "phase": "2",
         "area": "respiratory",
-        "name": "RC1416",
+        "name": "Fostamatinib",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 62.9,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.754,
+            "rationale": "пиковая выручка 1.71 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 62.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 1707611074.69,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 877339820.12,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 7794.599999999999
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_e6c533534baf2af1",
+      "name": "linvemastat",
+      "condition": "respiratory",
+      "science": {
+        "score": 65.2,
+        "phase": "2",
+        "area": "respiratory",
+        "name": "linvemastat",
         "verdict": "partial"
       },
       "economics": {
@@ -1201,6 +1125,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 62.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 1707611074.69,
         "icer_rub": 568856.01,
@@ -1223,27 +1150,27 @@
       ]
     },
     {
-      "molecule_id": "mol_c81f9074b34ecdc9",
-      "name": "HSK39004 Dry Powder Inhaler - BID",
-      "condition": "respiratory",
+      "molecule_id": "mol_8eb6492c4b0ad0c8",
+      "name": "Lidexamfetamine",
+      "condition": "psychiatry",
       "science": {
-        "score": 81.0,
+        "score": 69.1,
         "phase": "2",
-        "area": "respiratory",
-        "name": "HSK39004 Dry Powder Inhaler - BID",
+        "area": "psychiatry",
+        "name": "Lidexamfetamine",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 62.9,
+        "score": 62.6,
         "components": {
           "wtp_headroom": {
             "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.754,
-            "rationale": "пиковая выручка 1.71 млрд ₽ против ориентира 3 млрд"
+            "value": 0.737,
+            "rationale": "пиковая выручка 1.63 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.973,
@@ -1264,14 +1191,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 62.6,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 1707611074.69,
+        "peak_revenue_rub": 1629992389.47,
         "icer_rub": 568856.01,
-        "budget_impact_rub": 877339820.12,
+        "budget_impact_rub": 837460737.4,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 219076.16,
-        "patients_year": 7794.599999999999
+        "patients_year": 7440.300000000001
       },
       "quadrant": "priority",
       "provenance": {
@@ -1286,203 +1216,14 @@
       ]
     },
     {
-      "molecule_id": "mol_b86eeb0e43eb3731",
-      "name": "Cyclobenzaprine",
-      "condition": "musculoskeletal",
-      "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "musculoskeletal",
-        "name": "Cyclobenzaprine",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 62.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.744,
-            "rationale": "пиковая выручка 1.66 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1661934592.9,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 681080799.03,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 5739.66
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_5ad4b1e7ee012fd7",
-      "name": "Triamcinolone with lidocaine",
-      "condition": "musculoskeletal",
-      "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "musculoskeletal",
-        "name": "Triamcinolone with lidocaine",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 62.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.744,
-            "rationale": "пиковая выручка 1.66 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1661934592.9,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 681080799.03,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 5739.66
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_ab862b027db47a06",
-      "name": "Mexiletine hydrochloride",
-      "condition": "musculoskeletal",
-      "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "musculoskeletal",
-        "name": "Mexiletine hydrochloride",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 62.8,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.744,
-            "rationale": "пиковая выручка 1.66 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1661934592.9,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 681080799.03,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 5739.66
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_9dfa1afeb736ef7d",
-      "name": "BR005-036C",
+      "molecule_id": "mol_c0b34bf63c027ce8",
+      "name": "Galantamine",
       "condition": "neurology",
       "science": {
-        "score": 81.9,
+        "score": 65.9,
         "phase": "2/3",
         "area": "neurology",
-        "name": "BR005-036C",
+        "name": "Galantamine",
         "verdict": null
       },
       "economics": {
@@ -1516,6 +1257,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 62.3,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 1551138953.37,
         "icer_rub": 554778.31,
@@ -1538,36 +1282,36 @@
       ]
     },
     {
-      "molecule_id": "mol_83e41b9b5e1f5574",
-      "name": "CICR-NAM",
-      "condition": "gastroenterology",
+      "molecule_id": "mol_610390bc8bb9355b",
+      "name": "Ciprofloxacin",
+      "condition": "urology",
       "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "gastroenterology",
-        "name": "CICR-NAM",
+        "score": 70.5,
+        "phase": "2",
+        "area": "urology",
+        "name": "Ciprofloxacin",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 60.4,
+        "score": 61.0,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.625,
-            "rationale": "пиковая выручка 1.17 млрд ₽ против ориентира 3 млрд"
+            "value": 0.659,
+            "rationale": "пиковая выручка 1.30 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -1579,14 +1323,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 61.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 1173613070.54,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 480960761.78,
+        "peak_revenue_rub": 1303993911.58,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 669968589.91,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 4053.192
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 5952.24
       },
       "quadrant": "priority",
       "provenance": {
@@ -1601,36 +1348,36 @@
       ]
     },
     {
-      "molecule_id": "mol_8c1ae174364d5231",
-      "name": "ebastine",
-      "condition": "gastroenterology",
+      "molecule_id": "mol_0109288086fa5bd5",
+      "name": "Isomyosamine",
+      "condition": "musculoskeletal",
       "science": {
-        "score": 80.3,
-        "phase": "2/3",
-        "area": "gastroenterology",
-        "name": "ebastine",
+        "score": 62.0,
+        "phase": "2",
+        "area": "musculoskeletal",
+        "name": "Isomyosamine",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 60.4,
+        "score": 60.8,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.625,
-            "rationale": "пиковая выручка 1.17 млрд ₽ против ориентира 3 млрд"
+            "value": 0.647,
+            "rationale": "пиковая выручка 1.26 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -1642,14 +1389,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 60.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 1173613070.54,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 480960761.78,
+        "peak_revenue_rub": 1257422700.45,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 646041140.28,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 4053.192
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 5739.66
       },
       "quadrant": "priority",
       "provenance": {
@@ -1664,278 +1414,422 @@
       ]
     },
     {
-      "molecule_id": "mol_314d59d06361253b",
-      "name": "APC101",
+      "molecule_id": "mol_4f582819d2e97ade",
+      "name": "Caffeine",
+      "condition": "musculoskeletal",
+      "science": {
+        "score": 63.5,
+        "phase": "2",
+        "area": "musculoskeletal",
+        "name": "Caffeine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 60.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.647,
+            "rationale": "пиковая выручка 1.26 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 60.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 1257422700.45,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 646041140.28,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 5739.66
+      },
+      "quadrant": "priority",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_895a11590f2695c4",
+      "name": "Nicotinamide",
+      "condition": "ophthalmology",
+      "science": {
+        "score": 65.5,
+        "phase": "2",
+        "area": "ophthalmology",
+        "name": "Nicotinamide",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 59.6,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.587,
+            "rationale": "пиковая выручка 1.03 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 59.6,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 1032328513.33,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 530391800.36,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 4712.19
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_bd5bcd4bd548957b",
+      "name": "Baxdrostat/dapagliflozin",
+      "condition": "nephrology",
+      "science": {
+        "score": 70.9,
+        "phase": "2",
+        "area": "nephrology",
+        "name": "Baxdrostat/dapagliflozin",
+        "verdict": "partial"
+      },
+      "economics": {
+        "status": "scored",
+        "score": 59.2,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.566,
+            "rationale": "пиковая выручка 0.96 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 59.2,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 962471696.64,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 494500625.89,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 4393.32
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_ace1ebfb4d72bcb5",
+      "name": "Febuxostat",
+      "condition": "rheumatology",
+      "science": {
+        "score": 63.6,
+        "phase": "2",
+        "area": "rheumatology",
+        "name": "Febuxostat",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 58.8,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.548,
+            "rationale": "пиковая выручка 0.90 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 900376748.47,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 462597359.71,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 4109.88
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_0733bc377fc937c6",
+      "name": "Prednisolone",
+      "condition": "gastroenterology",
+      "science": {
+        "score": 64.1,
+        "phase": "2",
+        "area": "gastroenterology",
+        "name": "Prednisolone",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 58.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.544,
+            "rationale": "пиковая выручка 0.89 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 887957758.84,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 456216706.47,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 4053.192
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_7f88b98eb19c6f59",
+      "name": "N-Acetylglucosamine",
+      "condition": "gastroenterology",
+      "science": {
+        "score": 65.4,
+        "phase": "2",
+        "area": "gastroenterology",
+        "name": "N-Acetylglucosamine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 58.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.544,
+            "rationale": "пиковая выручка 0.89 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 887957758.84,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 456216706.47,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 4053.192
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_564f2c74405fa2dc",
+      "name": "Topical Timolol",
       "condition": "dermatology",
       "science": {
-        "score": 80.3,
-        "phase": "2/3",
+        "score": 62.4,
+        "phase": "2",
         "area": "dermatology",
-        "name": "APC101",
+        "name": "Topical Timolol",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 60.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.61,
-            "rationale": "пиковая выручка 1.12 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1116163479.67,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 457417227.99,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 3854.784
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_625694cdc07610fd",
-      "name": "IP1 control",
-      "condition": "immunology",
-      "science": {
-        "score": 80.2,
-        "phase": "2/3",
-        "area": "immunology",
-        "name": "IP1 control",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 60.0,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.608,
-            "rationale": "пиковая выручка 1.11 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1107956395.26,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 454053866.03,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 3826.44
-      },
-      "quadrant": "priority",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_abc781a3b78cb843",
-      "name": "TL-925",
-      "condition": "ophthalmology",
-      "science": {
-        "score": 80.0,
-        "phase": "2",
-        "area": "ophthalmology",
-        "name": "TL-925",
-        "verdict": "partial"
-      },
-      "economics": {
-        "status": "scored",
-        "score": 59.6,
+        "score": 58.5,
         "components": {
           "wtp_headroom": {
             "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.587,
-            "rationale": "пиковая выручка 1.03 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.973,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1032328513.33,
-        "icer_rub": 568856.01,
-        "budget_impact_rub": 530391800.36,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 219076.16,
-        "patients_year": 4712.19
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_97bf121684e055d7",
-      "name": "Ginaton",
-      "condition": "ophthalmology",
-      "science": {
-        "score": 80.0,
-        "phase": "2",
-        "area": "ophthalmology",
-        "name": "Ginaton",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 59.6,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.93,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.587,
-            "rationale": "пиковая выручка 1.03 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.973,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 1032328513.33,
-        "icer_rub": 568856.01,
-        "budget_impact_rub": 530391800.36,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 219076.16,
-        "patients_year": 4712.19
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_c01ccd308f62e4fe",
-      "name": "RSS0393",
-      "condition": "immunology",
-      "science": {
-        "score": 79.7,
-        "phase": "2",
-        "area": "immunology",
-        "name": "RSS0393",
-        "verdict": "partial"
-      },
-      "economics": {
-        "status": "scored",
-        "score": 58.4,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.93,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.529,
+            "value": 0.531,
             "rationale": "пиковая выручка 0.84 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
@@ -1957,14 +1851,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.5,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 838281800.3,
+        "peak_revenue_rub": 844491295.12,
         "icer_rub": 568856.01,
-        "budget_impact_rub": 430694093.52,
+        "budget_impact_rub": 433884420.13,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 219076.16,
-        "patients_year": 3826.44
+        "patients_year": 3854.784
       },
       "quadrant": "science_only",
       "provenance": {
@@ -1979,36 +1876,36 @@
       ]
     },
     {
-      "molecule_id": "mol_ac309d85be8d840e",
-      "name": "PD-1 antibody",
-      "condition": "oncology",
+      "molecule_id": "mol_92983516c375922b",
+      "name": "Ritlecitinib",
+      "condition": "dermatology",
       "science": {
-        "score": 80.4,
-        "phase": "2/3",
-        "area": "oncology",
-        "name": "PD-1 antibody",
+        "score": 61.9,
+        "phase": "2",
+        "area": "dermatology",
+        "name": "Ritlecitinib",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 57.3,
+        "score": 58.5,
         "components": {
           "wtp_headroom": {
-            "value": 0.743,
-            "rationale": "ICER 2.1 млн ₽ ниже порога 4.0 млн"
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.76,
-            "rationale": "пиковая выручка 1.73 млрд ₽ против ориентира 3 млрд"
+            "value": 0.531,
+            "rationale": "пиковая выручка 0.84 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.901,
-            "rationale": "бюджетный эффект 0.4 млн ₽ на пациента"
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 241 тыс. ₽ против текущей 150 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -2020,13 +1917,280 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.5,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 1731181794.97,
-        "icer_rub": 2080418.66,
-        "budget_impact_rub": 709459165.66,
+        "peak_revenue_rub": 844491295.12,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 433884420.13,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 1085822.93,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 3854.784
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_fc8ec033b7d64c98",
+      "name": "delgocitinib",
+      "condition": "dermatology",
+      "science": {
+        "score": 65.0,
+        "phase": "2",
+        "area": "dermatology",
+        "name": "delgocitinib",
+        "verdict": "partial"
+      },
+      "economics": {
+        "status": "scored",
+        "score": 58.5,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.531,
+            "rationale": "пиковая выручка 0.84 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 58.5,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 844491295.12,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 433884420.13,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 3854.784
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_32723940f03637bf",
+      "name": "Oxfendazole",
+      "condition": "other",
+      "science": {
+        "score": 71.0,
+        "phase": "2/3",
+        "area": "other",
+        "name": "Oxfendazole",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 56.1,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.413,
+            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 56.1,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 512942775.58,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 210210123.16,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_44e19847282b5c56",
+      "name": "Favipiravir",
+      "condition": "other",
+      "science": {
+        "score": 62.5,
+        "phase": "2/3",
+        "area": "other",
+        "name": "Favipiravir",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 56.1,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.413,
+            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 56.1,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 512942775.58,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 210210123.16,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_210ef7380b03b3aa",
+      "name": "Dabrafenib",
+      "condition": "oncology",
+      "science": {
+        "score": 69.3,
+        "phase": "2/3",
+        "area": "oncology",
+        "name": "Dabrafenib",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 461648498.03,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 189189110.84,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
         "patients_year": 1594.35
       },
       "quadrant": "science_only",
@@ -2042,36 +2206,36 @@
       ]
     },
     {
-      "molecule_id": "mol_33c9a705a95582c7",
-      "name": "Visugromab RDE",
+      "molecule_id": "mol_5dfddcd7a949998e",
+      "name": "Methotrexate",
       "condition": "oncology",
       "science": {
-        "score": 83.4,
+        "score": 64.1,
         "phase": "2/3",
         "area": "oncology",
-        "name": "Visugromab RDE",
-        "verdict": "comparable"
+        "name": "Methotrexate",
+        "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 57.3,
+        "score": 55.7,
         "components": {
           "wtp_headroom": {
-            "value": 0.743,
-            "rationale": "ICER 2.1 млн ₽ ниже порога 4.0 млн"
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.76,
-            "rationale": "пиковая выручка 1.73 млрд ₽ против ориентира 3 млрд"
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.901,
-            "rationale": "бюджетный эффект 0.4 млн ₽ на пациента"
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 241 тыс. ₽ против текущей 150 тыс."
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -2083,13 +2247,16 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 1731181794.97,
-        "icer_rub": 2080418.66,
-        "budget_impact_rub": 709459165.66,
+        "peak_revenue_rub": 461648498.03,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 189189110.84,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 1085822.93,
+        "ltv_per_patient_rub": 289552.79,
         "patients_year": 1594.35
       },
       "quadrant": "science_only",
@@ -2105,27 +2272,27 @@
       ]
     },
     {
-      "molecule_id": "mol_674f95353b4858c6",
-      "name": "Xylocaine",
-      "condition": "other",
+      "molecule_id": "mol_9f137877851be5dd",
+      "name": "Cyclophosphamide",
+      "condition": "oncology",
       "science": {
-        "score": 80.0,
+        "score": 65.9,
         "phase": "2/3",
-        "area": "other",
-        "name": "Xylocaine",
+        "area": "oncology",
+        "name": "Cyclophosphamide",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 56.1,
+        "score": 55.7,
         "components": {
           "wtp_headroom": {
             "value": 0.932,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.972,
@@ -2146,14 +2313,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
+        "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
+        "budget_impact_rub": 189189110.84,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
+        "patients_year": 1594.35
       },
       "quadrant": "science_only",
       "provenance": {
@@ -2168,27 +2338,27 @@
       ]
     },
     {
-      "molecule_id": "mol_314ff9545bcf2dd4",
-      "name": "IV Lidocaine",
-      "condition": "other",
+      "molecule_id": "mol_b40b256215cc61bb",
+      "name": "tirapazamine",
+      "condition": "oncology",
       "science": {
-        "score": 80.0,
+        "score": 69.1,
         "phase": "2/3",
-        "area": "other",
-        "name": "IV Lidocaine",
+        "area": "oncology",
+        "name": "tirapazamine",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 56.1,
+        "score": 55.7,
         "components": {
           "wtp_headroom": {
             "value": 0.932,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.972,
@@ -2209,14 +2379,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
+        "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
+        "budget_impact_rub": 189189110.84,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
+        "patients_year": 1594.35
       },
       "quadrant": "science_only",
       "provenance": {
@@ -2231,27 +2404,27 @@
       ]
     },
     {
-      "molecule_id": "mol_10427a7cd5c30a3b",
-      "name": "Choline Chloride",
-      "condition": "other",
+      "molecule_id": "mol_d853124dfa8b570a",
+      "name": "Apatinib",
+      "condition": "oncology",
       "science": {
-        "score": 80.0,
+        "score": 69.1,
         "phase": "2/3",
-        "area": "other",
-        "name": "Choline Chloride",
+        "area": "oncology",
+        "name": "Apatinib",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 56.1,
+        "score": 55.7,
         "components": {
           "wtp_headroom": {
             "value": 0.932,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.972,
@@ -2272,14 +2445,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
+        "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
+        "budget_impact_rub": 189189110.84,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
+        "patients_year": 1594.35
       },
       "quadrant": "science_only",
       "provenance": {
@@ -2294,27 +2470,27 @@
       ]
     },
     {
-      "molecule_id": "mol_6fbdcf6977dfabee",
-      "name": "Epidural administered opioid",
-      "condition": "other",
+      "molecule_id": "mol_e139ec42ac107baf",
+      "name": "Carboplatin",
+      "condition": "oncology",
       "science": {
-        "score": 80.0,
+        "score": 70.9,
         "phase": "2/3",
-        "area": "other",
-        "name": "Epidural administered opioid",
+        "area": "oncology",
+        "name": "Carboplatin",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 56.1,
+        "score": 55.7,
         "components": {
           "wtp_headroom": {
             "value": 0.932,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
+            "value": 0.392,
+            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
             "value": 0.972,
@@ -2335,896 +2511,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
+        "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
+        "budget_impact_rub": 189189110.84,
         "rnpv_rub": null,
         "best_route": null,
         "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_ba91d2fd9e9d6d9a",
-      "name": "PORT-77",
-      "condition": "other",
-      "science": {
-        "score": 81.3,
-        "phase": "2/3",
-        "area": "other",
-        "name": "PORT-77",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_8b145f19d3fd35b6",
-      "name": "Rapamycin",
-      "condition": "other",
-      "science": {
-        "score": 93.7,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Rapamycin",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_5fa617ea1f7b58d5",
-      "name": "Baclofen",
-      "condition": "other",
-      "science": {
-        "score": 81.3,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Baclofen",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_f83baad181585a23",
-      "name": "topical application of oxygenated",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "topical application of oxygenated",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_f030a38883ee319b",
-      "name": "Ceftriaxone",
-      "condition": "other",
-      "science": {
-        "score": 81.3,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Ceftriaxone",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_2e861ee4873d91e2",
-      "name": "Aspirin Dose: & Lansoprazole Dose:",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Aspirin Dose: & Lansoprazole Dose:",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_8aaaf633cde6ed20",
-      "name": "B001",
-      "condition": "other",
-      "science": {
-        "score": 81.7,
-        "phase": "2/3",
-        "area": "other",
-        "name": "B001",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_58eb2f990481773a",
-      "name": "Amoxicillin + clavulanic acid",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Amoxicillin + clavulanic acid",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_d193b7d491690486",
-      "name": "Prednisone",
-      "condition": "other",
-      "science": {
-        "score": 80.1,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Prednisone",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_8f3ca3e5240e75af",
-      "name": "Rosuvastatin",
-      "condition": "other",
-      "science": {
-        "score": 79.4,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Rosuvastatin",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_6e5ec9f1d89c5946",
-      "name": "Trimebutine Maleate",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Trimebutine Maleate",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_daf7f69470cd1d10",
-      "name": "HRS-2129",
-      "condition": "other",
-      "science": {
-        "score": 79.1,
-        "phase": "2/3",
-        "area": "other",
-        "name": "HRS-2129",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_4b32fe58e56dd803",
-      "name": "DLBS1442",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "DLBS1442",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
-      },
-      "quadrant": "science_only",
-      "provenance": {
-        "mode": "screening",
-        "cohort": "оценка по направлению из market_seed",
-        "price": "допущение по модальности, не прайс-лист",
-        "effect": "допущение по фазе, не результат КИ"
-      },
-      "caveats": [
-        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
-        "Для решения заменить реальной ценой и эффектом из КИ."
-      ]
-    },
-    {
-      "molecule_id": "mol_b386134382387268",
-      "name": "Remimazolam Tosilate",
-      "condition": "other",
-      "science": {
-        "score": 80.0,
-        "phase": "2/3",
-        "area": "other",
-        "name": "Remimazolam Tosilate",
-        "verdict": null
-      },
-      "economics": {
-        "status": "scored",
-        "score": 56.1,
-        "components": {
-          "wtp_headroom": {
-            "value": 0.932,
-            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
-          },
-          "market_potential": {
-            "value": 0.413,
-            "rationale": "пиковая выручка 0.51 млрд ₽ против ориентира 3 млрд"
-          },
-          "payer_affordability": {
-            "value": 0.972,
-            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
-          },
-          "route_value": null,
-          "price_room": {
-            "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
-          },
-          "patent_window": null
-        },
-        "weights_applied": {
-          "wtp_headroom": 0.25,
-          "market_potential": 0.2,
-          "payer_affordability": 0.15,
-          "price_room": 0.1
-        },
-        "screening_discount": 0.7,
-        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
-        "mode": "screening",
-        "peak_revenue_rub": 512942775.58,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 210210123.16,
-        "rnpv_rub": null,
-        "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1771.5
+        "patients_year": 1594.35
       },
       "quadrant": "science_only",
       "provenance": {
@@ -3243,11 +2540,11 @@
       "name": "Glumetinib",
       "condition": "oncology",
       "science": {
-        "score": 80.3,
+        "score": 71.3,
         "phase": "2/3",
         "area": "oncology",
         "name": "Glumetinib",
-        "verdict": null
+        "verdict": "comparable"
       },
       "economics": {
         "status": "scored",
@@ -3280,6 +2577,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
@@ -3302,14 +2602,14 @@
       ]
     },
     {
-      "molecule_id": "mol_5f715006adc42d95",
-      "name": "BL-B01D1",
+      "molecule_id": "mol_e83cdeb98bc1ea01",
+      "name": "propranolol",
       "condition": "oncology",
       "science": {
-        "score": 81.8,
+        "score": 68.5,
         "phase": "2/3",
         "area": "oncology",
-        "name": "BL-B01D1",
+        "name": "propranolol",
         "verdict": null
       },
       "economics": {
@@ -3343,6 +2643,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
@@ -3365,14 +2668,14 @@
       ]
     },
     {
-      "molecule_id": "mol_a34b6d107a640e7a",
-      "name": "Everolimus blinded",
+      "molecule_id": "mol_fdb56c0d8c07cb13",
+      "name": "Dabrafenib and trametinib",
       "condition": "oncology",
       "science": {
-        "score": 79.9,
+        "score": 68.6,
         "phase": "2/3",
         "area": "oncology",
-        "name": "Everolimus blinded",
+        "name": "Dabrafenib and trametinib",
         "verdict": null
       },
       "economics": {
@@ -3406,6 +2709,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 461648498.03,
         "icer_rub": 554778.31,
@@ -3428,36 +2734,36 @@
       ]
     },
     {
-      "molecule_id": "mol_a62f3f00b0659870",
-      "name": "QL0911",
-      "condition": "oncology",
+      "molecule_id": "mol_355e042b8459c1e5",
+      "name": "Osilodrostat",
+      "condition": "other",
       "science": {
-        "score": 79.9,
-        "phase": "2/3",
-        "area": "oncology",
-        "name": "QL0911",
+        "score": 69.0,
+        "phase": "2",
+        "area": "other",
+        "name": "Osilodrostat",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 55.7,
+        "score": 55.0,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.392,
-            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -3469,14 +2775,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 461648498.03,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 189189110.84,
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1594.35
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
       },
       "quadrant": "science_only",
       "provenance": {
@@ -3491,36 +2800,36 @@
       ]
     },
     {
-      "molecule_id": "mol_60a77a96148908b4",
-      "name": "Pyridostigmine Bromide",
-      "condition": "oncology",
+      "molecule_id": "mol_4ae899ccd731f43f",
+      "name": "Parecoxib",
+      "condition": "other",
       "science": {
-        "score": 79.9,
-        "phase": "2/3",
-        "area": "oncology",
-        "name": "Pyridostigmine Bromide",
+        "score": 67.8,
+        "phase": "2",
+        "area": "other",
+        "name": "Parecoxib",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 55.7,
+        "score": 55.0,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.392,
-            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -3532,14 +2841,17 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 461648498.03,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 189189110.84,
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1594.35
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
       },
       "quadrant": "science_only",
       "provenance": {
@@ -3554,36 +2866,36 @@
       ]
     },
     {
-      "molecule_id": "mol_a1fbac98901bbec2",
-      "name": "Prospidelong",
-      "condition": "oncology",
+      "molecule_id": "mol_608707a13dec06df",
+      "name": "Mizagliflozin",
+      "condition": "other",
       "science": {
-        "score": 79.9,
-        "phase": "2/3",
-        "area": "oncology",
-        "name": "Prospidelong",
+        "score": 62.4,
+        "phase": "2",
+        "area": "other",
+        "name": "Mizagliflozin",
         "verdict": null
       },
       "economics": {
         "status": "scored",
-        "score": 55.7,
+        "score": 55.0,
         "components": {
           "wtp_headroom": {
-            "value": 0.932,
+            "value": 0.93,
             "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
           },
           "market_potential": {
-            "value": 0.392,
-            "rationale": "пиковая выручка 0.46 млрд ₽ против ориентира 3 млрд"
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
           },
           "payer_affordability": {
-            "value": 0.972,
+            "value": 0.973,
             "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
           },
           "route_value": null,
           "price_room": {
             "value": 1.0,
-            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
           },
           "patent_window": null
         },
@@ -3595,14 +2907,281 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
-        "peak_revenue_rub": 461648498.03,
-        "icer_rub": 554778.31,
-        "budget_impact_rub": 189189110.84,
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
         "rnpv_rub": null,
         "best_route": null,
-        "ltv_per_patient_rub": 289552.79,
-        "patients_year": 1594.35
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_6e95cf9b3c381580",
+      "name": "Saxagliptin",
+      "condition": "other",
+      "science": {
+        "score": 71.3,
+        "phase": "2",
+        "area": "other",
+        "name": "Saxagliptin",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_8c00b96b42d7e24b",
+      "name": "Methamphetamine",
+      "condition": "other",
+      "science": {
+        "score": 62.4,
+        "phase": "2",
+        "area": "other",
+        "name": "Methamphetamine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_9147493b1a0c0f5c",
+      "name": "Valbenazine",
+      "condition": "other",
+      "science": {
+        "score": 61.7,
+        "phase": "2",
+        "area": "other",
+        "name": "Valbenazine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_947054fa147efd19",
+      "name": "Albendazole",
+      "condition": "other",
+      "science": {
+        "score": 62.4,
+        "phase": "2",
+        "area": "other",
+        "name": "Albendazole",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
       },
       "quadrant": "science_only",
       "provenance": {
@@ -3621,7 +3200,7 @@
       "name": "Upadacitinib",
       "condition": "other",
       "science": {
-        "score": 82.7,
+        "score": 67.4,
         "phase": "2",
         "area": "other",
         "name": "Upadacitinib",
@@ -3658,6 +3237,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 388093426.06,
         "icer_rub": 568856.01,
@@ -3680,14 +3262,14 @@
       ]
     },
     {
-      "molecule_id": "mol_ae5122a1096f7b9e",
-      "name": "STSP-0902",
+      "molecule_id": "mol_a489e523c723b945",
+      "name": "Azithromycin",
       "condition": "other",
       "science": {
-        "score": 83.6,
+        "score": 64.9,
         "phase": "2",
         "area": "other",
-        "name": "STSP-0902",
+        "name": "Azithromycin",
         "verdict": null
       },
       "economics": {
@@ -3721,6 +3303,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 388093426.06,
         "icer_rub": 568856.01,
@@ -3743,14 +3328,14 @@
       ]
     },
     {
-      "molecule_id": "mol_2228b31bb2279dba",
-      "name": "Eplontersen",
+      "molecule_id": "mol_a67d068f2e5e2b31",
+      "name": "Lopinavir / ritonavir",
       "condition": "other",
       "science": {
-        "score": 81.9,
+        "score": 67.8,
         "phase": "2",
         "area": "other",
-        "name": "Eplontersen",
+        "name": "Lopinavir / ritonavir",
         "verdict": null
       },
       "economics": {
@@ -3784,6 +3369,9 @@
         },
         "screening_discount": 0.7,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "screening",
         "peak_revenue_rub": 388093426.06,
         "icer_rub": 568856.01,
@@ -3792,6 +3380,600 @@
         "best_route": null,
         "ltv_per_patient_rub": 219076.16,
         "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_cb12906857a1fef6",
+      "name": "acyclovir-penciclovir",
+      "condition": "other",
+      "science": {
+        "score": 67.8,
+        "phase": "2",
+        "area": "other",
+        "name": "acyclovir-penciclovir",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_e3199d9e5ec89760",
+      "name": "5-Azacitidine",
+      "condition": "other",
+      "science": {
+        "score": 62.2,
+        "phase": "2",
+        "area": "other",
+        "name": "5-Azacitidine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_f7bae1d7f34b1c73",
+      "name": "Aripiprazole",
+      "condition": "other",
+      "science": {
+        "score": 63.7,
+        "phase": "2",
+        "area": "other",
+        "name": "Aripiprazole",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 55.0,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.36,
+            "rationale": "пиковая выручка 0.39 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 55.0,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 388093426.06,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 199395413.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1771.5
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_9e50952a6cbe0b7f",
+      "name": "Minocycline",
+      "condition": "hematology",
+      "science": {
+        "score": 66.6,
+        "phase": "2/3",
+        "area": "hematology",
+        "name": "Minocycline",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 54.9,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.932,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.351,
+            "rationale": "пиковая выручка 0.37 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.972,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 202 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 54.9,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 369318798.42,
+        "icer_rub": 554778.31,
+        "budget_impact_rub": 151351288.67,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 289552.79,
+        "patients_year": 1275.48
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_018703f30e5ea7d4",
+      "name": "Dolutegravir",
+      "condition": "oncology",
+      "science": {
+        "score": 65.2,
+        "phase": "2",
+        "area": "oncology",
+        "name": "Dolutegravir",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 54.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.341,
+            "rationale": "пиковая выручка 0.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 54.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 349284083.46,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 179455872.3,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1594.35
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_01b7adff5501e4ff",
+      "name": "anvumetostat",
+      "condition": "oncology",
+      "science": {
+        "score": 63.8,
+        "phase": "2",
+        "area": "oncology",
+        "name": "anvumetostat",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 54.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.341,
+            "rationale": "пиковая выручка 0.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 54.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 349284083.46,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 179455872.3,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1594.35
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_3e4e44baca1696ff",
+      "name": "Valganciclovir",
+      "condition": "oncology",
+      "science": {
+        "score": 70.7,
+        "phase": "2",
+        "area": "oncology",
+        "name": "Valganciclovir",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 54.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.341,
+            "rationale": "пиковая выручка 0.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 54.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 349284083.46,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 179455872.3,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1594.35
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_ab7c23fa91833fda",
+      "name": "Regorafenib",
+      "condition": "oncology",
+      "science": {
+        "score": 62.7,
+        "phase": "2",
+        "area": "oncology",
+        "name": "Regorafenib",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 54.7,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.93,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.341,
+            "rationale": "пиковая выручка 0.35 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.973,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 199 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 54.7,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 349284083.46,
+        "icer_rub": 568856.01,
+        "budget_impact_rub": 179455872.3,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 219076.16,
+        "patients_year": 1594.35
+      },
+      "quadrant": "science_only",
+      "provenance": {
+        "mode": "screening",
+        "cohort": "оценка по направлению из market_seed",
+        "price": "допущение по модальности, не прайс-лист",
+        "effect": "допущение по фазе, не результат КИ"
+      },
+      "caveats": [
+        "Скрининговый профиль: цена и эффект — допущения по модальности и фазе.",
+        "Для решения заменить реальной ценой и эффектом из КИ."
+      ]
+    },
+    {
+      "molecule_id": "mol_d74fb1b0cc6827c1",
+      "name": "Spermidine",
+      "condition": "oncology",
+      "science": {
+        "score": 63.7,
+        "phase": "1/2",
+        "area": "oncology",
+        "name": "Spermidine",
+        "verdict": null
+      },
+      "economics": {
+        "status": "scored",
+        "score": 53.4,
+        "components": {
+          "wtp_headroom": {
+            "value": 0.926,
+            "rationale": "ICER 0.6 млн ₽ ниже порога 4.0 млн"
+          },
+          "market_potential": {
+            "value": 0.281,
+            "rationale": "пиковая выручка 0.24 млрд ₽ против ориентира 3 млрд"
+          },
+          "payer_affordability": {
+            "value": 0.977,
+            "rationale": "бюджетный эффект 0.1 млн ₽ на пациента"
+          },
+          "route_value": null,
+          "price_room": {
+            "value": 1.0,
+            "rationale": "пороговая цена 195 тыс. ₽ против текущей 40 тыс."
+          },
+          "patent_window": null
+        },
+        "weights_applied": {
+          "wtp_headroom": 0.25,
+          "market_potential": 0.2,
+          "payer_affordability": 0.15,
+          "price_room": 0.1
+        },
+        "screening_discount": 0.7,
+        "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 53.4,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
+        "mode": "screening",
+        "peak_revenue_rub": 236954904.08,
+        "icer_rub": 599005.62,
+        "budget_impact_rub": 149955527.54,
+        "rnpv_rub": null,
+        "best_route": null,
+        "ltv_per_patient_rub": 148621.64,
+        "patients_year": 1594.35
       },
       "quadrant": "science_only",
       "provenance": {
@@ -3810,7 +3992,7 @@
       "name": "Olaparib + abiraterone (mCRPC, 1-я линия)",
       "condition": "prostate",
       "science": {
-        "score": 57.4,
+        "score": 49.3,
         "phase": "2",
         "area": "oncology",
         "name": "Olaparib",
@@ -3855,6 +4037,9 @@
         },
         "screening_discount": 1.0,
         "formula": "score = 100 × Σ(wᵢ·vᵢ) / Σ(wᵢ), только доступные компоненты",
+        "is_demo": true,
+        "scenario_score": 42.8,
+        "reason": "Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка",
         "mode": "full",
         "peak_revenue_rub": 820179144.97,
         "icer_rub": 11979488.48,

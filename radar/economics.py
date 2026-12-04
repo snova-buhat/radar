@@ -390,6 +390,14 @@ def economic_score(assessed: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def demo_economics(scored: dict, assessed: dict) -> dict:
+    """Keep the requested demo score, with explicit scenario provenance."""
+    is_demo = assessed.get('mode') == 'screening' or 'assumption' in json.dumps(assessed.get('provenance', {})).lower()
+    return {**scored, 'is_demo': is_demo,
+            'scenario_score': scored.get('score') if is_demo else None,
+            'reason': 'Демо/сценарная экономика по допущениям; не подтверждённая коммерческая оценка' if is_demo else ''}
+
+
 def quadrant(science: float | None, econ: float | None) -> str:
     if econ is None:
         return "econ_not_assessed"
@@ -426,8 +434,9 @@ def _science_index(slice_id: str | None = None) -> dict[str, dict[str, Any]]:
     df = pd.read_csv(molecules_path)
     out = {}
     for row in df.to_dict(orient="records"):
+        score=row.get("score")
         out[row["molecule_id"]] = {
-            "score": float(row.get("score") or 0),
+            "score": None if score is None or pd.isna(score) else float(score),
             "phase": row.get("max_phase"),
             "area": row.get("therapeutic_area"),
             "name": row.get("display_name"),
@@ -449,6 +458,7 @@ def build_all(
     from . import ondemand
 
     catalog = {row["molecule_id"]: row for row in ondemand.catalog(slice_id)}
+    science={mid:value for mid,value in science.items() if mid in catalog}
     condition_counts: dict[str, int] = {}
     for row in catalog.values():
         for condition in row.get("conditions") or []:
@@ -462,7 +472,7 @@ def build_all(
     if feed_path.exists():
         feed_ids = {m["molecule_id"] for m in json.loads(feed_path.read_text(encoding="utf-8"))}
     ranked_ids = [
-        mid for mid, _ in sorted(science.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:top_n]
+        mid for mid, _ in sorted(science.items(), key=lambda kv: (kv[1].get("score") is None, -(kv[1].get("score") or 0), kv[0]))[:top_n]
     ]
     selected = set(feed_ids) | set(by_id) | set(ranked_ids)
     rows = []
@@ -489,6 +499,7 @@ def build_all(
             })
             continue
         scored = economic_score(assessed)
+        scored = demo_economics(scored, assessed)
         row = {
             "molecule_id": molecule_id,
             "name": profile.get("name") or sci.get("name"),
@@ -511,10 +522,12 @@ def build_all(
         }
         rows.append(row)
 
-    rows.sort(key=lambda r: (r["economics"].get("score") is None, -(r["economics"].get("score") or 0)))
+    rows.sort(key=lambda r: (r["economics"].get("score") is None, -(r["economics"].get("score") or 0),r['molecule_id']))
     summary = {
         "assessed": sum(r["economics"].get("status") == "scored" for r in rows),
-        "not_assessed": sum(r["economics"].get("status") == "not_assessed" for r in rows),
+        "not_assessed": sum(r["economics"].get("status") in {"not_assessed","scenario_only"} for r in rows),
+        "scenario_only": sum(r['economics'].get('status')=='scenario_only' for r in rows),
+        "demo_assessed": sum(bool(r['economics'].get('is_demo')) and r['economics'].get('score') is not None for r in rows),
         "invalid": sum(r["economics"].get("status") == "invalid" for r in rows),
         "by_quadrant": {q: sum(r["quadrant"] == q for r in rows) for q in
                         ("priority", "science_only", "economics_only", "low_both",

@@ -2,33 +2,33 @@
   "slice_a": "2025-06-30",
   "slice_b": "2026-11-29",
   "summary": {
-    "molecules_a": 1564,
-    "molecules_b": 9331,
-    "new_molecules": 7767,
-    "changed_molecules": 578,
+    "molecules_a": 1588,
+    "molecules_b": 9378,
+    "new_molecules": 7790,
+    "changed_molecules": 551,
     "disappeared_molecules": 0,
-    "new_events": 13928,
-    "events_a": 2023,
-    "events_b": 15951
+    "new_events": 13416,
+    "events_a": 2017,
+    "events_b": 15433
   },
   "new_molecules": [
     {
-      "molecule_id": "mol_727f87c5b5e35f21",
-      "name": "Sacituzumab Tirumotecan",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
+      "molecule_id": "mol_9eaf4808b95355a9",
+      "name": "Tirzepatide",
+      "area": "endocrinology",
+      "modality": "biologic",
+      "max_phase": "2/3",
       "n_events": 46,
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_e42af9f6e2a8c18a",
-      "name": "Becotatug Vedotin",
+      "molecule_id": "mol_727f87c5b5e35f21",
+      "name": "Sacituzumab Tirumotecan",
       "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 31,
-      "last_event_date": "2026-11-18"
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 39,
+      "last_event_date": "2026-11-27"
     },
     {
       "molecule_id": "mol_41e29db7c76a3ce6",
@@ -36,26 +36,17 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 28,
-      "last_event_date": "2026-11-27"
+      "n_events": 24,
+      "last_event_date": "2026-11-19"
     },
     {
-      "molecule_id": "mol_5c462d23eed7ffb0",
-      "name": "gemcitabine hydrochloride",
+      "molecule_id": "mol_e42af9f6e2a8c18a",
+      "name": "Becotatug Vedotin",
       "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 27,
-      "last_event_date": "2026-11-25"
-    },
-    {
-      "molecule_id": "mol_261922ef763c9273",
-      "name": "Enfortumab Vedotin",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 20,
-      "last_event_date": "2026-11-25"
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 21,
+      "last_event_date": "2026-11-18"
     },
     {
       "molecule_id": "mol_afb93d3fa71df7d1",
@@ -70,28 +61,37 @@
       "molecule_id": "mol_e9c4ebf98b896d8b",
       "name": "Abemaciclib",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 19,
       "last_event_date": "2026-11-27"
     },
     {
+      "molecule_id": "mol_15fb49a649e30a26",
+      "name": "Gemcitabine",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 18,
+      "last_event_date": "2026-11-24"
+    },
+    {
+      "molecule_id": "mol_261922ef763c9273",
+      "name": "Enfortumab Vedotin",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 18,
+      "last_event_date": "2026-11-25"
+    },
+    {
       "molecule_id": "mol_61baf47bdd4290f1",
       "name": "Trastuzumab Rezetecan",
       "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 18,
-      "last_event_date": "2026-11-20"
-    },
-    {
-      "molecule_id": "mol_b3216cd2cc259d1f",
-      "name": "Elranatamab",
-      "area": "oncology",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 17,
-      "last_event_date": "2026-11-25"
+      "last_event_date": "2026-11-20"
     },
     {
       "molecule_id": "mol_099d86ea29fa4dbf",
@@ -99,80 +99,89 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 17,
+      "n_events": 16,
       "last_event_date": "2026-11-12"
     },
     {
-      "molecule_id": "mol_bebf09536ab44261",
-      "name": "Navlimetostat",
+      "molecule_id": "mol_b3216cd2cc259d1f",
+      "name": "Elranatamab",
       "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
+      "modality": "biologic",
+      "max_phase": "2",
       "n_events": 16,
       "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_ff0557f10cd122c8",
-      "name": "Fecal Microbial Transplantation",
-      "area": "immunology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 16,
-      "last_event_date": "2026-10-28"
-    },
-    {
-      "molecule_id": "mol_c7a03b4dce40f104",
-      "name": "AMG 133",
-      "area": "endocrinology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 15,
-      "last_event_date": "2026-11-24"
-    },
-    {
-      "molecule_id": "mol_0a4e2ac50cf001f2",
-      "name": "Androgen Deprivation Therapy",
+      "molecule_id": "mol_e139ec42ac107baf",
+      "name": "Carboplatin",
       "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 14,
-      "last_event_date": "2026-11-03"
+      "n_events": 15,
+      "last_event_date": "2026-11-25"
     },
     {
       "molecule_id": "mol_23e1ea9c37363b2d",
       "name": "Brenipatide",
       "area": "psychiatry",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 14,
       "last_event_date": "2026-11-25"
     },
     {
+      "molecule_id": "mol_0a4e2ac50cf001f2",
+      "name": "Androgen Deprivation Therapy",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 14,
+      "last_event_date": "2026-11-03"
+    },
+    {
       "molecule_id": "mol_34e5907d25c754cc",
       "name": "Telisotuzumab Adizutecan",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2/3",
       "n_events": 13,
       "last_event_date": "2026-11-27"
     },
     {
-      "molecule_id": "mol_7c81acb8c634125b",
-      "name": "Pacritinib",
-      "area": "oncology",
-      "modality": "small_molecule",
+      "molecule_id": "mol_2a251e99d1d58051",
+      "name": "Fecal Microbiota Transplantation",
+      "area": "immunology",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 13,
-      "last_event_date": "2026-11-27"
+      "last_event_date": "2026-10-28"
     },
     {
-      "molecule_id": "mol_a1d517cbab6baae9",
-      "name": "Nogapendekin Alfa Inbakicept",
-      "area": "oncology",
-      "modality": "small_molecule",
+      "molecule_id": "mol_ef755be059d0affc",
+      "name": "Maridebart Cafraglutide",
+      "area": "endocrinology",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 13,
+      "n_events": 12,
+      "last_event_date": "2026-11-24"
+    },
+    {
+      "molecule_id": "mol_74fd458f93f0a2ae",
+      "name": "N-803",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 12,
       "last_event_date": "2026-11-25"
+    },
+    {
+      "molecule_id": "mol_1b6a4358fc70d0de",
+      "name": "Tocilizumab",
+      "area": "other",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 11,
+      "last_event_date": "2026-11-24"
     },
     {
       "molecule_id": "mol_823c9968203d3315",
@@ -180,17 +189,8 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 12,
+      "n_events": 11,
       "last_event_date": "2026-11-20"
-    },
-    {
-      "molecule_id": "mol_0c0254e2fa560543",
-      "name": "Mirdametinib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 12,
-      "last_event_date": "2026-11-27"
     },
     {
       "molecule_id": "mol_0d29a79c8acf6864",
@@ -202,13 +202,31 @@
       "last_event_date": "2026-08-05"
     },
     {
+      "molecule_id": "mol_01677dc7436154b8",
+      "name": "Elacestrant",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 10,
+      "last_event_date": "2026-11-23"
+    },
+    {
       "molecule_id": "mol_e6fb6fcf508e37b4",
       "name": "THC",
       "area": "other",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 11,
+      "n_events": 10,
       "last_event_date": "2026-11-24"
+    },
+    {
+      "molecule_id": "mol_f0df375503fd3620",
+      "name": "YTS109 cell",
+      "area": "immunology",
+      "modality": "uncertain",
+      "max_phase": "1",
+      "n_events": 10,
+      "last_event_date": "2026-10-22"
     },
     {
       "molecule_id": "mol_1bc1879a3a844fc9",
@@ -216,152 +234,26 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 11,
+      "n_events": 10,
       "last_event_date": "2026-11-06"
     },
     {
-      "molecule_id": "mol_fa6f846343c1e671",
-      "name": "Nemtabrutinib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 11,
-      "last_event_date": "2026-11-27"
-    },
-    {
-      "molecule_id": "mol_ecc367b683a2341d",
-      "name": "AHB-137",
-      "area": "infectious",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 11,
-      "last_event_date": "2026-11-20"
-    },
-    {
-      "molecule_id": "mol_1b6a4358fc70d0de",
-      "name": "Tocilizumab",
-      "area": "psychiatry",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 11,
-      "last_event_date": "2026-11-24"
-    },
-    {
-      "molecule_id": "mol_12cf2ae9ef97f425",
-      "name": "Inavolisib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 10,
-      "last_event_date": "2026-11-23"
-    },
-    {
-      "molecule_id": "mol_01677dc7436154b8",
-      "name": "Elacestrant",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 10,
-      "last_event_date": "2026-11-23"
-    },
-    {
-      "molecule_id": "mol_4f7ebc6d3445d55d",
-      "name": "MET097",
+      "molecule_id": "mol_2a9ee30f28afcdfc",
+      "name": "Atorvastatin",
       "area": "endocrinology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 10,
-      "last_event_date": "2026-11-12"
-    },
-    {
-      "molecule_id": "mol_f0df375503fd3620",
-      "name": "YTS109 cell",
-      "area": "immunology",
-      "modality": "small_molecule",
-      "max_phase": "1",
-      "n_events": 10,
-      "last_event_date": "2026-10-22"
+      "n_events": 9,
+      "last_event_date": "2026-10-20"
     },
     {
       "molecule_id": "mol_253a092a82e4cb61",
       "name": "Eloralintide",
       "area": "endocrinology",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 10,
+      "n_events": 9,
       "last_event_date": "2026-11-24"
-    },
-    {
-      "molecule_id": "mol_1098fdc99839ec3a",
-      "name": "Oxaliplatin",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 10,
-      "last_event_date": "2026-11-27"
-    },
-    {
-      "molecule_id": "mol_2a9ee30f28afcdfc",
-      "name": "Atorvastatin",
-      "area": "neurology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 10,
-      "last_event_date": "2026-10-26"
-    },
-    {
-      "molecule_id": "mol_fef871b0eddd919f",
-      "name": "Amivantamab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 9,
-      "last_event_date": "2026-11-03"
-    },
-    {
-      "molecule_id": "mol_dbff553ff2c4b397",
-      "name": "Linvoseltamab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 9,
-      "last_event_date": "2026-11-25"
-    },
-    {
-      "molecule_id": "mol_f42372d1678d045c",
-      "name": "D-2570",
-      "area": "other",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 9,
-      "last_event_date": "2026-10-13"
-    },
-    {
-      "molecule_id": "mol_72ffa41f23c7807c",
-      "name": "Olutasidenib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 9,
-      "last_event_date": "2026-11-25"
-    },
-    {
-      "molecule_id": "mol_7149089ef68d9eba",
-      "name": "Revumenib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 9,
-      "last_event_date": "2026-11-12"
-    },
-    {
-      "molecule_id": "mol_edbe06dda2263b16",
-      "name": "Luspatercept",
-      "area": "hematology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 9,
-      "last_event_date": "2026-11-27"
     },
     {
       "molecule_id": "mol_dddaddf500e82157",
@@ -382,99 +274,207 @@
       "last_event_date": "2026-11-06"
     },
     {
-      "molecule_id": "mol_1261ba2c594620db",
-      "name": "Busulfan",
-      "area": "oncology",
-      "modality": "cell_therapy",
+      "molecule_id": "mol_f42372d1678d045c",
+      "name": "D-2570",
+      "area": "other",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 9,
-      "last_event_date": "2026-11-27"
+      "last_event_date": "2026-10-13"
     },
     {
-      "molecule_id": "mol_872a8a6d45a67b4b",
-      "name": "VCT220",
-      "area": "endocrinology",
+      "molecule_id": "mol_7c81acb8c634125b",
+      "name": "Pacritinib",
+      "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2",
       "n_events": 9,
-      "last_event_date": "2026-11-10"
+      "last_event_date": "2026-11-19"
     },
     {
       "molecule_id": "mol_a73cb836dce3b6fb",
       "name": "rapcabtagene autoleucel",
       "area": "immunology",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 9,
       "last_event_date": "2026-10-27"
     },
     {
-      "molecule_id": "mol_5e8f1b0b03edc284",
-      "name": "Asciminib",
+      "molecule_id": "mol_1098fdc99839ec3a",
+      "name": "Oxaliplatin",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 9,
+      "last_event_date": "2026-10-16"
+    },
+    {
+      "molecule_id": "mol_ecc367b683a2341d",
+      "name": "AHB-137",
+      "area": "infectious",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 9,
+      "last_event_date": "2026-11-20"
+    },
+    {
+      "molecule_id": "mol_edbe06dda2263b16",
+      "name": "Luspatercept",
+      "area": "hematology",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 9,
+      "last_event_date": "2026-11-27"
+    },
+    {
+      "molecule_id": "mol_dbff553ff2c4b397",
+      "name": "Linvoseltamab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2/3",
+      "n_events": 9,
+      "last_event_date": "2026-11-25"
+    },
+    {
+      "molecule_id": "mol_72ffa41f23c7807c",
+      "name": "Olutasidenib",
       "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2",
       "n_events": 9,
-      "last_event_date": "2026-11-13"
+      "last_event_date": "2026-11-25"
     },
     {
-      "molecule_id": "mol_a04d4a45ca0394d0",
-      "name": "Zongertinib",
-      "area": "other",
+      "molecule_id": "mol_7149089ef68d9eba",
+      "name": "Revumenib",
+      "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2",
       "n_events": 9,
-      "last_event_date": "2026-11-27"
+      "last_event_date": "2026-11-12"
+    },
+    {
+      "molecule_id": "mol_ac11220090851199",
+      "name": "Golcadomide",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-05"
     },
     {
       "molecule_id": "mol_6e49f2b49e93d317",
       "name": "Lidocaine",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 8,
       "last_event_date": "2026-11-16"
     },
     {
-      "molecule_id": "mol_802c5bb7cd5c0817",
-      "name": "Everolimus",
+      "molecule_id": "mol_2c171692eaf6e28c",
+      "name": "Anakinra",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
       "n_events": 8,
       "last_event_date": "2026-11-18"
     },
     {
-      "molecule_id": "mol_b9501ced11c0cc50",
-      "name": "VC005",
-      "area": "dermatology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 8,
-      "last_event_date": "2026-10-20"
-    },
-    {
-      "molecule_id": "mol_360ac2f93d8eb31a",
-      "name": "Fluorouracil",
+      "molecule_id": "mol_4131a3ab0260af47",
+      "name": "Ziftomenib",
       "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2",
       "n_events": 8,
-      "last_event_date": "2026-11-24"
+      "last_event_date": "2026-11-25"
+    },
+    {
+      "molecule_id": "mol_e240cee684348d64",
+      "name": "ketamine hydrochloride",
+      "area": "psychiatry",
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 8,
+      "last_event_date": "2026-11-18"
+    },
+    {
+      "molecule_id": "mol_802c5bb7cd5c0817",
+      "name": "Everolimus",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-18"
+    },
+    {
+      "molecule_id": "mol_ca3554aa3bc0e8c7",
+      "name": "CX11",
+      "area": "endocrinology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-10"
+    },
+    {
+      "molecule_id": "mol_5b95aadf59e75650",
+      "name": "Osimertinib",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-12"
+    },
+    {
+      "molecule_id": "mol_8afd869e1d61eba6",
+      "name": "LBL-024",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-10-21"
+    },
+    {
+      "molecule_id": "mol_03571bbd99cd79dd",
+      "name": "Olomorasib",
+      "area": "other",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-25"
+    },
+    {
+      "molecule_id": "mol_4f7ebc6d3445d55d",
+      "name": "MET097",
+      "area": "endocrinology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-06"
+    },
+    {
+      "molecule_id": "mol_0c0254e2fa560543",
+      "name": "Mirdametinib",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2",
+      "n_events": 8,
+      "last_event_date": "2026-11-13"
     }
   ],
   "changes": [
     {
-      "molecule_id": "mol_d65de6eaa0dcf303",
-      "name": "Psilocybin-assisted Psychotherapy",
-      "area": "other",
-      "modality": "small_molecule",
+      "molecule_id": "mol_8bfed83ec86a38b3",
+      "name": "Psilocybin",
+      "area": "psychiatry",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 109,
+      "n_events": 90,
       "last_event_date": "2026-11-27",
       "changes": {
-        "new_trials": 101,
-        "negative_status": "SUSPENDED",
+        "new_trials": 85,
+        "negative_status": "WITHDRAWN",
         "new_countries": [
           "Israel",
           "Pakistan",
@@ -491,30 +491,6 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 98,
-      "last_event_date": "2026-11-27",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 85,
-        "negative_status": "SUSPENDED",
-        "new_countries": [
-          "Brazil",
-          "France",
-          "Italy",
-          "Spain"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_368292d984c3aa4a",
-      "name": "Adebrelimab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
       "n_events": 88,
       "last_event_date": "2026-11-27",
       "changes": {
@@ -522,106 +498,64 @@
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 67,
+        "new_trials": 75,
+        "negative_status": "TERMINATED",
         "new_countries": [
-          "Austria",
-          "Belgium",
           "France",
-          "Germany",
-          "Iran"
+          "Italy",
+          "Netherlands",
+          "Spain",
+          "United Kingdom"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_25a88c96b6c8f5c4",
-      "name": "Iparomlimab/Tuvonralimab",
+      "molecule_id": "mol_9f137877851be5dd",
+      "name": "Cyclophosphamide",
       "area": "oncology",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 78,
-      "last_event_date": "2026-11-20",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 68,
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_f344c5e65cd6aacb",
-      "name": "AK112",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 68,
+      "n_events": 59,
       "last_event_date": "2026-11-25",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 52,
+        "new_trials": 54,
+        "negative_status": "TERMINATED",
         "new_countries": [
-          "Austria",
-          "France",
-          "Germany",
-          "Greece",
-          "Italy",
-          "Singapore",
+          "India",
+          "Nigeria",
+          "Syria",
+          "Taiwan",
           "United States"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_918a36c07d8523b7",
-      "name": "Fludarabine",
+      "molecule_id": "mol_93c20661bd380cd3",
+      "name": "Ivonescimab",
       "area": "oncology",
-      "modality": "cell_therapy",
-      "max_phase": "2",
-      "n_events": 60,
-      "last_event_date": "2026-11-27",
-      "changes": {
-        "phase_up": {
-          "from": "1/2",
-          "to": "2"
-        },
-        "new_trials": 58,
-        "negative_status": "SUSPENDED",
-        "new_countries": [
-          "Canada",
-          "China",
-          "New Zealand",
-          "Taiwan"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_4f85ac45df350b35",
-      "name": "Cemiplimab",
-      "area": "oncology",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2/3",
-      "n_events": 54,
-      "last_event_date": "2026-11-27",
+      "n_events": 58,
+      "last_event_date": "2026-11-25",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 51,
-        "negative_status": "WITHDRAWN",
+        "new_trials": 45,
         "new_countries": [
-          "Australia",
-          "Brazil",
+          "Austria",
           "France",
           "Germany",
+          "Greece",
           "Italy",
-          "Spain",
+          "Netherlands",
           "United States"
         ],
         "changed": true
@@ -631,16 +565,16 @@
       "molecule_id": "mol_12d9e050518f49a1",
       "name": "TORIPALIMAB",
       "area": "oncology",
-      "modality": "biologic",
+      "modality": "uncertain",
       "max_phase": "2/3",
-      "n_events": 49,
+      "n_events": 47,
       "last_event_date": "2026-11-25",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 41,
+        "new_trials": 39,
         "new_countries": [
           "United States"
         ],
@@ -653,16 +587,16 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 48,
+      "n_events": 46,
       "last_event_date": "2026-11-19",
       "changes": {
-        "new_trials": 39,
+        "new_trials": 37,
         "negative_status": "WITHDRAWN",
         "new_countries": [
           "Canada",
           "Germany",
+          "Israel",
           "Italy",
-          "Japan",
           "Nigeria",
           "Taiwan",
           "United States"
@@ -671,49 +605,41 @@
       }
     },
     {
-      "molecule_id": "mol_9eaf4808b95355a9",
-      "name": "Tirzepatide",
-      "area": "endocrinology",
+      "molecule_id": "mol_368292d984c3aa4a",
+      "name": "Adebrelimab",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 45,
+      "last_event_date": "2026-11-12",
+      "changes": {
+        "new_trials": 31,
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_4f85ac45df350b35",
+      "name": "cemiplimab",
+      "area": "oncology",
       "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 47,
+      "n_events": 43,
       "last_event_date": "2026-11-27",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 46,
-        "new_countries": [
-          "Australia",
-          "Canada",
-          "China",
-          "Singapore",
-          "Slovenia",
-          "Spain",
-          "Switzerland"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_677143034f7ecdcb",
-      "name": "Semaglutide",
-      "area": "endocrinology",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 39,
-      "last_event_date": "2026-11-27",
-      "changes": {
-        "new_trials": 37,
+        "new_trials": 40,
         "negative_status": "WITHDRAWN",
         "new_countries": [
-          "Austria",
-          "Canada",
-          "China",
-          "Denmark",
-          "Egypt",
-          "South Korea"
+          "Brazil",
+          "France",
+          "Germany",
+          "Italy",
+          "Spain",
+          "Switzerland",
+          "United States"
         ],
         "changed": true
       }
@@ -724,18 +650,31 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 39,
+      "n_events": 37,
       "last_event_date": "2026-11-25",
       "changes": {
-        "new_trials": 36,
-        "negative_status": "SUSPENDED",
+        "new_trials": 34,
+        "negative_status": "WITHDRAWN",
         "new_countries": [
-          "Australia",
           "Brazil",
+          "Chile",
           "China",
           "France",
           "Taiwan"
         ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_661d8a54a0cb8e46",
+      "name": "Iparomlimab and Tuvonralimab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2",
+      "n_events": 35,
+      "last_event_date": "2026-11-20",
+      "changes": {
+        "new_trials": 33,
         "changed": true
       }
     },
@@ -757,50 +696,49 @@
       }
     },
     {
-      "molecule_id": "mol_7716f5364029fe5a",
-      "name": "Zanzalintinib",
-      "area": "oncology",
-      "modality": "small_molecule",
+      "molecule_id": "mol_677143034f7ecdcb",
+      "name": "Semaglutide",
+      "area": "endocrinology",
+      "modality": "biologic",
       "max_phase": "2/3",
-      "n_events": 32,
+      "n_events": 34,
       "last_event_date": "2026-11-27",
       "changes": {
         "phase_up": {
-          "from": "1",
+          "from": "1/2",
           "to": "2/3"
         },
-        "new_trials": 31,
-        "negative_status": "SUSPENDED",
+        "new_trials": 33,
+        "negative_status": "WITHDRAWN",
         "new_countries": [
-          "Australia",
           "Austria",
-          "Belgium",
-          "Brazil",
-          "France",
-          "Spain",
-          "United Kingdom"
+          "Canada",
+          "China",
+          "Denmark",
+          "Egypt",
+          "Saudi Arabia"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_834f993005671bfd",
-      "name": "Ruxolitinib",
-      "area": "oncology",
+      "molecule_id": "mol_c83325ea1704e2a5",
+      "name": "Metformin",
+      "area": "other",
       "modality": "small_molecule",
-      "max_phase": "2",
+      "max_phase": "2/3",
       "n_events": 32,
-      "last_event_date": "2026-11-18",
+      "last_event_date": "2026-11-23",
       "changes": {
-        "new_trials": 29,
-        "negative_status": "TERMINATED",
+        "new_trials": 25,
+        "negative_status": "WITHDRAWN",
         "new_countries": [
-          "Austria",
-          "Belgium",
+          "Brazil",
           "China",
-          "France",
-          "Germany",
-          "Switzerland"
+          "Egypt",
+          "Hong Kong",
+          "Netherlands",
+          "United States"
         ],
         "changed": true
       }
@@ -809,7 +747,7 @@
       "molecule_id": "mol_4f9f65a775d69624",
       "name": "Venetoclax",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2/3",
       "n_events": 32,
       "last_event_date": "2026-11-19",
@@ -831,113 +769,74 @@
       }
     },
     {
-      "molecule_id": "mol_81e088d07af74a8a",
-      "name": "Dexamethasone",
+      "molecule_id": "mol_834f993005671bfd",
+      "name": "Ruxolitinib",
       "area": "oncology",
-      "modality": "oligonucleotide",
-      "max_phase": "2/3",
-      "n_events": 30,
-      "last_event_date": "2026-11-25",
-      "changes": {
-        "new_trials": 26,
-        "negative_status": "WITHDRAWN",
-        "new_countries": [
-          "Denmark",
-          "Pakistan",
-          "Spain",
-          "Thailand",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_22a52487ad9fce60",
-      "name": "Dapagliflozin",
-      "area": "cardiology",
       "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 30,
-      "last_event_date": "2026-11-23",
+      "max_phase": "2",
+      "n_events": 32,
+      "last_event_date": "2026-11-18",
       "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 23,
+        "new_trials": 29,
+        "negative_status": "TERMINATED",
         "new_countries": [
-          "Iraq",
-          "Taiwan",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_86b49243738d3e6a",
-      "name": "Dexmedetomidine",
-      "area": "other",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 30,
-      "last_event_date": "2026-11-16",
-      "changes": {
-        "new_trials": 22,
-        "negative_status": "WITHDRAWN",
-        "new_countries": [
+          "Austria",
+          "Belgium",
           "China",
+          "Denmark",
           "France",
-          "Iraq",
-          "Pakistan",
-          "Saudi Arabia",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_c92c3fe1e86a9a08",
-      "name": "Ketamine",
-      "area": "psychiatry",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 29,
-      "last_event_date": "2026-11-24",
-      "changes": {
-        "new_trials": 25,
-        "negative_status": "WITHDRAWN",
-        "new_countries": [
-          "Argentina",
-          "Australia",
-          "Canada",
-          "Oman",
+          "Germany",
           "Switzerland"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_99527e432d52c2b3",
-      "name": "Durvalumab",
+      "molecule_id": "mol_918a36c07d8523b7",
+      "name": "Fludarabine",
       "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 29,
-      "last_event_date": "2026-11-24",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 31,
+      "last_event_date": "2026-11-27",
       "changes": {
         "phase_up": {
-          "from": "2",
+          "from": "1/2",
+          "to": "2"
+        },
+        "new_trials": 29,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "Canada",
+          "China",
+          "New Zealand"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_7716f5364029fe5a",
+      "name": "Zanzalintinib",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 31,
+      "last_event_date": "2026-11-27",
+      "changes": {
+        "phase_up": {
+          "from": "1",
           "to": "2/3"
         },
-        "new_trials": 24,
+        "new_trials": 30,
         "negative_status": "SUSPENDED",
         "new_countries": [
           "Australia",
-          "Canada",
+          "Austria",
+          "Belgium",
           "France",
-          "Italy",
+          "Portugal",
           "Spain",
-          "United States"
+          "United Kingdom"
         ],
         "changed": true
       }
@@ -962,21 +861,87 @@
       }
     },
     {
+      "molecule_id": "mol_22a52487ad9fce60",
+      "name": "Dapagliflozin",
+      "area": "cardiology",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 29,
+      "last_event_date": "2026-11-23",
+      "changes": {
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 22,
+        "new_countries": [
+          "Denmark",
+          "Finland",
+          "Taiwan",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_ca4ec58c97943d2c",
+      "name": "Cisplatin",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 28,
+      "last_event_date": "2026-11-06",
+      "changes": {
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 24,
+        "negative_status": "SUSPENDED",
+        "new_countries": [
+          "Taiwan",
+          "Uganda"
+        ],
+        "changed": true
+      }
+    },
+    {
       "molecule_id": "mol_ed9e737c75d91633",
       "name": "Empagliflozin",
       "area": "cardiology",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 28,
+      "n_events": 27,
       "last_event_date": "2026-11-23",
       "changes": {
-        "new_trials": 27,
+        "new_trials": 26,
         "new_countries": [
           "Denmark",
           "Egypt",
+          "Germany",
           "Hong Kong",
-          "Pakistan",
           "Switzerland",
+          "Thailand",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_81e088d07af74a8a",
+      "name": "Dexamethasone",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 27,
+      "last_event_date": "2026-11-25",
+      "changes": {
+        "new_trials": 23,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "Canada",
+          "Pakistan",
+          "Spain",
           "Thailand",
           "United States"
         ],
@@ -987,95 +952,32 @@
       "molecule_id": "mol_e0fb13751760c828",
       "name": "SHR-A1811",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 27,
+      "n_events": 26,
       "last_event_date": "2026-10-02",
       "changes": {
-        "new_trials": 21,
+        "new_trials": 20,
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_3aada7e3c3609a8a",
-      "name": "Serplulimab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 27,
-      "last_event_date": "2026-11-20",
-      "changes": {
-        "new_trials": 24,
-        "new_countries": [
-          "Japan",
-          "South Korea"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_8898cfb27a9e37d3",
-      "name": "Cannabidiol",
+      "molecule_id": "mol_86b49243738d3e6a",
+      "name": "Dexmedetomidine",
       "area": "other",
       "modality": "small_molecule",
       "max_phase": "2/3",
-      "n_events": 25,
-      "last_event_date": "2026-11-12",
+      "n_events": 26,
+      "last_event_date": "2026-11-16",
       "changes": {
-        "new_trials": 16,
-        "negative_status": "TERMINATED",
+        "new_trials": 18,
         "new_countries": [
           "Australia",
+          "China",
           "France",
-          "Germany"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_77c348d51eb3ec48",
-      "name": "Zanubrutinib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 24,
-      "last_event_date": "2026-11-23",
-      "changes": {
-        "new_trials": 19,
-        "new_countries": [
-          "Belgium",
-          "Canada",
-          "France",
-          "Israel",
-          "Italy",
-          "Spain",
+          "Pakistan",
+          "Saudi Arabia",
           "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_b289221dcaee21d6",
-      "name": "Disitamab Vedotin",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 24,
-      "last_event_date": "2026-11-05",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 17,
-        "new_countries": [
-          "Australia",
-          "Brazil",
-          "Canada",
-          "Germany",
-          "Italy",
-          "Japan",
-          "Puerto Rico"
         ],
         "changed": true
       }
@@ -1084,7 +986,7 @@
       "molecule_id": "mol_fd39a65ca7389e35",
       "name": "Sirolimus",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2/3",
       "n_events": 24,
       "last_event_date": "2026-11-06",
@@ -1113,24 +1015,73 @@
           "Puerto Rico",
           "Russia",
           "South Korea",
+          "Spain",
           "United States"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_cdfb7c0d0450953f",
-      "name": "Capecitabine",
+      "molecule_id": "mol_77c348d51eb3ec48",
+      "name": "Zanubrutinib",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
+      "n_events": 24,
+      "last_event_date": "2026-11-23",
+      "changes": {
+        "new_trials": 19,
+        "new_countries": [
+          "Belgium",
+          "Canada",
+          "Denmark",
+          "France",
+          "Netherlands",
+          "Spain",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_c92c3fe1e86a9a08",
+      "name": "Ketamine",
+      "area": "other",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 24,
+      "last_event_date": "2026-11-24",
+      "changes": {
+        "new_trials": 20,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "Australia",
+          "Canada",
+          "Switzerland"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_eda2aa6ec7f41879",
+      "name": "Bevacizumab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2/3",
       "n_events": 23,
       "last_event_date": "2026-11-27",
       "changes": {
-        "new_trials": 17,
-        "negative_status": "SUSPENDED",
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 19,
         "new_countries": [
-          "Canada"
+          "Austria",
+          "Belgium",
+          "France",
+          "Iran",
+          "New Zealand"
         ],
         "changed": true
       }
@@ -1146,37 +1097,48 @@
       "changes": {
         "new_trials": 20,
         "new_countries": [
-          "Australia",
           "Austria",
-          "Canada",
           "China",
+          "Czechia",
+          "Denmark",
+          "Finland",
           "Hong Kong",
           "Japan",
-          "Puerto Rico",
           "United States"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_aeeeed7a6f7c51ae",
-      "name": "Pirtobrutinib",
+      "molecule_id": "mol_3aada7e3c3609a8a",
+      "name": "Serplulimab",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "biologic",
       "max_phase": "2",
       "n_events": 22,
-      "last_event_date": "2026-11-24",
+      "last_event_date": "2026-11-13",
       "changes": {
-        "new_trials": 21,
+        "new_trials": 19,
         "new_countries": [
-          "China",
-          "Denmark",
-          "France",
-          "Italy",
-          "Poland",
-          "South Korea",
-          "Spain",
-          "United States"
+          "Japan",
+          "South Korea"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_cdfb7c0d0450953f",
+      "name": "Capecitabine",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 22,
+      "last_event_date": "2026-11-27",
+      "changes": {
+        "new_trials": 16,
+        "negative_status": "SUSPENDED",
+        "new_countries": [
+          "Canada"
         ],
         "changed": true
       }
@@ -1187,17 +1149,38 @@
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 22,
+      "n_events": 21,
       "last_event_date": "2026-11-25",
       "changes": {
-        "new_trials": 19,
+        "new_trials": 18,
         "negative_status": "WITHDRAWN",
         "new_countries": [
           "Australia",
           "Canada",
           "Italy",
+          "Lebanon",
           "Puerto Rico",
           "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_8898cfb27a9e37d3",
+      "name": "Cannabidiol",
+      "area": "other",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 21,
+      "last_event_date": "2026-11-03",
+      "changes": {
+        "new_trials": 13,
+        "negative_status": "TERMINATED",
+        "new_countries": [
+          "Australia",
+          "Denmark",
+          "France",
+          "Germany"
         ],
         "changed": true
       }
@@ -1206,16 +1189,16 @@
       "molecule_id": "mol_5f715006adc42d95",
       "name": "BL-B01D1",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2/3",
-      "n_events": 21,
+      "n_events": 20,
       "last_event_date": "2026-11-19",
       "changes": {
         "phase_up": {
           "from": "2",
           "to": "2/3"
         },
-        "new_trials": 20,
+        "new_trials": 19,
         "new_countries": [
           "Australia",
           "Canada",
@@ -1229,12 +1212,98 @@
       }
     },
     {
-      "molecule_id": "mol_b3e15370451bdbbd",
-      "name": "Cadonilimab",
+      "molecule_id": "mol_aeeeed7a6f7c51ae",
+      "name": "Pirtobrutinib",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2",
+      "n_events": 20,
+      "last_event_date": "2026-11-24",
+      "changes": {
+        "new_trials": 19,
+        "new_countries": [
+          "Australia",
+          "China",
+          "Denmark",
+          "France",
+          "Italy",
+          "Poland",
+          "South Korea",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_5dfddcd7a949998e",
+      "name": "Methotrexate",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2/3",
+      "n_events": 19,
+      "last_event_date": "2026-11-19",
+      "changes": {
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 18,
+        "negative_status": "TERMINATED",
+        "new_countries": [
+          "Bangladesh",
+          "Brazil",
+          "China",
+          "Egypt",
+          "France",
+          "South Korea",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_99527e432d52c2b3",
+      "name": "Durvalumab",
       "area": "oncology",
       "modality": "biologic",
       "max_phase": "2",
-      "n_events": 20,
+      "n_events": 19,
+      "last_event_date": "2026-11-24",
+      "changes": {
+        "new_trials": 15,
+        "negative_status": "TERMINATED",
+        "new_countries": [
+          "Australia",
+          "Canada",
+          "France",
+          "Hong Kong",
+          "Italy",
+          "Switzerland",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_f297b6f0b95c98e9",
+      "name": "Orelabrutinib",
+      "area": "oncology",
+      "modality": "small_molecule",
+      "max_phase": "2",
+      "n_events": 19,
+      "last_event_date": "2026-11-18",
+      "changes": {
+        "new_trials": 15,
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_48ce3d234bde3ec6",
+      "name": "AK104+lenvatinib",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 19,
       "last_event_date": "2026-11-12",
       "changes": {
         "new_trials": 10,
@@ -1246,70 +1315,40 @@
       }
     },
     {
-      "molecule_id": "mol_9f1e6ac43e8b77d2",
-      "name": "Retlirafusp Alfa",
+      "molecule_id": "mol_6e52de1c659397b5",
+      "name": "Sacituzumab Govitecan",
       "area": "oncology",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 20,
-      "last_event_date": "2026-11-27",
+      "n_events": 18,
+      "last_event_date": "2026-11-19",
       "changes": {
-        "new_trials": 19,
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_4ee2ce808793050e",
-      "name": "Trastuzumab deruxtecan",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 20,
-      "last_event_date": "2026-11-20",
-      "changes": {
-        "new_trials": 19,
-        "negative_status": "WITHDRAWN",
+        "new_trials": 17,
+        "negative_status": "TERMINATED",
         "new_countries": [
-          "Canada",
-          "France",
-          "Germany",
-          "Italy",
-          "South Korea",
+          "China",
+          "Singapore",
           "Spain",
+          "Taiwan",
           "United States"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_f2d2afff45e30d18",
-      "name": "Atezolizumab",
+      "molecule_id": "mol_c80aa787a2b820f1",
+      "name": "QL1706",
       "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 19,
-      "last_event_date": "2026-11-27",
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 18,
+      "last_event_date": "2026-11-04",
       "changes": {
-        "new_trials": 15,
-        "negative_status": "SUSPENDED",
-        "new_countries": [
-          "China",
-          "Puerto Rico",
-          "South Korea"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_f297b6f0b95c98e9",
-      "name": "orelabrutinib",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 19,
-      "last_event_date": "2026-11-18",
-      "changes": {
-        "new_trials": 15,
+        "phase_up": {
+          "from": "2",
+          "to": "2/3"
+        },
+        "new_trials": 13,
         "changed": true
       }
     },
@@ -1330,39 +1369,37 @@
       }
     },
     {
-      "molecule_id": "mol_6caaa23821b898b2",
-      "name": "Baricitinib",
-      "area": "dermatology",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 18,
+      "molecule_id": "mol_f2d2afff45e30d18",
+      "name": "Atezolizumab",
+      "area": "oncology",
+      "modality": "biologic",
+      "max_phase": "2",
+      "n_events": 17,
       "last_event_date": "2026-11-27",
       "changes": {
-        "new_trials": 14,
+        "new_trials": 13,
+        "negative_status": "TERMINATED",
         "new_countries": [
           "China",
-          "France",
-          "United States"
+          "Puerto Rico",
+          "South Korea"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_6e52de1c659397b5",
-      "name": "Sacituzumab Govitecan",
+      "molecule_id": "mol_1f3ab99e999a0835",
+      "name": "Immunotherapy",
       "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2",
-      "n_events": 18,
-      "last_event_date": "2026-11-19",
+      "modality": "uncertain",
+      "max_phase": "2/3",
+      "n_events": 17,
+      "last_event_date": "2026-11-24",
       "changes": {
-        "new_trials": 17,
-        "negative_status": "TERMINATED",
+        "new_trials": 12,
         "new_countries": [
-          "China",
-          "Singapore",
-          "Spain",
-          "Taiwan",
+          "Germany",
+          "Switzerland",
           "United States"
         ],
         "changed": true
@@ -1372,7 +1409,7 @@
       "molecule_id": "mol_74ac5be900ac6f5f",
       "name": "melatonin",
       "area": "other",
-      "modality": "small_molecule",
+      "modality": "uncertain",
       "max_phase": "2/3",
       "n_events": 17,
       "last_event_date": "2026-11-09",
@@ -1388,18 +1425,41 @@
       }
     },
     {
-      "molecule_id": "mol_1f3ab99e999a0835",
-      "name": "Immunotherapy",
-      "area": "oncology",
+      "molecule_id": "mol_6caaa23821b898b2",
+      "name": "Baricitinib",
+      "area": "dermatology",
       "modality": "small_molecule",
       "max_phase": "2/3",
       "n_events": 17,
       "last_event_date": "2026-11-24",
       "changes": {
-        "new_trials": 12,
+        "new_trials": 13,
         "new_countries": [
+          "China",
+          "France",
+          "United States"
+        ],
+        "changed": true
+      }
+    },
+    {
+      "molecule_id": "mol_4ee2ce808793050e",
+      "name": "Trastuzumab deruxtecan",
+      "area": "oncology",
+      "modality": "uncertain",
+      "max_phase": "2",
+      "n_events": 17,
+      "last_event_date": "2026-11-20",
+      "changes": {
+        "new_trials": 16,
+        "negative_status": "WITHDRAWN",
+        "new_countries": [
+          "Brazil",
+          "France",
           "Germany",
-          "Switzerland",
+          "Italy",
+          "South Korea",
+          "Spain",
           "United States"
         ],
         "changed": true
@@ -1417,99 +1477,34 @@
         "new_trials": 14,
         "new_countries": [
           "Australia",
-          "Canada",
+          "Belgium",
           "France",
           "Germany",
+          "Israel",
           "Italy",
-          "South Korea",
           "United States"
         ],
         "changed": true
       }
     },
     {
-      "molecule_id": "mol_16762739e4b890b9",
-      "name": "HLX07",
-      "area": "oncology",
-      "modality": "small_molecule",
-      "max_phase": "2/3",
-      "n_events": 16,
-      "last_event_date": "2026-11-20",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 15,
-        "new_countries": [
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_234e4901777f1e7b",
-      "name": "Mosunetuzumab",
-      "area": "oncology",
-      "modality": "biologic",
+      "molecule_id": "mol_589005e25beb4199",
+      "name": "Cannabis",
+      "area": "other",
+      "modality": "uncertain",
       "max_phase": "2",
-      "n_events": 16,
-      "last_event_date": "2026-11-17",
-      "changes": {
-        "new_trials": 13,
-        "new_countries": [
-          "Argentina",
-          "Brazil",
-          "Colombia",
-          "Italy",
-          "Mexico",
-          "South Africa",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_9482395f8036d356",
-      "name": "Nab paclitaxel",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2/3",
-      "n_events": 15,
-      "last_event_date": "2026-11-12",
-      "changes": {
-        "phase_up": {
-          "from": "2",
-          "to": "2/3"
-        },
-        "new_trials": 13,
-        "new_countries": [
-          "Canada",
-          "United States"
-        ],
-        "changed": true
-      }
-    },
-    {
-      "molecule_id": "mol_6781568aeac5c295",
-      "name": "Ipilimumab",
-      "area": "oncology",
-      "modality": "biologic",
-      "max_phase": "2",
-      "n_events": 15,
-      "last_event_date": "2026-10-19",
+      "n_events": 14,
+      "last_event_date": "2026-10-16",
       "changes": {
         "phase_up": {
           "from": "1",
           "to": "2"
         },
-        "new_trials": 14,
-        "negative_status": "WITHDRAWN",
+        "new_trials": 13,
+        "negative_status": "SUSPENDED",
         "new_countries": [
-          "China",
           "France",
-          "Germany",
-          "United Kingdom"
+          "United States"
         ],
         "changed": true
       }
@@ -1518,331 +1513,75 @@
   "disappeared": [],
   "new_events": [
     {
-      "event_id": "clinicaltrials_gov:NCT06281834:2026-11-27",
-      "registry_id": "NCT06281834",
-      "molecule": "Rifapentine",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06598800:2026-11-27",
-      "registry_id": "NCT06598800",
-      "molecule": "BG-T187",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07930585:2026-11-27",
-      "registry_id": "NCT07930585",
-      "molecule": "Pvs230D1-EPA/Matrix-M",
-      "phase": "1/2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07712562:2026-11-27",
-      "registry_id": "NCT07712562",
-      "molecule": "Dibotatug",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07355855:2026-11-27",
-      "registry_id": "NCT07355855",
-      "molecule": "ATRA+VAC",
+      "event_id": "clinicaltrials_gov:NCT06863961:2026-11-27",
+      "registry_id": "NCT06863961",
+      "molecule": "Afimkibart",
       "phase": "2",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07776782:2026-11-27",
+      "registry_id": "NCT07776782",
+      "molecule": "MT-201",
+      "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06979336:2026-11-27",
-      "registry_id": "NCT06979336",
-      "molecule": "RO7837195",
+      "event_id": "clinicaltrials_gov:NCT06859294:2026-11-27",
+      "registry_id": "NCT06859294",
+      "molecule": "LY3541860",
       "phase": "2",
-      "status": "RECRUITING",
+      "status": "TERMINATED",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07960745:2026-11-27",
-      "registry_id": "NCT07960745",
-      "molecule": "Fludarabine",
-      "phase": "1/2",
+      "event_id": "clinicaltrials_gov:NCT07961044:2026-11-27",
+      "registry_id": "NCT07961044",
+      "molecule": "Zanzalintinib",
+      "phase": "2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07962045:2026-11-27",
-      "registry_id": "NCT07962045",
-      "molecule": "enzomenib",
+      "event_id": "clinicaltrials_gov:NCT07963007:2026-11-27",
+      "registry_id": "NCT07963007",
+      "molecule": "SEP-204",
       "phase": "1",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07709637:2026-11-27",
-      "registry_id": "NCT07709637",
-      "molecule": "LB-DTK-COV19",
+      "event_id": "clinicaltrials_gov:NCT07536308:2026-11-27",
+      "registry_id": "NCT07536308",
+      "molecule": "OCU500",
       "phase": "1",
       "status": "ACTIVE_NOT_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07409181:2026-11-27",
-      "registry_id": "NCT07409181",
-      "molecule": "BI 3000202",
-      "phase": "2",
+      "event_id": "clinicaltrials_gov:NCT07204977:2026-11-27",
+      "registry_id": "NCT07204977",
+      "molecule": "Acamprosate calcium",
+      "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06807606:2026-11-27",
-      "registry_id": "NCT06807606",
-      "molecule": "Drugs Cyclophosphamide",
-      "phase": "2",
+      "event_id": "clinicaltrials_gov:NCT06938763:2026-11-27",
+      "registry_id": "NCT06938763",
+      "molecule": "J4",
+      "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07961408:2026-11-27",
-      "registry_id": "NCT07961408",
-      "molecule": "[18F]GEH200521",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07962604:2026-11-27",
-      "registry_id": "NCT07962604",
-      "molecule": "Lutikizumab",
+      "event_id": "clinicaltrials_gov:NCT06061809:2026-11-27",
+      "registry_id": "NCT06061809",
+      "molecule": "Bevacizumab",
       "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07550946:2026-11-27",
-      "registry_id": "NCT07550946",
-      "molecule": "VRN101099",
-      "phase": "1",
       "status": "ACTIVE_NOT_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06724042:2026-11-27",
-      "registry_id": "NCT06724042",
-      "molecule": "ISM5939",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07463196:2026-11-27",
-      "registry_id": "NCT07463196",
-      "molecule": "ACI-19764 at dose A1",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07753850:2026-11-27",
-      "registry_id": "NCT07753850",
-      "molecule": "SL-325",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07908524:2026-11-27",
-      "registry_id": "NCT07908524",
-      "molecule": "Sacituzumab Tirumotecan",
-      "phase": "1/2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07700420:2026-11-27",
-      "registry_id": "NCT07700420",
-      "molecule": "FLOT",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07682402:2026-11-27",
-      "registry_id": "NCT07682402",
-      "molecule": "Taurine",
-      "phase": "1/2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07963397:2026-11-27",
-      "registry_id": "NCT07963397",
-      "molecule": "Flavonoids",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07284459:2026-11-27",
-      "registry_id": "NCT07284459",
-      "molecule": "PIPE-791 Dose A",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07169630:2026-11-27",
-      "registry_id": "NCT07169630",
-      "molecule": "18F-PF974",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07861074:2026-11-27",
-      "registry_id": "NCT07861074",
-      "molecule": "Tulisokibart",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07960589:2026-11-27",
-      "registry_id": "NCT07960589",
-      "molecule": "Camizestrant",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07160725:2026-11-27",
-      "registry_id": "NCT07160725",
-      "molecule": "BMS-986517",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07961772:2026-11-27",
-      "registry_id": "NCT07961772",
-      "molecule": "HM2002",
-      "phase": "1",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07961317:2026-11-27",
-      "registry_id": "NCT07961317",
-      "molecule": "Retifanlimab",
-      "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07962513:2026-11-27",
-      "registry_id": "NCT07962513",
-      "molecule": "HRS9531",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06694454:2026-11-27",
-      "registry_id": "NCT06694454",
-      "molecule": "azacytidine",
-      "phase": "1/2",
-      "status": "SUSPENDED",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07747805:2026-11-27",
-      "registry_id": "NCT07747805",
-      "molecule": "Tirzepatide",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07963163:2026-11-27",
-      "registry_id": "NCT07963163",
-      "molecule": "[14C]HS-10370",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07174583:2026-11-27",
-      "registry_id": "NCT07174583",
-      "molecule": "IDE849",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07960953:2026-11-27",
-      "registry_id": "NCT07960953",
-      "molecule": "Dinutuximab Beta",
-      "phase": "1/2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07162038:2026-11-27",
-      "registry_id": "NCT07162038",
-      "molecule": "Fludarabine",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06630611:2026-11-27",
-      "registry_id": "NCT06630611",
-      "molecule": "NMA-LD regimen",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06637423:2026-11-27",
-      "registry_id": "NCT06637423",
-      "molecule": "Sacituzumab Tirumotecan",
-      "phase": "1/2",
-      "status": "COMPLETED",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07958028:2026-11-27",
-      "registry_id": "NCT07958028",
-      "molecule": "Semaglutide",
-      "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07960992:2026-11-27",
-      "registry_id": "NCT07960992",
-      "molecule": "MTS109",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07817121:2026-11-27",
-      "registry_id": "NCT07817121",
-      "molecule": "SZN-8141",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07715903:2026-11-27",
-      "registry_id": "NCT07715903",
-      "molecule": "Carfilzomib",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
@@ -1854,50 +1593,26 @@
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07173803:2026-11-27",
-      "registry_id": "NCT07173803",
-      "molecule": "AADvac1",
+      "event_id": "clinicaltrials_gov:NCT07296094:2026-11-27",
+      "registry_id": "NCT07296094",
+      "molecule": "Psilocybin",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07524530:2026-11-27",
-      "registry_id": "NCT07524530",
-      "molecule": "Busulfan",
-      "phase": "2",
+      "event_id": "clinicaltrials_gov:NCT06065670:2026-11-27",
+      "registry_id": "NCT06065670",
+      "molecule": "Clemastine Fumarate",
+      "phase": "1/2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07721467:2026-11-27",
-      "registry_id": "NCT07721467",
-      "molecule": "Psilocybin-assisted Psychotherapy",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07489209:2026-11-27",
-      "registry_id": "NCT07489209",
-      "molecule": "EDP167",
-      "phase": "2",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07566754:2026-11-27",
-      "registry_id": "NCT07566754",
-      "molecule": "Vaginal Microbiome Transplantation",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07187011:2026-11-27",
-      "registry_id": "NCT07187011",
-      "molecule": "PT150",
-      "phase": "2",
+      "event_id": "clinicaltrials_gov:NCT07447856:2026-11-27",
+      "registry_id": "NCT07447856",
+      "molecule": "Topical herbal plaster",
+      "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
@@ -1910,217 +1625,73 @@
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07902921:2026-11-27",
-      "registry_id": "NCT07902921",
-      "molecule": "STAR0602",
-      "phase": "1/2",
+      "event_id": "clinicaltrials_gov:NCT07947901:2026-11-27",
+      "registry_id": "NCT07947901",
+      "molecule": "Bupivacaine-HCl",
+      "phase": "2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06427941:2026-11-27",
-      "registry_id": "NCT06427941",
-      "molecule": "BGB-B2033",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07742527:2026-11-27",
-      "registry_id": "NCT07742527",
-      "molecule": "Belantamab SC",
-      "phase": "1",
+      "event_id": "clinicaltrials_gov:NCT07926321:2026-11-27",
+      "registry_id": "NCT07926321",
+      "molecule": "BI 3810477",
+      "phase": "2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07388550:2026-11-27",
-      "registry_id": "NCT07388550",
-      "molecule": "Keytruda",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07720167:2026-11-27",
-      "registry_id": "NCT07720167",
-      "molecule": "Cemiplimab",
+      "event_id": "clinicaltrials_gov:NCT06246357:2026-11-27",
+      "registry_id": "NCT06246357",
+      "molecule": "[68Ga]Ga-PentixaFor",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06783309:2026-11-27",
-      "registry_id": "NCT06783309",
-      "molecule": "CNP-103",
+      "event_id": "clinicaltrials_gov:NCT07712562:2026-11-27",
+      "registry_id": "NCT07712562",
+      "molecule": "Dibotatug",
       "phase": "1/2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07458113:2026-11-27",
-      "registry_id": "NCT07458113",
-      "molecule": "Sacituzumab Tirumotecan",
+      "event_id": "clinicaltrials_gov:NCT07601646:2026-11-27",
+      "registry_id": "NCT07601646",
+      "molecule": "ST-04",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07426822:2026-11-27",
-      "registry_id": "NCT07426822",
-      "molecule": "Capivasertib",
+      "event_id": "clinicaltrials_gov:NCT07649096:2026-11-27",
+      "registry_id": "NCT07649096",
+      "molecule": "FZ002",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06830629:2026-11-27",
+      "registry_id": "NCT06830629",
+      "molecule": "MZE829",
       "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT05719441:2026-11-27",
-      "registry_id": "NCT05719441",
-      "molecule": "VRC07-523LS",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07819136:2026-11-27",
-      "registry_id": "NCT07819136",
-      "molecule": "REC-7735",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07504588:2026-11-27",
-      "registry_id": "NCT07504588",
-      "molecule": "Adebrelimab",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07492134:2026-11-27",
-      "registry_id": "NCT07492134",
-      "molecule": "amoxicillin-clavulanate",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06303193:2026-11-27",
-      "registry_id": "NCT06303193",
-      "molecule": "Pacritinib",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07813039:2026-11-27",
-      "registry_id": "NCT07813039",
-      "molecule": "VX-581",
-      "phase": "1",
-      "status": "COMPLETED",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07703475:2026-11-27",
-      "registry_id": "NCT07703475",
-      "molecule": "RVX-sCPD9",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07765966:2026-11-27",
-      "registry_id": "NCT07765966",
-      "molecule": "RXIM002",
-      "phase": "1",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06801223:2026-11-27",
-      "registry_id": "NCT06801223",
-      "molecule": "Sulbactam -Durlobactam",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06480461:2026-11-27",
-      "registry_id": "NCT06480461",
-      "molecule": "VGN-R09b",
-      "phase": "1/2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07204977:2026-11-27",
-      "registry_id": "NCT07204977",
-      "molecule": "Acamprosate calcium",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06486051:2026-11-27",
-      "registry_id": "NCT06486051",
-      "molecule": "Fludarabine",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07583251:2026-11-27",
-      "registry_id": "NCT07583251",
-      "molecule": "Gamma- glutamylcysteine",
-      "phase": "1",
       "status": "ACTIVE_NOT_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07363694:2026-11-27",
-      "registry_id": "NCT07363694",
-      "molecule": "PF-07275315",
-      "phase": "2/3",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07776782:2026-11-27",
-      "registry_id": "NCT07776782",
-      "molecule": "MT-201",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07042295:2026-11-27",
-      "registry_id": "NCT07042295",
-      "molecule": "Cetuximab",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07496567:2026-11-27",
-      "registry_id": "NCT07496567",
-      "molecule": "Tiespectus",
-      "phase": "2/3",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07961070:2026-11-27",
-      "registry_id": "NCT07961070",
-      "molecule": "HB0043 Drug",
-      "phase": "1",
+      "event_id": "clinicaltrials_gov:NCT06937203:2026-11-27",
+      "registry_id": "NCT06937203",
+      "molecule": "ARO-ALK7",
+      "phase": "1/2",
       "status": "ACTIVE_NOT_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06317662:2026-11-27",
-      "registry_id": "NCT06317662",
-      "molecule": "Asparaginase Erwinia chrysanthemi",
+      "event_id": "clinicaltrials_gov:NCT07130903:2026-11-27",
+      "registry_id": "NCT07130903",
+      "molecule": "Fruquintinib",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
@@ -2134,9 +1705,401 @@
       "event_date": "2026-11-27"
     },
     {
+      "event_id": "clinicaltrials_gov:NCT07271186:2026-11-27",
+      "registry_id": "NCT07271186",
+      "molecule": "ALN-ANG3",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07819136:2026-11-27",
+      "registry_id": "NCT07819136",
+      "molecule": "REC-7735",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07962617:2026-11-27",
+      "registry_id": "NCT07962617",
+      "molecule": "Capecitabine",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07700420:2026-11-27",
+      "registry_id": "NCT07700420",
+      "molecule": "FLOT",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961213:2026-11-27",
+      "registry_id": "NCT07961213",
+      "molecule": "Minocycline hydrochloride microspheres",
+      "phase": "1/2",
+      "status": "ENROLLING_BY_INVITATION",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07703514:2026-11-27",
+      "registry_id": "NCT07703514",
+      "molecule": "cH15/3",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07209241:2026-11-27",
+      "registry_id": "NCT07209241",
+      "molecule": "CART-EGFR-IL13Ra2 T cells",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06762314:2026-11-27",
+      "registry_id": "NCT06762314",
+      "molecule": "Semaglutide",
+      "phase": "2",
+      "status": "COMPLETED",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06783309:2026-11-27",
+      "registry_id": "NCT06783309",
+      "molecule": "CNP-103",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT05719441:2026-11-27",
+      "registry_id": "NCT05719441",
+      "molecule": "VRC07-523LS",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07023354:2026-11-27",
+      "registry_id": "NCT07023354",
+      "molecule": "BI 1291583",
+      "phase": "1",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07960589:2026-11-27",
+      "registry_id": "NCT07960589",
+      "molecule": "Camizestrant",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961174:2026-11-27",
+      "registry_id": "NCT07961174",
+      "molecule": "Linezolid before surgery",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06672146:2026-11-27",
+      "registry_id": "NCT06672146",
+      "molecule": "Decitabine and Cedazuridine",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07862634:2026-11-27",
+      "registry_id": "NCT07862634",
+      "molecule": "AGMB-447",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07169318:2026-11-27",
+      "registry_id": "NCT07169318",
+      "molecule": "VNT-101",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07409181:2026-11-27",
+      "registry_id": "NCT07409181",
+      "molecule": "BI 3000202",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07768592:2026-11-27",
+      "registry_id": "NCT07768592",
+      "molecule": "E2511",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06980142:2026-11-27",
+      "registry_id": "NCT06980142",
+      "molecule": "CM512",
+      "phase": "2",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07887763:2026-11-27",
+      "registry_id": "NCT07887763",
+      "molecule": "BMS-986485",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06630611:2026-11-27",
+      "registry_id": "NCT06630611",
+      "molecule": "NMA-LD regimen",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06619587:2026-11-27",
+      "registry_id": "NCT06619587",
+      "molecule": "Phase I Arm A",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07463196:2026-11-27",
+      "registry_id": "NCT07463196",
+      "molecule": "ACI-19764 at dose A1",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07169617:2026-11-27",
+      "registry_id": "NCT07169617",
+      "molecule": "Montanide ISA 51 VG",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07566754:2026-11-27",
+      "registry_id": "NCT07566754",
+      "molecule": "Vaginal Microbiome Transplantation",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07958028:2026-11-27",
+      "registry_id": "NCT07958028",
+      "molecule": "Semaglutide",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
       "event_id": "clinicaltrials_gov:NCT06691165:2026-11-27",
       "registry_id": "NCT06691165",
       "molecule": "Low oxygen therapy",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06934044:2026-11-27",
+      "registry_id": "NCT06934044",
+      "molecule": "Cevostamab",
+      "phase": "1",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07963345:2026-11-27",
+      "registry_id": "NCT07963345",
+      "molecule": "Gecacitinib Hydrochloride",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06807606:2026-11-27",
+      "registry_id": "NCT06807606",
+      "molecule": "Drugs Cyclophosphamide",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07867288:2026-11-27",
+      "registry_id": "NCT07867288",
+      "molecule": "HTX-001",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961317:2026-11-27",
+      "registry_id": "NCT07961317",
+      "molecule": "Retifanlimab",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06637423:2026-11-27",
+      "registry_id": "NCT06637423",
+      "molecule": "Sacituzumab Tirumotecan",
+      "phase": "1/2",
+      "status": "COMPLETED",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06922591:2026-11-27",
+      "registry_id": "NCT06922591",
+      "molecule": "TNG462",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07962097:2026-11-27",
+      "registry_id": "NCT07962097",
+      "molecule": "YH25724",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961408:2026-11-27",
+      "registry_id": "NCT07961408",
+      "molecule": "[18F]GEH200521",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07953270:2026-11-27",
+      "registry_id": "NCT07953270",
+      "molecule": "KH658",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961447:2026-11-27",
+      "registry_id": "NCT07961447",
+      "molecule": "Nimotuzumab",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT04429308:2026-11-27",
+      "registry_id": "NCT04429308",
+      "molecule": "Chemical Peels",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07448038:2026-11-27",
+      "registry_id": "NCT07448038",
+      "molecule": "Selnoflast",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07960732:2026-11-27",
+      "registry_id": "NCT07960732",
+      "molecule": "Bortezomib",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07963397:2026-11-27",
+      "registry_id": "NCT07963397",
+      "molecule": "Flavonoids",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07750873:2026-11-27",
+      "registry_id": "NCT07750873",
+      "molecule": "CRD-4730",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07174583:2026-11-27",
+      "registry_id": "NCT07174583",
+      "molecule": "IDE849",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07747805:2026-11-27",
+      "registry_id": "NCT07747805",
+      "molecule": "Tirzepatide",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06598800:2026-11-27",
+      "registry_id": "NCT06598800",
+      "molecule": "BG-T187",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07456046:2026-11-27",
+      "registry_id": "NCT07456046",
+      "molecule": "D3S-003",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07861074:2026-11-27",
+      "registry_id": "NCT07861074",
+      "molecule": "Tulisokibart",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07603050:2026-11-27",
+      "registry_id": "NCT07603050",
+      "molecule": "VGN-R08b",
+      "phase": "1/2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07332858:2026-11-27",
+      "registry_id": "NCT07332858",
+      "molecule": "Intrapleural administration of TolueneSulfonamide",
       "phase": "1/2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
@@ -2150,204 +2113,236 @@
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07332858:2026-11-27",
-      "registry_id": "NCT07332858",
-      "molecule": "Intrapleural administration of TolueneSulfonamide",
-      "phase": "1/2",
+      "event_id": "clinicaltrials_gov:NCT07426822:2026-11-27",
+      "registry_id": "NCT07426822",
+      "molecule": "Capivasertib",
+      "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07963345:2026-11-27",
-      "registry_id": "NCT07963345",
-      "molecule": "Gecacitinib Hydrochloride",
-      "phase": "1/2",
+      "event_id": "clinicaltrials_gov:NCT06671054:2026-11-27",
+      "registry_id": "NCT06671054",
+      "molecule": "AP1189",
+      "phase": "2",
+      "status": "COMPLETED",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07800572:2026-11-27",
+      "registry_id": "NCT07800572",
+      "molecule": "Anisodine Hydrobromide",
+      "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07768592:2026-11-27",
-      "registry_id": "NCT07768592",
-      "molecule": "E2511",
+      "event_id": "clinicaltrials_gov:NCT07111078:2026-11-27",
+      "registry_id": "NCT07111078",
+      "molecule": "VRC-FLUMOS0122-00-VP",
       "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07574541:2026-11-27",
-      "registry_id": "NCT07574541",
-      "molecule": "TriAdeno vaccine",
+      "event_id": "clinicaltrials_gov:NCT06317662:2026-11-27",
+      "registry_id": "NCT06317662",
+      "molecule": "Asparaginase Erwinia chrysanthemi",
       "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06179303:2026-11-27",
-      "registry_id": "NCT06179303",
-      "molecule": "Abemaciclib",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06863961:2026-11-27",
-      "registry_id": "NCT06863961",
-      "molecule": "Afimkibart",
-      "phase": "2",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07265570:2026-11-27",
-      "registry_id": "NCT07265570",
-      "molecule": "ISM5411",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07962617:2026-11-27",
-      "registry_id": "NCT07962617",
-      "molecule": "Capecitabine",
-      "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07947901:2026-11-27",
-      "registry_id": "NCT07947901",
-      "molecule": "Bupivacaine-HCl",
-      "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06937203:2026-11-27",
-      "registry_id": "NCT06937203",
-      "molecule": "ARO-ALK7",
+      "event_id": "clinicaltrials_gov:NCT06480461:2026-11-27",
+      "registry_id": "NCT06480461",
+      "molecule": "VGN-R09b",
       "phase": "1/2",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT06672146:2026-11-27",
-      "registry_id": "NCT06672146",
-      "molecule": "Decitabine and Cedazuridine",
-      "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06948097:2026-11-27",
-      "registry_id": "NCT06948097",
-      "molecule": "Fostamatinib",
-      "phase": "1",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07941778:2026-11-27",
-      "registry_id": "NCT07941778",
-      "molecule": "Ivarmacitinib",
-      "phase": "2/3",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07694440:2026-11-27",
-      "registry_id": "NCT07694440",
-      "molecule": "MZE782",
-      "phase": "2",
-      "status": "RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07504601:2026-11-27",
-      "registry_id": "NCT07504601",
-      "molecule": "Hydroxynorketamine",
-      "phase": "2",
-      "status": "NOT_YET_RECRUITING",
-      "event_date": "2026-11-27"
-    },
-    {
-      "event_id": "clinicaltrials_gov:NCT07962097:2026-11-27",
-      "registry_id": "NCT07962097",
-      "molecule": "YH25724",
+      "event_id": "clinicaltrials_gov:NCT07962045:2026-11-27",
+      "registry_id": "NCT07962045",
+      "molecule": "enzomenib",
       "phase": "1",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07601646:2026-11-27",
-      "registry_id": "NCT07601646",
-      "molecule": "ST-04",
-      "phase": "2",
+      "event_id": "clinicaltrials_gov:NCT05963867:2026-11-27",
+      "registry_id": "NCT05963867",
+      "molecule": "BI 764532",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06392477:2026-11-27",
+      "registry_id": "NCT06392477",
+      "molecule": "SAR448501",
+      "phase": "1",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
       "event_id": "clinicaltrials_gov:NCT07954622:2026-11-27",
       "registry_id": "NCT07954622",
-      "molecule": "Rocbrutinib",
+      "molecule": "Arm A/B: HS-10561",
       "phase": "2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT06721949:2026-11-27",
-      "registry_id": "NCT06721949",
-      "molecule": "Taurine",
-      "phase": "2/3",
+      "event_id": "clinicaltrials_gov:NCT07753850:2026-11-27",
+      "registry_id": "NCT07753850",
+      "molecule": "SL-325",
+      "phase": "2",
       "status": "RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07926321:2026-11-27",
-      "registry_id": "NCT07926321",
-      "molecule": "BI 3810477",
+      "event_id": "clinicaltrials_gov:NCT07813039:2026-11-27",
+      "registry_id": "NCT07813039",
+      "molecule": "VX-581",
+      "phase": "1",
+      "status": "COMPLETED",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06979336:2026-11-27",
+      "registry_id": "NCT06979336",
+      "molecule": "RO7837195",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07817121:2026-11-27",
+      "registry_id": "NCT07817121",
+      "molecule": "SZN-8141",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961707:2026-11-27",
+      "registry_id": "NCT07961707",
+      "molecule": "Retlirafusp alfa",
       "phase": "2",
       "status": "NOT_YET_RECRUITING",
       "event_date": "2026-11-27"
     },
     {
-      "event_id": "clinicaltrials_gov:NCT07961148:2026-11-27",
-      "registry_id": "NCT07961148",
-      "molecule": "Kligman's formula",
-      "phase": "2/3",
+      "event_id": "clinicaltrials_gov:NCT07765966:2026-11-27",
+      "registry_id": "NCT07765966",
+      "molecule": "RXIM002",
+      "phase": "1",
       "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961070:2026-11-27",
+      "registry_id": "NCT07961070",
+      "molecule": "HB0043 Drug",
+      "phase": "1",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07962604:2026-11-27",
+      "registry_id": "NCT07962604",
+      "molecule": "Lutikizumab",
+      "phase": "2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07110532:2026-11-27",
+      "registry_id": "NCT07110532",
+      "molecule": "A/Arkansas/08/2020",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07833306:2026-11-27",
+      "registry_id": "NCT07833306",
+      "molecule": "ATTO-1310",
+      "phase": "2",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07829939:2026-11-27",
+      "registry_id": "NCT07829939",
+      "molecule": "Nicotine Pouches",
+      "phase": "1",
+      "status": "RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07682402:2026-11-27",
+      "registry_id": "NCT07682402",
+      "molecule": "Taurine",
+      "phase": "1/2",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT07961330:2026-11-27",
+      "registry_id": "NCT07961330",
+      "molecule": "AXN-2128",
+      "phase": "1",
+      "status": "NOT_YET_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06580054:2026-11-27",
+      "registry_id": "NCT06580054",
+      "molecule": "Pembrolizumab",
+      "phase": "2",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "event_date": "2026-11-27"
+    },
+    {
+      "event_id": "clinicaltrials_gov:NCT06801223:2026-11-27",
+      "registry_id": "NCT06801223",
+      "molecule": "Sulbactam -Durlobactam",
+      "phase": "1",
+      "status": "RECRUITING",
       "event_date": "2026-11-27"
     }
   ],
   "new_events_by_molecule": {
-    "mol_d65de6eaa0dcf303": 101,
-    "mol_38a8424d0ce3a1dc": 85,
-    "mol_25a88c96b6c8f5c4": 68,
-    "mol_368292d984c3aa4a": 67,
-    "mol_918a36c07d8523b7": 58,
-    "mol_f344c5e65cd6aacb": 52,
-    "mol_4f85ac45df350b35": 51,
-    "mol_727f87c5b5e35f21": 46,
+    "mol_8bfed83ec86a38b3": 85,
+    "mol_38a8424d0ce3a1dc": 75,
+    "mol_9f137877851be5dd": 54,
     "mol_9eaf4808b95355a9": 46,
-    "mol_12d9e050518f49a1": 41,
-    "mol_1fb1fa53d775a699": 39,
-    "mol_677143034f7ecdcb": 37,
-    "mol_88e46ba3e5aa650f": 36,
-    "mol_7716f5364029fe5a": 31,
-    "mol_e42af9f6e2a8c18a": 31,
+    "mol_93c20661bd380cd3": 45,
+    "mol_4f85ac45df350b35": 40,
+    "mol_12d9e050518f49a1": 39,
+    "mol_727f87c5b5e35f21": 39,
+    "mol_1fb1fa53d775a699": 37,
+    "mol_88e46ba3e5aa650f": 34,
+    "mol_677143034f7ecdcb": 33,
+    "mol_661d8a54a0cb8e46": 33,
+    "mol_368292d984c3aa4a": 31,
+    "mol_7716f5364029fe5a": 30,
+    "mol_918a36c07d8523b7": 29,
     "mol_834f993005671bfd": 29,
     "mol_4f9f65a775d69624": 28,
-    "mol_41e29db7c76a3ce6": 28,
-    "mol_5c462d23eed7ffb0": 27,
-    "mol_ed9e737c75d91633": 27,
-    "mol_81e088d07af74a8a": 26,
     "mol_79a31b9374d13e53": 26,
-    "mol_c92c3fe1e86a9a08": 25,
+    "mol_ed9e737c75d91633": 26,
+    "mol_c83325ea1704e2a5": 25,
     "mol_fc625c37149fecaa": 25,
-    "mol_99527e432d52c2b3": 24,
-    "mol_3aada7e3c3609a8a": 24,
-    "mol_22a52487ad9fce60": 23,
-    "mol_86b49243738d3e6a": 22,
+    "mol_ca4ec58c97943d2c": 24,
+    "mol_41e29db7c76a3ce6": 24,
+    "mol_81e088d07af74a8a": 23,
     "mol_b3863dbfefd8b683": 22,
-    "mol_e0fb13751760c828": 21
+    "mol_22a52487ad9fce60": 22,
+    "mol_e42af9f6e2a8c18a": 21,
+    "mol_e0fb13751760c828": 20,
+    "mol_c92c3fe1e86a9a08": 20,
+    "mol_a8aae313e3d42388": 20
   }
 }

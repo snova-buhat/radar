@@ -94,6 +94,14 @@ class EconomicProfileTests(unittest.TestCase):
                 candidate_regimen=regimen, comparator_regimen=regimen,
                 candidate_effect=1, comparator_effect=1, effect_unit="nonsense")
 
+    def test_pre_filtered_cohort_cannot_receive_eligibility_fraction_again(self):
+        regimen = {"name":"A", "dose_per_cycle_mg":100, "pack_strength_mg":100,
+                   "cycle_length_days":28, "contract_price_rub":10000, "survival_curve":[1.0]}
+        with self.assertRaises(ValueError):
+            summarize_economic_profile(annual_cohort_size=100, candidate_revenue_by_year_rub=[],
+                candidate_regimen=regimen, comparator_regimen=regimen, candidate_effect=1,
+                comparator_effect=1, cohort_basis="already_eligible_population", eligible_share=.5)
+
     def test_routes_are_calculated_only_with_explicit_profiles(self):
         result = summarize_economic_profile(
             annual_cohort_size=100,

@@ -212,6 +212,8 @@ def classify_modality(intervention_type: str, names: list[str], title: str = "")
 
 def normalize_phase(phases: Iterable[str] | None) -> str:
     items = [str(p).upper() for p in (phases or [])]
+    if len(items)==1 and items[0] in {'1','2','3','4','1/2','2/3','E1'}:
+        return items[0].lower()
     if not items:
         return "n/a"
     if "EARLY_PHASE1" in items:

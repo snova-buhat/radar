@@ -3,7 +3,7 @@
 Склейка идёт по трём каналам, каждый фиксируется в журнале:
 1. точное совпадение нормализованного названия;
 2. общие синонимы и коды разработки из поля otherNames (PRN1008 -> rilzabrutinib);
-3. нечёткое совпадение внутри одного терапевтического направления (порог 0.93).
+3. нечёткое совпадение (>=0.95) — только очередь ручной проверки, без автоматической склейки.
 """
 
 from __future__ import annotations
@@ -207,7 +207,8 @@ def is_excluded(norm: str) -> bool:
 
 
 def is_drug_class(norm: str) -> bool:
-    return norm in DRUG_CLASSES
+    from .catalog_quality import CHEMICAL_NAMES
+    return norm in DRUG_CLASSES and norm not in CHEMICAL_NAMES
 
 
 def display_name(name: str) -> str:
@@ -263,14 +264,16 @@ class Resolution:
 class AliasRegistry:
     """Устойчивый во времени реестр соответствий «синоним -> молекула»."""
 
-    def __init__(self, path: Path = REGISTRY_PATH):
+    def __init__(self, path: Path = REGISTRY_PATH, load_existing: bool = True):
         self.path = path
         self.molecules: dict[str, dict] = {}
         self.by_alias: dict[str, str] = {}
         self.merge_log: list[dict] = []
+        self.review_pairs: list[dict] = []
+        self.conflicts: list[dict] = []
         self._index: dict[str, list[str]] = {}
         self._resolve_cache: dict[tuple[str, str], str] = {}
-        if path.exists():
+        if load_existing and path.exists():
             payload = json.loads(path.read_text(encoding="utf-8"))
             self.molecules = payload.get("molecules", {})
             self.merge_log = payload.get("merge_log", [])
@@ -323,7 +326,8 @@ class AliasRegistry:
             }
         )
 
-    def resolve(self, primary: str, aliases: Iterable[str], area: str) -> Resolution:
+    def resolve(self, primary: str, aliases: Iterable[str], area: str, allow_fuzzy: bool = True,
+                is_combination: bool = False) -> Resolution:
         """Резолвит молекулу.
 
         Склейка допустима только по точному имени или по коду разработки.
@@ -332,11 +336,14 @@ class AliasRegistry:
         """
         primary_disp = display_name(primary)
         primary_norm = normalize_name(primary)
+        if is_combination:
+            # A combination is a single asset; never register component codes as aliases.
+            primary_norm = 'combination:' + primary_norm
         other = [a for raw in aliases for a in split_aliases(str(raw))]
 
         code_aliases = {
             a for a in (normalize_name(x) for x in other) if a and is_code_like(a)
-        }
+        } if not is_combination else set()
         # Если сам препарат назван кодом, он тоже участвует в склейке.
         lookup_keys = {primary_norm} | code_aliases
         lookup_keys = {k for k in lookup_keys if k and not is_excluded(k)}
@@ -354,7 +361,7 @@ class AliasRegistry:
         cached_id = self._resolve_cache.get(cache_key)
         # Одинаковые названия встречаются в тысячах записей: кэш убирает повторный
         # перебор кандидатов и нечёткое сравнение.
-        if cached_id and cached_id in self.molecules:
+        if allow_fuzzy and cached_id and cached_id in self.molecules and all(cid==cached_id for cid,_ in candidates):
             self._register(cached_id, primary_disp, registered)
             self.molecules[cached_id].setdefault("area", area)
             return Resolution(
@@ -364,6 +371,14 @@ class AliasRegistry:
         if candidates:
             candidates.sort(key=lambda x: (x[1] != "exact", x[0]))
             mol_id, how = candidates[0]
+            if len({item[0] for item in candidates}) > 1:
+                self.conflicts.append({'primary':primary,'keys':sorted(lookup_keys),'candidate_ids':sorted({i[0] for i in candidates}),
+                                       'reason':'conflicting_exact_or_code_aliases','action':'manual_review'})
+                candidates=[]
+                mol_id='mol_'+stable_id('conflict:'+primary_norm)
+                # Preserve the original alias mapping; conflicts must not silently overwrite it.
+                self._register(mol_id,primary_disp,[])
+                return Resolution(mol_id,primary_disp,[], 'alias_conflict')
             merged_from = []
             for other_id, _ in candidates[1:]:
                 if other_id != mol_id:
@@ -376,13 +391,13 @@ class AliasRegistry:
                 mol_id, self.molecules[mol_id]["canonical"], sorted(registered), how, merged_from
             )
 
-        fuzzy_id = self._fuzzy_match(primary_disp, area)
+        fuzzy_id = self._fuzzy_match(primary_disp, area) if allow_fuzzy else None
         if fuzzy_id:
-            self._register(fuzzy_id, primary_disp, registered)
-            self._resolve_cache[cache_key] = fuzzy_id
-            return Resolution(
-                fuzzy_id, self.molecules[fuzzy_id]["canonical"], sorted(registered), "fuzzy"
-            )
+            other=self.molecules[fuzzy_id]['canonical']
+            pair={'primary':primary,'candidate_id':fuzzy_id,'candidate_name':other,
+                  'similarity':round(SequenceMatcher(None,normalize_name(primary),normalize_name(other)).ratio(),4),
+                  'rule':'fuzzy_name_only','decision':'pending','reason':'name similarity is not identity evidence'}
+            if pair not in self.review_pairs: self.review_pairs.append(pair)
 
         mol_id = "mol_" + stable_id(primary_norm)
         self._register(mol_id, primary_disp, registered)

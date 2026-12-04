@@ -1,6 +1,12 @@
 {% for row in rows %}<details class="candidate">
-  <summary><span class="candidate-name">{{ row.name }}</span><span class="candidate-meta">наука {{ row.science.score }} · экономика {{ row.economics.score if row.economics.score is not none else '—' }} · {{ (labels.get(row.quadrant) or (row.quadrant, ''))[0] }}</span><span class="tag">{{ row.decision.label }}</span></summary>
+  <summary><span class="candidate-name">{{ row.name }}</span><span class="candidate-meta">наука {{ row.science.score if row.science.score is not none else '—' }} · экономика {{ row.economics.score if row.economics.score is not none else '—' }} · {{ (labels.get(row.quadrant) or (row.quadrant, ''))[0] }}</span><span class="tag">{{ row.decision.label }}</span></summary>
   <div class="candidate-body">
+    <p>Статус: {{ row.decision.status or 'недостаточно данных' }} · Путь: {{ row.decision.path or 'Недостаточно данных для выбора пути' }} · Уверенность: {{ row.decision.confidence or 'низкая' }}</p>
+    <p class="subtle">{{ row.decision.confidence_reason }} · Обновлено {{ row.decision.updated_at or 'не указано' }}</p>
+    <p>За: {{ row.decision.pros|default([])|join('; ') or 'не установлены' }}. Против: {{ row.decision.cons|default([])|join('; ') or 'не установлены' }}</p>
+    <p>Критические пробелы: {{ row.decision.critical_gaps|default([])|join('; ') }}</p>
+    <p class="notice">{{ row.decision.warning or 'Эвристическая рекомендация для экспертного рассмотрения, не автоматическое решение компании' }}</p>
+    <details><summary>Компоненты и источники</summary>{% for key,component in (row.decision.components or {}).items() %}<p>{{ key }}: {{ component.value if component.value is not none else 'не рассчитан' }} · {{ component.rationale }}</p>{% endfor %}{% for source in row.decision.sources|default([]) %}<p><a href="{{ source.url }}">{{ source.source }} · {{ source.registry_id }}</a> · {{ source.retrieved_at }}</p>{% endfor %}</details>
     <p>{{ row.decision.rationale or 'Основание не сформировано.' }}</p>
     <p class="subtle">Основной риск: {{ row.decision.risk or 'не определён' }}</p>
     {% if row.decision.triggers %}<p class="subtle">Пересмотреть при: {{ row.decision.triggers|join('; ') }}</p>{% endif %}

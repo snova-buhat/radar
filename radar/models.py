@@ -33,6 +33,9 @@ class SourceStatus:
     fetched_at: Optional[str] = None
     note: str = ""
     url: str = ""
+    rejected_records: int = 0
+    coverage_type: str = "registry_records"
+    errors: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -92,7 +95,7 @@ class Molecule:
     last_event_date: Optional[str]
     statuses: dict[str, int]
     delta: dict[str, Any] = field(default_factory=dict)
-    score: float = 0.0
+    score: Optional[float] = None
     score_breakdown: dict[str, Any] = field(default_factory=dict)
     data_gaps: list[str] = field(default_factory=list)
     events: list[str] = field(default_factory=list)

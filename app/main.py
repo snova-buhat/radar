@@ -32,6 +32,9 @@ app = FastAPI(title="Радар перспективных лекарствен�
 
 STATIC = Path(__file__).parent / "static"
 TEMPLATES = Jinja2Templates(directory=Path(__file__).parent / "templates")
+from radar.presentation_ru import label as ru_label, text as ru_text
+TEMPLATES.env.filters['ru_label'] = ru_label
+TEMPLATES.env.filters['ru_text'] = ru_text
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -75,6 +78,7 @@ def feed() -> dict[str, Any]:
             "runtime_sec": report.get("runtime_sec"),
             "quality": report.get("quality"),
             "dedup": report.get("dedup"),
+            "catalog_quality": report.get('catalog_quality',{}),
             "limitations": report.get("limitations", []),
             "diff": diff.get("summary"),
         },
@@ -135,6 +139,16 @@ class MarketRequest(BaseModel):
 def market(req: MarketRequest) -> dict[str, Any]:
     cfg = load_config()
     return compute(req.model_dump(), cfg["market"]["scenario_multipliers"])
+
+
+@app.get("/api/market-comparison")
+def market_comparison_api() -> dict[str, Any]:
+    return _read("market_comparison.json", {"status": "missing", "rows": [], "source_inventory": []})
+
+
+@app.get("/market-comparison", response_class=HTMLResponse, include_in_schema=False)
+def market_comparison_page(request: Request) -> HTMLResponse:
+    return RedirectResponse('/catalog',status_code=307)
 
 
 @app.get("/api/meta")
@@ -411,7 +425,10 @@ def catalog_page(
     filters = {"q": q, "area": area, "phase": phase, "rpj": rpj}
     items = _catalog_items(q, area, phase, rpj)
     latest = payload["slices"][-1] if payload["slices"] else {}
-    coverage = latest.get("coverage", {}).get("by_area", {})
+    coverage = {}
+    for row in ondemand.catalog():
+        area_code=row.get('therapeutic_area')
+        coverage[area_code]=coverage.get(area_code,0)+row.get('n_events',0)
     return _page(
         request,
         "radar.html",
@@ -425,6 +442,7 @@ def catalog_page(
         phase_labels=labels["phases"],
         coverage=coverage,
         max_coverage=max(coverage.values(), default=1),
+        catalog_quality=payload.get('run',{}).get('catalog_quality',{}),
     )
 
 
@@ -662,7 +680,7 @@ def economy_fragment(
     market_data, assumptions = _market_for(dossier, price, share, launch_year)
     if not market_data.get("ok"):
         raise HTTPException(status_code=422, detail="Недостаточно данных для экономического расчёта")
-    return _page(request, "partials/economy_results.html", dossier=dossier, market=market_data, assumptions=assumptions)
+    return _page(request, "partials/economy_results.html", dossier=dossier, market=market_data, assumptions=assumptions, oob_update=True)
 
 
 QUADRANT_LABELS = {
@@ -683,28 +701,8 @@ def _economics_rows(payload: dict[str, Any], quadrant: str) -> list[dict[str, An
 
 
 def _economics_points(payload: dict[str, Any]) -> list[dict[str, Any]]:
-    """Круглый радар: угол — наука, радиус — экономика."""
-    cx, cy, radius = 160.0, 160.0, 132.0
-    points = []
-    for row in payload.get("rows", []):
-        science = (row.get("science") or {}).get("score")
-        econ = (row.get("economics") or {}).get("score")
-        if science is None or econ is None:
-            continue
-        angle = math.radians(-90 + 3.6 * float(science))
-        r = radius * float(econ) / 100
-        points.append(
-            {
-                "id": row.get("molecule_id"),
-                "name": row.get("name"),
-                "x": round(cx + r * math.cos(angle), 1),
-                "y": round(cy + r * math.sin(angle), 1),
-                "science": science,
-                "economics": econ,
-                "quadrant": row.get("quadrant"),
-            }
-        )
-    return points
+    from radar.visualization import radar_points
+    return radar_points(payload)
 
 
 @app.get("/prostate", response_class=HTMLResponse, include_in_schema=False)
@@ -734,11 +732,12 @@ def _decision_row(row: dict[str, Any]) -> dict[str, Any]:
     return {
         **row,
         "decision": {
+            **recommendation,
             "action": action,
             "label": DECISION_LABELS.get(action, action),
             "rationale": recommendation.get("rationale", ""),
             "risk": recommendation.get("main_risk", ""),
-            "conclusion": conclusion,
+            "conclusion": recommendation.get('rationale') or conclusion,
             "triggers": recommendation.get("revision_triggers", []),
             "maturity": "draft",
         },
@@ -828,7 +827,9 @@ def radar_axis_fragment(request: Request, quadrant: str = "") -> HTMLResponse:
 @app.get("/quality", response_class=HTMLResponse, include_in_schema=False)
 def quality_page(request: Request) -> HTMLResponse:
     audit = _read("quality_audit.json", {})
-    return _page(request, "quality.html", section="quality", audit=audit)
+    return _page(request, "quality.html", section="quality", audit=audit,
+                 dedup=_read('run_report.json',{}).get('dedup',{}), catalog_quality=_read('run_report.json',{}).get('catalog_quality',{}),
+                 recalculation=_read('recalculation_report.json',{}))
 
 
 @app.get("/economics", include_in_schema=False)

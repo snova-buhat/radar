@@ -1,5 +1,5 @@
 {
-  "mol_33c9a705a95582c7": {
+  "mol_e2a3a2fbfbcefb25": {
     "ok": true,
     "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
     "cohort_patients": 22500,
@@ -52,13 +52,13 @@
       "Выручка считается как «достижимая» при указанной цене и доле назначений."
     ]
   },
-  "mol_bc483ed50f103770": {
+  "mol_bd5bcd4bd548957b": {
     "ok": true,
     "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
-    "cohort_patients": 280000,
+    "cohort_patients": 62000,
     "assumptions": {
-      "population_patients": 3500000,
-      "eligible_fraction": 0.08,
+      "population_patients": 310000,
+      "eligible_fraction": 0.2,
       "access_rate": 0.6,
       "share": 0.2,
       "months": 6,
@@ -71,33 +71,33 @@
         "access_rate": 0.6,
         "share": 0.1,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 16800,
-        "packs": 100800,
-        "revenue_rub": 4032000000,
-        "revenue_mln_rub": 4032.0
+        "patients_treated": 3720,
+        "packs": 22320,
+        "revenue_rub": 892800000,
+        "revenue_mln_rub": 892.8
       },
       "base": {
         "access_rate": 0.6,
         "share": 0.2,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 33600,
-        "packs": 201600,
-        "revenue_rub": 8064000000,
-        "revenue_mln_rub": 8064.0
+        "patients_treated": 7440,
+        "packs": 44640,
+        "revenue_rub": 1785600000,
+        "revenue_mln_rub": 1785.6
       },
       "high": {
         "access_rate": 0.6,
         "share": 0.3,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 50400,
-        "packs": 302400,
-        "revenue_rub": 12096000000,
-        "revenue_mln_rub": 12096.0
+        "patients_treated": 11160,
+        "packs": 66960,
+        "revenue_rub": 2678400000,
+        "revenue_mln_rub": 2678.4
       }
     },
     "sensitivity": {
-      "revenue_per_1pp_share_rub": 403200000,
-      "packs_per_1pp_share": 10080
+      "revenue_per_1pp_share_rub": 89280000,
+      "packs_per_1pp_share": 2232
     },
     "notes": [
       "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
@@ -105,7 +105,60 @@
       "Выручка считается как «достижимая» при указанной цене и доле назначений."
     ]
   },
-  "mol_8dd6cdbad80a6b10": {
+  "mol_64310865d68657ea": {
+    "ok": true,
+    "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
+    "cohort_patients": 120000,
+    "assumptions": {
+      "population_patients": 800000,
+      "eligible_fraction": 0.15,
+      "access_rate": 0.6,
+      "share": 0.2,
+      "months": 6,
+      "packs_per_month": 1,
+      "price_per_pack_rub": 40000,
+      "launch_year": 2028
+    },
+    "scenarios": {
+      "low": {
+        "access_rate": 0.6,
+        "share": 0.1,
+        "price_per_pack_rub": 40000.0,
+        "patients_treated": 7200,
+        "packs": 43200,
+        "revenue_rub": 1728000000,
+        "revenue_mln_rub": 1728.0
+      },
+      "base": {
+        "access_rate": 0.6,
+        "share": 0.2,
+        "price_per_pack_rub": 40000.0,
+        "patients_treated": 14400,
+        "packs": 86400,
+        "revenue_rub": 3456000000,
+        "revenue_mln_rub": 3456.0
+      },
+      "high": {
+        "access_rate": 0.6,
+        "share": 0.3,
+        "price_per_pack_rub": 40000.0,
+        "patients_treated": 21600,
+        "packs": 129600,
+        "revenue_rub": 5184000000,
+        "revenue_mln_rub": 5184.0
+      }
+    },
+    "sensitivity": {
+      "revenue_per_1pp_share_rub": 172800000,
+      "packs_per_1pp_share": 4320
+    },
+    "notes": [
+      "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
+      "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
+      "Выручка считается как «достижимая» при указанной цене и доле назначений."
+    ]
+  },
+  "mol_e6c533534baf2af1": {
     "ok": true,
     "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
     "cohort_patients": 110000,
@@ -158,13 +211,13 @@
       "Выручка считается как «достижимая» при указанной цене и доле назначений."
     ]
   },
-  "mol_abc781a3b78cb843": {
+  "mol_fc8ec033b7d64c98": {
     "ok": true,
     "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
-    "cohort_patients": 66500,
+    "cohort_patients": 54400,
     "assumptions": {
-      "population_patients": 190000,
-      "eligible_fraction": 0.35,
+      "population_patients": 340000,
+      "eligible_fraction": 0.16,
       "access_rate": 0.6,
       "share": 0.2,
       "months": 6,
@@ -177,86 +230,33 @@
         "access_rate": 0.6,
         "share": 0.1,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 3990,
-        "packs": 23940,
-        "revenue_rub": 957600000,
-        "revenue_mln_rub": 957.6
+        "patients_treated": 3264,
+        "packs": 19584,
+        "revenue_rub": 783360000,
+        "revenue_mln_rub": 783.4
       },
       "base": {
         "access_rate": 0.6,
         "share": 0.2,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 7980,
-        "packs": 47880,
-        "revenue_rub": 1915200000,
-        "revenue_mln_rub": 1915.2
+        "patients_treated": 6528,
+        "packs": 39168,
+        "revenue_rub": 1566720000,
+        "revenue_mln_rub": 1566.7
       },
       "high": {
         "access_rate": 0.6,
         "share": 0.3,
         "price_per_pack_rub": 40000.0,
-        "patients_treated": 11970,
-        "packs": 71820,
-        "revenue_rub": 2872800000,
-        "revenue_mln_rub": 2872.8
+        "patients_treated": 9792,
+        "packs": 58752,
+        "revenue_rub": 2350080000,
+        "revenue_mln_rub": 2350.1
       }
     },
     "sensitivity": {
-      "revenue_per_1pp_share_rub": 95760000,
-      "packs_per_1pp_share": 2394
-    },
-    "notes": [
-      "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",
-      "Модель не учитывает скидки, госзакупки и график выхода на рынок по месяцам.",
-      "Выручка считается как «достижимая» при указанной цене и доле назначений."
-    ]
-  },
-  "mol_c01ccd308f62e4fe": {
-    "ok": true,
-    "formula": "patients = population × eligible_fraction; treated = patients × access_rate × share; packs = treated × months × packs_per_month; revenue = packs × price_per_pack",
-    "cohort_patients": 54000,
-    "assumptions": {
-      "population_patients": 180000,
-      "eligible_fraction": 0.3,
-      "access_rate": 0.6,
-      "share": 0.2,
-      "months": 6,
-      "packs_per_month": 1,
-      "price_per_pack_rub": 40000,
-      "launch_year": 2028
-    },
-    "scenarios": {
-      "low": {
-        "access_rate": 0.6,
-        "share": 0.1,
-        "price_per_pack_rub": 40000.0,
-        "patients_treated": 3240,
-        "packs": 19440,
-        "revenue_rub": 777600000,
-        "revenue_mln_rub": 777.6
-      },
-      "base": {
-        "access_rate": 0.6,
-        "share": 0.2,
-        "price_per_pack_rub": 40000.0,
-        "patients_treated": 6480,
-        "packs": 38880,
-        "revenue_rub": 1555200000,
-        "revenue_mln_rub": 1555.2
-      },
-      "high": {
-        "access_rate": 0.6,
-        "share": 0.3,
-        "price_per_pack_rub": 40000.0,
-        "patients_treated": 9720,
-        "packs": 58320,
-        "revenue_rub": 2332800000,
-        "revenue_mln_rub": 2332.8
-      }
-    },
-    "sensitivity": {
-      "revenue_per_1pp_share_rub": 77760000,
-      "packs_per_1pp_share": 1944
+      "revenue_per_1pp_share_rub": 78336000,
+      "packs_per_1pp_share": 1958
     },
     "notes": [
       "Значения по умолчанию — демонстрационные допущения, их нужно заменить выгрузкой.",

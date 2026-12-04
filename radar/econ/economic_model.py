@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Optional
 
-from .econ_engine import EfficacyParams, RegimenCostParams, calc_course_cost_per_patient, calc_cer_icer
+from .econ_engine import EfficacyParams, RegimenCostParams, calc_course_cost_per_patient, calc_cer_icer, calc_packs_per_cycle
 
 
 def _finite(name: str, value: float, *, minimum: Optional[float] = None, maximum: Optional[float] = None) -> float:
@@ -32,11 +32,13 @@ def calculate_economic_model(
     market_share: float,
     access_share: float,
     eligible_share: float,
+    cohort_basis: str = "unfiltered_indication_population",
     candidate_regimen: Dict[str, Any],
     comparator_regimen: Dict[str, Any],
     candidate_effect: float,
     comparator_effect: float,
     effect_unit: str = "QALY",
+    comparison_context: Optional[Dict[str, Any]] = None,
     horizon_years: float = 2.0,
     forecast_years: int = 5,
     uptake_years: int = 3,
@@ -54,6 +56,10 @@ def calculate_economic_model(
     market = _finite("market_share", market_share, minimum=0, maximum=1)
     access = _finite("access_share", access_share, minimum=0, maximum=1)
     eligible = _finite("eligible_share", eligible_share, minimum=0, maximum=1)
+    if cohort_basis not in {"unfiltered_indication_population", "already_eligible_population", "annual_new_starts_cohort"}:
+        raise ValueError("cohort_basis must state the population denominator")
+    if cohort_basis == "already_eligible_population" and eligible != 1:
+        raise ValueError("eligible_share must be 1 when cohort is already eligibility-filtered; avoid double filtering")
     horizon = _finite("horizon_years", horizon_years, minimum=0.000001)
     budget = _finite("budget_per_patient_year", budget_per_patient_year, minimum=0)
     if not isinstance(forecast_years, int) or isinstance(forecast_years, bool) or not isinstance(uptake_years, int) or isinstance(uptake_years, bool):
@@ -64,6 +70,11 @@ def calculate_economic_model(
         raise ValueError("forecast_years и uptake_years должны быть >= 1")
     if effect_unit not in {"QALY", "LY", "ORR"}:
         raise ValueError("effect_unit должен быть QALY, LY или ORR")
+    if effect_unit == "ORR":
+        raise ValueError("ORR не поддерживается как непрерывный эффект для CER/ICER; используйте отдельную оценку стоимости ответа")
+    context = comparison_context or {}
+    required_context = ("population", "comparator", "perspective", "horizon")
+    missing_context = [key for key in required_context if not context.get(key)]
 
     candidate = _regimen(candidate_regimen)
     comparator = _regimen(comparator_regimen)
@@ -74,17 +85,18 @@ def calculate_economic_model(
     cand_cost = calc_course_cost_per_patient(candidate, horizon)["total_rub"]
     comp_cost = calc_course_cost_per_patient(comparator, horizon)["total_rub"]
     cea = calc_cer_icer(cand_cost, cand_eff, comp_cost, comp_eff, gdp)
+    if missing_context:
+        cea = {"cer_new_rub": None, "cer_comp_rub": None, "delta_cost_rub": None,
+               "delta_effect": None, "icer_rub": None, "icer_note": "missing comparability context",
+               "status": "missing_comparability_context", "missing_context": missing_context,
+               "currency": "RUB", "effect_unit": effect_unit}
 
     scenarios: Dict[str, Any] = {}
     for name, penetration_factor in (("low", 0.75), ("base", 1.0), ("high", 1.25)):
         effective_share = min(1.0, market * penetration_factor)
         patients_year = cohort_n * eligible * access * effective_share
         cycles_per_patient = sum(candidate.survival_curve) if candidate.survival_curve else 0.0
-        packs_per_cycle = candidate.dose_per_cycle_mg / candidate.pack_strength_mg
-        if candidate.vial_sharing:
-            packs_per_cycle *= (1.0 + candidate.residual_wastage_pct)
-        else:
-            packs_per_cycle = math.ceil(packs_per_cycle)
+        packs_per_cycle = calc_packs_per_cycle(candidate)
         packs_per_patient = cycles_per_patient * packs_per_cycle
         packs_year = patients_year * packs_per_patient
         yearly_rows = []
@@ -117,13 +129,17 @@ def calculate_economic_model(
             "course_cost_candidate_per_patient_rub": round(cand_cost, 2),
             "course_cost_comparator_per_patient_rub": round(comp_cost, 2),
             "cer_icer": cea,
-            "ltv_company_gross_rub": round(cumulative_company_revenue, 2),
-            "ltv_payer_budget_rub": round(cumulative_payer_budget, 2),
+            "cumulative_company_revenue_rub": round(cumulative_company_revenue, 2),
+            "cumulative_payer_budget_rub": round(cumulative_payer_budget, 2),
+            "ltv_company_gross_rub": round(cumulative_company_revenue, 2),  # legacy alias; not lifetime value
+            "ltv_payer_budget_rub": round(cumulative_payer_budget, 2),  # legacy alias; not lifetime value
             "peak_annual_revenue_rub": round(peak, 2),
             "years": yearly_rows,
         }
     return {
         "model": "deterministic_economics_only",
+        "model_version": "3.1",
+        "cohort_basis": cohort_basis,
         "clinical_model_changed": False,
         "data_labels": {"observed": "источник и дата обязательны", "estimate": "явное допущение", "missing": "not_provided"},
         "scenarios": scenarios,
@@ -133,6 +149,9 @@ def calculate_economic_model(
             "company_revenue": "patients × packs_per_patient × candidate pack price; без маржи/НДС компании, если их не передали в net price",
             "payer_budget": "patients × course cost + optional budget_per_patient_year; поле добавляет дополнительную статью бюджета, не тариф ОМС/ВМП",
             "ltv": "сумма годовой выручки или бюджета за forecast_years без дисконтирования; для rNPV используйте valuation module",
-            "icer": "incremental cost / incremental effect из предоставленных эффектов; это не оценка клинических эффектов",
+            "icer": "incremental cost / incremental effect; numerical result is withheld until population, comparator, perspective and horizon are documented",
         },
+        "cea_interpretation": ("not_interpretable_missing_comparability_context" if missing_context else "scenario_only_external_validation_required"),
+        "cea_missing_context": missing_context,
+        "revenue_interpretation": "scenario_gross_value_not_observed_sales_or_demand",
     }

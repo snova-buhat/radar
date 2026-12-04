@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 
 from . import classify
+from .catalog_quality import classify_candidate
 from .config import CLEAN
 from .extract import extract_parameters
 from .models import Event, Molecule, utc_now
@@ -39,7 +40,8 @@ def _lead_intervention(interventions: list[dict[str, Any]]) -> dict[str, Any] | 
         norm = normalize_name(item.get("name", ""))
         if not norm or is_excluded(norm) or is_drug_class(norm):
             continue
-        if not is_plausible_molecule(item.get("name", "")):
+        candidate = classify_candidate(item)
+        if not is_plausible_molecule(item.get("name", "")) and not (candidate['is_combination'] and candidate['status']=='confirmed_rule_based'):
             continue
         if itype in LEAD_BLOCK:
             continue
@@ -71,15 +73,17 @@ def build_events(
                 row.get("conditions", []), row.get("title", ""), row.get("summary", "")
             )
             names = [i.get("name", "") for i in row.get("interventions", [])]
-            modality, modality_evidence = classify.classify_modality(
-                lead.get("type", ""), names, row.get("title", "")
-            )
+            classification = classify_candidate(lead)
+            modality = classification['modality']
+            modality_evidence = classification['evidence']
             resolution = registry.resolve(
-                lead["name"], lead.get("other_names", []) + [lead.get("name", "")], area
+                lead["name"], lead.get("other_names", []) + [lead.get("name", "")], area,
+                allow_fuzzy=True,
+                is_combination=classification['is_combination'],
             )
             registry.set_area(resolution.molecule_id, area)
 
-            key = (row["registry_id"], resolution.molecule_id)
+            key = (result.source, row["registry_id"], resolution.molecule_id)
             if key in seen:
                 continue
             seen.add(key)
@@ -96,6 +100,17 @@ def build_events(
             extraction["area_evidence"] = area_evidence
             extraction["modality_evidence"] = modality_evidence
             extraction["title"] = row.get("title", "")
+            extraction['candidate_classification'] = classification
+            extraction['lineage'] = {'original_name':lead['name'],'interventions':row.get('interventions',[]),
+                'registry_id':row['registry_id'],'source':result.source,'source_url':row.get('source_url',''),
+                'resolution_rule':resolution.matched_by,'resolution_key':normalize_name(lead['name']),
+                'identity_confidence':'derived_exact_or_code' if resolution.matched_by in {'exact','alias','cache'} else 'unreviewed_name'}
+            extraction['site_geography'] = {'countries':row.get('countries',[]),
+                'origin':('protocolSection.contactsLocationsModule.locations.country' if result.source=='clinicaltrials_gov'
+                          else 'manual_import_countries'),
+                'source':result.source,'source_url':row.get('source_url',''),
+                'sponsor_country':row.get('sponsor_country'),'export_country':row.get('export_country'),
+                'retrieved_at':result.fetched_at}
             extraction["comparators"] = [
                 display_name(n)
                 for n in names
@@ -128,7 +143,7 @@ def build_events(
                     posted_date=row.get("posted_date"),
                     retrieved_at=retrieved,
                     source_url=row.get("source_url", ""),
-                    provenance=result.status,
+                    provenance=("manual_export" if result.status in {"loaded", "invalid"} and result.coverage_type == "national_registry_manual_export" else result.status),
                     extraction=extraction,
                     raw_ref=f"data/raw/{slice_id}",
                 )
@@ -149,6 +164,8 @@ def aggregate_molecules(events: list[Event]) -> list[Molecule]:
         display = names.most_common(1)[0][0]
         area = Counter(e.therapeutic_area for e in group).most_common(1)[0][0]
         modality = Counter(e.modality for e in group).most_common(1)[0][0]
+        if len({e.modality for e in group})>1:
+            modality='uncertain'
         phase = max((e.phase for e in group), key=lambda p: PHASE_ORDER.get(p, 0))
         country_counts: Counter[str] = Counter()
         for e in group:

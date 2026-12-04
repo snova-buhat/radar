@@ -26,13 +26,17 @@
   "feed_size": 5,
   "dossier_size": 5,
   "scoring": {
+    "model_version": "2.1-catalog-provisional",
+    "minimum_weight_coverage": 0.6,
+    "top_k_sensitivity": 5,
     "weights": {
       "clinical_maturity": 0.25,
-      "evidence_quality": 0.15,
+      "evidence_quality": 0.25,
+      "medical_need": 0.15,
       "differentiation": 0.15,
-      "competition_gap": 0.15,
-      "ru_access_gap": 0.2,
-      "manufacturability": 0.1
+      "competition_window": 0.1,
+      "commercial_feasibility": 0.05,
+      "strategy_fit": 0.05
     },
     "phase_points": {
       "e1": 0.25,

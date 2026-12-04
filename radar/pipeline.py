@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from .models import Molecule, SliceMeta, utc_now
 from .normalize import AliasRegistry, is_code_like, normalize_name, write_merge_log
 from .russian import RussianData
 from .score import score_molecules
+from .market_comparison import build_market_comparison
 
 
 @dataclass
@@ -77,6 +79,20 @@ def build_slice(slice_id: str, cfg: dict[str, Any], registry: AliasRegistry, fet
         },
     )
     cov = coverage(events)
+    cov["source_coverage"] = {
+        r.source: {
+            "status": r.status,
+            "loaded_records": len(r.records),
+            "rejected_records": r.rejected_records,
+            "updated_at": r.fetched_at,
+            "reason": r.note,
+            "coverage_type": r.coverage_type,
+        }
+        for r in results
+    }
+    cov["international_site_counts_not_national_coverage"] = {
+        "JP": cov.get("with_jp_site", 0), "CN": cov.get("with_cn_site", 0),
+    }
     save_slice(slice_id, events, molecules, meta.to_dict() | {"coverage": cov})
     return SliceBundle(meta=meta, events=events, molecules=molecules, frame=frame, coverage=cov)
 
@@ -94,12 +110,15 @@ def run(
     dossier_size = dossier_size or cfg["dossier_size"]
     started = time.time()
 
-    registry = AliasRegistry()
+    # Versioned derived registry prevents historic fuzzy mappings contaminating the new run.
+    # Raw snapshots and legacy registry remain unchanged; exact IDs are deterministic.
+    from .config import DATA
+    registry = AliasRegistry(DATA / 'alias_registry_v2.json', load_existing=False)
     bundles: dict[str, SliceBundle] = {}
     for sid in slice_ids:
         bundles[sid] = build_slice(sid, cfg, registry, fetch=fetch)
 
-    write_merge_log(registry)
+    write_merge_log(registry, DATA / 'dedup_log_v2.json')
     registry.save()
 
     slice_a, slice_b = slice_ids[0], slice_ids[-1]
@@ -144,6 +163,49 @@ def run(
         (DOSSIERS / filename).write_text(render_markdown(dossier), encoding="utf-8")
 
     report = build_report(cfg, list(bundles.values()), registry, diff, feed, time.time() - started, feed_size)
+    latest=b.events
+    classifications=[e.extraction.get('candidate_classification',{}) for e in latest]
+    lineage=[e.extraction.get('lineage',{}) for e in latest]
+    from collections import Counter
+    counts=Counter(c.get('status','legacy_unknown') for c in classifications)
+    review_pairs=registry.review_pairs
+    for pair in review_pairs:
+        pair['records']=[x for x in lineage if x.get('original_name')==pair['primary']]
+    report['catalog_quality']={
+        'small_molecule_records':sum(c.get('modality')=='small_molecule' for c in classifications),
+        'small_molecule_combinations':sum(c.get('modality')=='small_molecule' and c.get('is_combination') for c in classifications),
+        'uncertain_records':counts['uncertain'],'excluded_records':counts['excluded'],
+        'excluded_other':sum(c.get('modality')=='other' for c in classifications),
+        'confirmed_small_molecule_candidates':sum(m.modality=='small_molecule' for m in b.molecules),
+        'small_molecule_combination_candidates':len({e.molecule_id for e in latest if e.modality=='small_molecule' and e.extraction.get('candidate_classification',{}).get('is_combination')}
+            & {m.molecule_id for m in b.molecules if m.modality=='small_molecule'}),
+        'uncertain_candidates':sum(m.modality=='uncertain' for m in b.molecules),
+        'raw_records_without_retained_lead':b.meta.counts['raw_records']-len(latest),
+        'definition':'record counts refer to leading interventions in latest slice; confirmed = rule-based, not expert validated'}
+    report['dedup'].update({'records_before':len(latest),'molecules_after':len(b.molecules),
+        'automatic_matches_by_rule':dict(Counter(x.get('resolution_rule','missing') for x in lineage)),
+        'manual_review_pairs':len(review_pairs),'review_pairs':review_pairs,
+        'similarity_distribution':dict(Counter(str(round(x['similarity'],2)) for x in review_pairs)),
+        'alias_conflicts':registry.conflicts,'human_reviewed_pairs':None,'precision':None,'recall':None,
+        'validation_note':'Precision/recall не рассчитаны: нет независимой экспертной разметки; фактические точность и полнота неизвестны',
+        'registry_version':'alias_registry_v2.json','legacy_registry_preserved':True})
+    grouped_lineage={}
+    for e in latest:
+        grouped_lineage.setdefault(e.molecule_id,[]).append(e.extraction.get('lineage',{}))
+    automatic_groups=[{'molecule_id':mid,'rule':'exact_primary_or_explicit_development_code',
+        'confidence':'derived_identity_not_independently_validated','reason':'matching normalized name or registry-listed code',
+        'records':records} for mid,records in grouped_lineage.items() if len(records)>1]
+    report['dedup']['automatic_group_count']=len(automatic_groups)
+    report['dedup']['automatic_match_counts']={k:v for k,v in report['dedup']['automatic_matches_by_rule'].items() if k not in {'new','alias_conflict'}}
+    report['dedup']['unique_alias_conflicts']=len({tuple(c['candidate_ids']) for c in registry.conflicts})
+    report['dedup']['records_linked_to_existing_candidate']=len(latest)-len(grouped_lineage)
+    report['dedup']['record_preservation']='All study records retained as events; molecules_after counts candidate groups, not deletion of study records'
+    _write_json(OUT / 'dedup_lineage.json',automatic_groups)
+    _write_json(OUT / 'dedup_review.json',{'pairs':review_pairs,'conflicts':registry.conflicts,'reviewer':None,
+        'note':'Read only: no authentication, no human decision simulated'})
+    comparison = build_market_comparison(slice_b)
+    report["market_comparison"] = {"path": "out/market_comparison.json", "status": comparison["status"],
+                                   "rows": len(comparison["rows"]), "source_inventory_accessed_on": comparison["source_inventory_accessed_on"]}
 
     OUT.mkdir(parents=True, exist_ok=True)
     _write_json(OUT / "feed.json", [mol.to_dict() for mol in feed])
@@ -152,6 +214,7 @@ def run(
     _write_json(OUT / "run_report.json", report)
     _write_json(OUT / "slices.json", [bd.meta.to_dict() | {"coverage": bd.coverage} for bd in bundles.values()])
     _write_json(OUT / "market.json", market_by_mol)
+    _write_json(OUT / "market_comparison.json", comparison)
 
     rows = []
     for mol in feed:
@@ -186,7 +249,7 @@ def run(
 
 
 PHARMA_MODALITIES = {
-    "small_molecule", "biologic", "cell_therapy", "gene_therapy", "vaccine", "oligonucleotide",
+    "small_molecule",
 }
 NOVEL_MODALITIES = {"cell_therapy", "gene_therapy", "oligonucleotide"}
 CANDIDATE_PHASES = {"1", "1/2", "2", "2/3"}
@@ -237,16 +300,16 @@ def select_feed(molecules: list[Molecule], size: int) -> list[Molecule]:
     Так выпуск не схлопывается в одну онкологию, но и не теряет сильнейших.
     """
     established = load_established()
-    eligible = [m for m in molecules if is_candidate(m, established)]
+    eligible = [m for m in molecules if is_candidate(m, established)
+                and m.score is not None
+                and m.score_breakdown.get("status") == "rankable_provisional"
+                and m.score_breakdown.get("gates", {}).get("passed")]
     ranked = sorted(
         eligible,
         key=lambda m: (
-            m.score + min(6.0, 2.0 * m.n_events),
-            m.n_events,
-            m.score,
-            m.display_name,
+            -(m.score or 0),
+            m.molecule_id,
         ),
-        reverse=True,
     )
     seen_areas: set[str] = set()
     selected: list[Molecule] = []
@@ -285,13 +348,24 @@ def build_report(
             _is_iso(e.event_date) and _is_iso(e.retrieved_at[:10]) for e in all_events
         ),
         "feed_within_limit": len(feed) <= feed_limit,
-        "every_feed_item_scored": all(m.score > 0 for m in feed),
+        "every_feed_item_scored": all(m.score is not None for m in feed),
     }
     missing_endpoints = sum(
         1
         for e in all_events
         if not e.extraction.get("endpoints")
         or e.extraction.get("endpoints") == ["unspecified"]
+    )
+    scored = [m for b in bundles for m in b.molecules]
+    statuses = Counter((m.score_breakdown or {}).get("status", "missing") for m in scored)
+    missing_components = Counter(
+        name for m in scored
+        for name, component in ((m.score_breakdown or {}).get("components") or {}).items()
+        if component.get("value") is None
+    )
+    blocked_reasons = Counter(
+        reason for m in scored
+        for reason in ((m.score_breakdown or {}).get("gates") or {}).get("blockers", [])
     )
     return {
         "generated_at": utc_now(),
@@ -314,6 +388,18 @@ def build_report(
             "last_merges": registry.merge_log[-5:],
         },
         "diff_summary": diff["summary"],
+        "scoring": {
+            "model_version": cfg["scoring"]["model_version"],
+            "provisional": True,
+            "externally_validated": False,
+            "weights": cfg["scoring"]["weights"],
+            "minimum_weight_coverage": cfg["scoring"]["minimum_weight_coverage"],
+            "molecule_profiles": len(scored),
+            "status_counts": dict(statuses),
+            "missing_component_counts": dict(missing_components),
+            "gate_blocker_counts": dict(blocked_reasons),
+            "negative_results_and_safety_review": "not_assessed_from_registry_status_only",
+        },
         "quality": {
             "checks": checks,
             "all_passed": all(checks.values()),

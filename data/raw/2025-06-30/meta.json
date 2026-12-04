@@ -8,23 +8,23 @@
     {
       "page": 1,
       "records": 1000,
-      "fetched_at": "2026-11-29T18:38:37+00:00",
+      "fetched_at": "2026-12-04T02:15:19+00:00",
       "url": "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BPhase%5D%28PHASE1+OR+PHASE2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2024-07-01%2CMAX%5D+AND+AREA%5BLastUpdatePostDate%5DRANGE%5BMIN%2C2025-06-30%5D&pageSize=1000&fields=NCTId%2CAcronym%2CBriefTitle%2COfficialTitle%2COrgStudyId%2COverallStatus%2CWhyStopped%2CStartDate%2CPrimaryCompletionDate%2CCompletionDate%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLeadSponsorName%2CLeadSponsorClass%2CCondition%2CInterventionName%2CInterventionType%2CInterventionOtherName%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CPhase%2CDesignAllocation%2CDesignInterventionModel%2CDesignMasking%2CPrimaryOutcomeMeasure%2CBriefSummary%2CEligibilityCriteria%2CLocationCountry"
     },
     {
       "page": 2,
       "records": 1000,
-      "fetched_at": "2026-11-29T18:38:39+00:00",
-      "url": "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BPhase%5D%28PHASE1+OR+PHASE2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2024-07-01%2CMAX%5D+AND+AREA%5BLastUpdatePostDate%5DRANGE%5BMIN%2C2025-06-30%5D&pageSize=1000&fields=NCTId%2CAcronym%2CBriefTitle%2COfficialTitle%2COrgStudyId%2COverallStatus%2CWhyStopped%2CStartDate%2CPrimaryCompletionDate%2CCompletionDate%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLeadSponsorName%2CLeadSponsorClass%2CCondition%2CInterventionName%2CInterventionType%2CInterventionOtherName%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CPhase%2CDesignAllocation%2CDesignInterventionModel%2CDesignMasking%2CPrimaryOutcomeMeasure%2CBriefSummary%2CEligibilityCriteria%2CLocationCountry&pageToken=ZVNj7o2Elu8o3lpyRc3zv7LumpOQJJxuYPim3P0YkA"
+      "fetched_at": "2026-12-04T02:15:21+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BPhase%5D%28PHASE1+OR+PHASE2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2024-07-01%2CMAX%5D+AND+AREA%5BLastUpdatePostDate%5DRANGE%5BMIN%2C2025-06-30%5D&pageSize=1000&fields=NCTId%2CAcronym%2CBriefTitle%2COfficialTitle%2COrgStudyId%2COverallStatus%2CWhyStopped%2CStartDate%2CPrimaryCompletionDate%2CCompletionDate%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLeadSponsorName%2CLeadSponsorClass%2CCondition%2CInterventionName%2CInterventionType%2CInterventionOtherName%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CPhase%2CDesignAllocation%2CDesignInterventionModel%2CDesignMasking%2CPrimaryOutcomeMeasure%2CBriefSummary%2CEligibilityCriteria%2CLocationCountry&pageToken=ZVNj7o2Elu8o3lp9C929o7LumpOQJJxuYPKs3fYZkA"
     },
     {
       "page": 3,
-      "records": 635,
-      "fetched_at": "2026-11-29T18:38:42+00:00",
-      "url": "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BPhase%5D%28PHASE1+OR+PHASE2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2024-07-01%2CMAX%5D+AND+AREA%5BLastUpdatePostDate%5DRANGE%5BMIN%2C2025-06-30%5D&pageSize=1000&fields=NCTId%2CAcronym%2CBriefTitle%2COfficialTitle%2COrgStudyId%2COverallStatus%2CWhyStopped%2CStartDate%2CPrimaryCompletionDate%2CCompletionDate%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLeadSponsorName%2CLeadSponsorClass%2CCondition%2CInterventionName%2CInterventionType%2CInterventionOtherName%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CPhase%2CDesignAllocation%2CDesignInterventionModel%2CDesignMasking%2CPrimaryOutcomeMeasure%2CBriefSummary%2CEligibilityCriteria%2CLocationCountry&pageToken=ZVNj7o2Elu8o3lpyRc3zv7LumpOQJJxsZ_Gh3fMbkA"
+      "records": 611,
+      "fetched_at": "2026-12-04T02:15:22+00:00",
+      "url": "https://clinicaltrials.gov/api/v2/studies?filter.advanced=AREA%5BPhase%5D%28PHASE1+OR+PHASE2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStartDate%5DRANGE%5B2024-07-01%2CMAX%5D+AND+AREA%5BLastUpdatePostDate%5DRANGE%5BMIN%2C2025-06-30%5D&pageSize=1000&fields=NCTId%2CAcronym%2CBriefTitle%2COfficialTitle%2COrgStudyId%2COverallStatus%2CWhyStopped%2CStartDate%2CPrimaryCompletionDate%2CCompletionDate%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLeadSponsorName%2CLeadSponsorClass%2CCondition%2CInterventionName%2CInterventionType%2CInterventionOtherName%2CEnrollmentCount%2CEnrollmentType%2CStudyType%2CPhase%2CDesignAllocation%2CDesignInterventionModel%2CDesignMasking%2CPrimaryOutcomeMeasure%2CBriefSummary%2CEligibilityCriteria%2CLocationCountry&pageToken=ZVNj7o2Elu8o3lp9C929o7LumpOQJJxsZ_Kh3PQckA"
     }
   ],
-  "records": 2635,
-  "built_at": "2026-11-29T18:38:42+00:00",
+  "records": 2611,
+  "built_at": "2026-12-04T02:15:22+00:00",
   "limitation": "Историческое состояние восстановлено по LastUpdatePostDate; промежуточные версии записей недоступны."
 }

@@ -12,7 +12,12 @@ class CatalogTests(unittest.TestCase):
         rows = ondemand.search("olaparib")
         names = {row["display_name"] for row in rows}
         self.assertIn("Olaparib", names)
-        self.assertGreater(len(rows), 1)
+        self.assertTrue(all(r['modality']=='small_molecule' for r in rows))
+        # Coverage is catalog-wide; do not require ambiguous combination aliases in results.
+        import json
+        from radar.config import OUT
+        feed_ids={r['molecule_id'] for r in json.loads((OUT/'feed.json').read_text())}
+        self.assertTrue(any(r['molecule_id'] not in feed_ids for r in rows))
 
     def test_exact_name_ranks_first(self):
         rows = ondemand.search("olaparib")

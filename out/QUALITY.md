@@ -1,7 +1,7 @@
 # Отчёт о проверке качества
 
-Сформирован: 2026-12-03T21:56:36+00:00
-Событий: 15951 · молекул: 9331
+Сформирован: 2026-12-04T02:58:44+00:00
+Событий: 15433 · молекул: 9378
 
 ## Проверки
 | Проверка | Тип | Результат |
@@ -18,42 +18,42 @@
 | molecule_id | 0 | 0.0% |
 | event_date | 0 | 0.0% |
 | source_url | 0 | 0.0% |
-| countries | 1869 | 11.7% |
-| enrollment | 459 | 2.9% |
-| endpoints | 3726 | 23.4% |
+| countries | 1834 | 11.9% |
+| enrollment | 462 | 3.0% |
+| endpoints | 3606 | 23.4% |
 
 ## Дубли
 - событий: 0
-- молекул с одинаковым именем: 1
+- молекул с одинаковым именем: 91
 
 ## Пересечения когорт
 | A | B | Jaccard | Общие биомаркеры | Общие нозологии | Общие линии |
 |---|---|---|---|---|---|
-| Flotufolastat F-18 | [68Ga]Ga-OncoACP3 | 1.0 | PSMA | neoplasms, prostate, prostatic | — |
-| Flotufolastat F-18 | QLS2401 | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | [68Ga]Ga-ELI421 | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | Radiopharmaceuticals | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | 68Ga-G21 | 1.0 | PSMA | adenocarcinoma, prostate | — |
-| Flotufolastat F-18 | AS1986NS | 1.0 | PSMA | adenocarcinoma, prostate | — |
-| Flotufolastat F-18 | Androgen Deprivation Therapy +/- bicalutamide | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | ADT Standard of Care | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | Intense androgen deprivation therapy | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | [68Ga]Ga-PSMA-11 | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | INR102 | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | AAA602 | 1.0 | PSMA | prostate | — |
-| Flotufolastat F-18 | INM176 | 1.0 | PSMA | prostate | — |
-| [225Ac]Ac-AKY-1189 | SC-101 | 1.0 | NECTIN-4 | breast, negative, tnbc, triple | — |
-| [225Ac]Ac-AKY-1189 | bulumtatug fuvedotin | 1.0 | NECTIN-4 | breast, negative, triple | — |
-| CRTKVA11-03 TCR-T Cell | BGB-53038 | 1.0 | KRAS | tumors | — |
-| CRTKVA11-03 TCR-T Cell | KRAS-mutated mRNA vaccine | 1.0 | KRAS | tumors | — |
-| CRTKVA11-03 TCR-T Cell | BAY3498264 | 1.0 | KRAS | tumors | — |
-| CRTKVA11-03 TCR-T Cell | INV-8989 | 1.0 | KRAS | tumors | — |
-| CRTKVA11-03 TCR-T Cell | TLN-372 | 1.0 | KRAS | tumors | — |
+| JS212 | ABY-029 | 1.0 | EGFR | cell | — |
+| JS212 | TQB2928 injection + Almonertinib Mesilate | 1.0 | EGFR | cell, lung, small | — |
+| JS212 | Brimonidine tartrate | 1.0 | EGFR | egfr | — |
+| JS212 | R-CHOP+Orelabrutinib | 1.0 | EGFR | cell | — |
+| JS212 | THE-0504 | 1.0 | EGFR | cell, lung, small | — |
+| JS212 | Afatinib | 1.0 | EGFR | cell | — |
+| JS212 | 68Ga-Dotatate | 1.0 | EGFR | receptor | — |
+| JS212 | 89Zr-Girentuximab | 1.0 | EGFR | cell | — |
+| JS212 | EGFR Antibody | 1.0 | EGFR | recurrent | — |
+| JS212 | NEOK002 | 1.0 | EGFR | locally | — |
+| JS212 | CRGD-ZW800-1 | 1.0 | EGFR | cell | — |
+| JS212 | DZD8586 | 1.0 | EGFR | cell, small | — |
+| JS212 | GP Regimen, Nimotuzumab, Sintilimab | 1.0 | EGFR | locally | — |
+| JS212 | JBI-778 | 1.0 | EGFR | egfr, nsclc | — |
+| JS212 | NEO-811 | 1.0 | EGFR | cell | — |
+| JS212 | SIM0610 | 1.0 | EGFR | cell, lung, small | — |
+| JS212 | Pentoxifylline | 1.0 | EGFR | cell, lung, small | — |
+| JS212 | ORIC-114 + amivantamab | 1.0 | EGFR | egfr, mutations, nsclc | — |
+| JS212 | Levetiracetam | 1.0 | EGFR | cell, lung, nsclc, small | — |
+| JS212 | SYS6090 + docetaxel | 1.0 | EGFR | cell, lung, small | — |
 
 ## Покрытие источников
-- 2025-06-30 · clinicaltrials_gov: cache (2635 записей)
-- 2025-06-30 · jrct: manual_export (0 записей)
-- 2025-06-30 · cde_chictr: unavailable (0 записей)
-- 2026-11-29 · clinicaltrials_gov: cache (19328 записей)
-- 2026-11-29 · jrct: manual_export (0 записей)
-- 2026-11-29 · cde_chictr: unavailable (0 записей)
+- 2025-06-30 · clinicaltrials_gov: cache (2611 записей)
+- 2025-06-30 · jrct: empty (0 записей)
+- 2025-06-30 · cde_chictr: empty (0 записей)
+- 2026-11-29 · clinicaltrials_gov: cache (18675 записей)
+- 2026-11-29 · jrct: empty (0 записей)
+- 2026-11-29 · cde_chictr: empty (0 записей)

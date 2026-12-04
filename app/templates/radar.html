@@ -8,6 +8,7 @@
   <article class="kpi"><div class="kpi-label">Найдено по фильтрам</div><div class="kpi-value">{{ items|length }}</div></article>
   <article class="kpi"><div class="kpi-label">Изменения A→B</div><div class="kpi-value">{{ feed.run.diff.changed_molecules if feed.run.diff else '—' }}</div></article>
 </div>
+{% if catalog_quality %}<p class="notice">Каталог: {{ catalog_quality.confirmed_small_molecule_candidates }} кандидатов малых молекул по правилам классификации. Комбинационных записей: {{ catalog_quality.small_molecule_combinations }}; требуют проверки: {{ catalog_quality.uncertain_records }}; исключены: {{ catalog_quality.excluded_records }}. Это не экспертная валидация класса. Страны — фактические площадки исследований, не рынки.</p>{% endif %}
 <form class="toolbar" id="radar-filter" hx-get="/fragments/catalog" hx-trigger="input changed delay:350ms, change" hx-target="#radar-results" hx-swap="innerHTML">
   <label class="search"><span>⌕</span><input type="search" name="q" placeholder="Название, код разработки или показание" value="{{ filters.q }}" aria-label="Поиск"></label>
   <select name="area" aria-label="Направление"><option value="">Все направления</option>{% for code,label in area_labels.items() %}<option value="{{ code }}" {% if filters.area == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
@@ -16,6 +17,6 @@
   <noscript><button class="button small" type="submit">Применить</button></noscript>
 </form>
 <section class="panel"><div class="panel-head">Молекулы</div><div id="radar-results">{% include "partials/radar_table.html" %}</div></section>
-<section class="panel spaced"><div class="panel-head">Распределение исследований по направлениям <span class="muted-light">Срез {{ feed.slices[-1].cutoff if feed.slices else '—' }}</span></div><div class="panel-body bar-list">{% for code,count in coverage.items()|sort(attribute='1',reverse=true) %}{% if loop.index <= 10 %}<div class="bar-row"><a href="/catalog?area={{ code }}">{{ area_labels.get(code, code) }}</a><span class="bar-track"><i style="width:{{ count / max_coverage * 100 }}%"></i></span><b>{{ count }}</b></div>{% endif %}{% else %}<div class="empty">Нет данных о распределении по направлениям.</div>{% endfor %}</div></section>
+<section class="panel spaced"><div class="panel-head">Распределение исследований малых молекул по направлениям <span class="muted-light">Срез {{ feed.slices[-1].cutoff if feed.slices else '—' }}</span></div><div class="panel-body bar-list">{% for code,count in coverage.items()|sort(attribute='1',reverse=true) %}{% if loop.index <= 10 %}<div class="bar-row"><a href="/catalog?area={{ code }}">{{ area_labels.get(code, code) }}</a><span class="bar-track"><i style="width:{{ count / max_coverage * 100 }}%"></i></span><b>{{ count }}</b></div>{% endif %}{% else %}<div class="empty">Нет данных о распределении по направлениям.</div>{% endfor %}</div></section>
 <p class="footer-note">Демо-фильтр РПЖ ограничен каталогом текущего среза. Досье открывается для любой молекулы — оно собирается по требованию.</p>
 {% endblock %}

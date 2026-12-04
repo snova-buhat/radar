@@ -7,29 +7,12 @@
       "created_at": "2026-12-03T16:41:48+00:00",
       "last_checked": "2026-10-30",
       "snapshot": {
-        "NCT07069335": {
-          "phase": "1",
+        "NCT06739395": {
+          "phase": "2",
           "status": "RECRUITING",
           "countries": [
-            "South Korea"
+            "China"
           ]
-        },
-        "NCT05900895": {
-          "phase": "1",
-          "status": "RECRUITING",
-          "countries": [
-            "United States"
-          ]
-        },
-        "NCT06650709": {
-          "phase": "2",
-          "status": "NOT_YET_RECRUITING",
-          "countries": []
-        },
-        "NCT05522491": {
-          "phase": "2",
-          "status": "NOT_YET_RECRUITING",
-          "countries": []
         },
         "NCT07850973": {
           "phase": "1/2",
@@ -45,18 +28,61 @@
             "Netherlands"
           ]
         },
-        "NCT06739395": {
-          "phase": "2",
+        "NCT07069335": {
+          "phase": "1",
           "status": "RECRUITING",
           "countries": [
-            "China"
+            "South Korea"
           ]
+        },
+        "NCT06650709": {
+          "phase": "2",
+          "status": "NOT_YET_RECRUITING",
+          "countries": []
         },
         "NCT07090369": {
           "phase": "1",
           "status": "WITHDRAWN",
           "countries": [
             "Australia"
+          ]
+        },
+        "NCT05522491": {
+          "phase": "2",
+          "status": "NOT_YET_RECRUITING",
+          "countries": []
+        },
+        "NCT05900895": {
+          "phase": "1",
+          "status": "RECRUITING",
+          "countries": [
+            "United States"
+          ]
+        }
+      },
+      "channels": {
+        "inbox": true
+      }
+    },
+    {
+      "molecule_id": "mol_ba91d2fd9e9d6d9a",
+      "name": "PORT-77",
+      "area": "other",
+      "created_at": "2026-12-03T22:32:45+00:00",
+      "last_checked": "2026-09-15",
+      "snapshot": {
+        "NCT07820085": {
+          "phase": "2/3",
+          "status": "RECRUITING",
+          "countries": [
+            "United States"
+          ]
+        },
+        "NCT06971900": {
+          "phase": "2",
+          "status": "COMPLETED",
+          "countries": [
+            "United States"
           ]
         }
       },

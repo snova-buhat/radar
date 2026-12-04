@@ -113,7 +113,7 @@ def build_statistics(
         nodes.append({"id": f"area:{area}", "label": AREA_LABELS.get(area, area), "type": "area", "value": count})
         edges.append({"source": "root", "target": f"area:{area}", "value": count})
 
-    top_molecules = sorted(molecules, key=lambda m: m.get("score", 0), reverse=True)[:20]
+    top_molecules = sorted(molecules, key=lambda m: (m.get("score") is None, -(m.get("score") or 0), m.get("molecule_id", "")))[:20]
     for mol in top_molecules:
         node_id = f"mol:{mol['molecule_id']}"
         nodes.append(

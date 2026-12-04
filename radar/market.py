@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 REQUIRED = [
@@ -43,13 +44,27 @@ def compute(assumptions: dict[str, Any], multipliers: dict[str, Any]) -> dict[st
 
     population = float(assumptions["population_patients"])
     eligible = float(assumptions["eligible_fraction"])
+    for name in REQUIRED:
+        value = float(assumptions[name])
+        if not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name} должен быть конечным и неотрицательным")
+    for name in ("eligible_fraction", "access_rate", "share"):
+        value = float(assumptions[name])
+        if value > 1:
+            raise ValueError(f"{name} должен быть в диапазоне 0..1")
+    if not isinstance(multipliers, dict):
+        raise ValueError("multipliers должен быть объектом сценариев")
     cohort = population * eligible
     scenarios: dict[str, Any] = {}
 
     for name, mult in multipliers.items():
-        access = float(assumptions["access_rate"]) * mult["access_rate"]
-        share = float(assumptions["share"]) * mult["share"]
+        access = min(1.0, float(assumptions["access_rate"]) * mult["access_rate"])
+        share = min(1.0, float(assumptions["share"]) * mult["share"])
         price = float(assumptions["price_per_pack_rub"]) * mult["price"]
+        if not all(math.isfinite(float(v)) and float(v) >= 0 for v in (access, share, price)):
+            raise ValueError(f"Сценарий {name}: параметры должны быть конечными и неотрицательными")
+        if access > 1 or share > 1:
+            raise ValueError(f"Сценарий {name}: access_rate и share должны быть не выше 1")
         treated = cohort * access * share
         packs = treated * float(assumptions["months"]) * float(assumptions["packs_per_month"])
         revenue = packs * price

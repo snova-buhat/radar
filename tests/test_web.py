@@ -44,6 +44,9 @@ class WebTemplateTests(unittest.TestCase):
                 response = main.dossier_tab_fragment(self.request, self.dossier_id, tab)
                 self.assertEqual(response.status_code, 200)
                 self.assertIn(text.encode(), response.body)
+                if tab == "clinical":
+                    self.assertIn("Профиль скоринга".encode(), response.body)
+                    self.assertIn("предварительный, не валидирован".encode(), response.body)
 
     def test_economy_fragment_recalculates_on_server(self):
         response = main.economy_fragment(
@@ -58,6 +61,23 @@ class WebTemplateTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Рак предстательной железы".encode(), response.body)
         self.assertIn("Монотерапия".encode(), response.body)
+
+    def test_country_page_redirects_catalog_and_api_preserved(self):
+        response = main.market_comparison_page(self.request)
+        self.assertEqual(response.status_code, 307)
+        self.assertEqual(response.headers['location'], '/catalog')
+        self.assertIsInstance(main.market_comparison_api(), dict)
+        self.assertNotIn('>Страны</a>'.encode(), main.radar_page(self.request).body)
+
+    def test_axis_legend_and_no_initial_oob_outputs(self):
+        body=main.radar_page(self.request).body.decode()
+        self.assertIn('Наука · угол · 0–100',body)
+        self.assertIn('Экономика · радиус · 0–100',body)
+        market=main.economy_page(self.request, molecule_id=self.dossier_id, price=None, share=None, launch_year=None).body.decode()
+        self.assertNotIn('hx-swap-oob="true"',market)
+        self.assertEqual(market.count('id="price-value"'),1)
+        self.assertIn('Допущения модели',market)
+        self.assertIn('Сравнение сценариев',market)
 
     def test_radar_page(self):
         response = main.radar_page(self.request)

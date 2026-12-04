@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 from datetime import date
 from typing import Any
+from .presentation_ru import label as ru_label, text as ru_text
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -34,7 +35,7 @@ SECTION_TITLES = {
 def _rub(value: Any) -> str:
     if value in (None, ""):
         return "нет данных"
-    return f"{round(float(value)):,}".replace(",", " ") + " RUB"
+    return f"{round(float(value)):,}".replace(",", " ") + " руб."
 
 
 def _num(value: Any, suffix: str = "") -> str:
@@ -46,7 +47,7 @@ def _num(value: Any, suffix: str = "") -> str:
 def _pct(value: Any) -> str:
     if value in (None, ""):
         return "нет данных"
-    return f"{float(value) * 100:.1f}%"
+    return f"{float(value) * 100:.1f}%".replace('.', ',')
 
 
 def _first(values: list[str]) -> str:
@@ -60,7 +61,7 @@ MECHANISM_HINTS = (
     ("cept", "рецепторный белок"),
     ("nib", "ингибитор киназы"),
     ("tide", "пептид"),
-    ("siran", "siRNA"),
+    ("siran", "малая интерферирующая РНК"),
     ("rsen", "антисмысловой олигонуклеотид"),
     ("stat", "ингибитор фермента"),
     ("vir", "противовирусное средство"),
@@ -90,12 +91,11 @@ FORM_HINTS = (
 
 
 def _mechanism(dossier: dict[str, Any]) -> str:
-    text = " ".join(
-        [str(dossier.get("name") or ""), " ".join(dossier.get("aliases") or [])]
-        + [str(t.get("title") or "") for t in (dossier.get("trials") or [])]
-    ).lower()
+    # Trial titles may name comparators: they cannot identify the candidate's mechanism.
+    from .normalize import normalize_name
+    names=[normalize_name(str(dossier.get('name') or ''))]+[normalize_name(a) for a in dossier.get('aliases') or []]
     for token, label in MECHANISM_HINTS:
-        if token in text:
+        if any(name.endswith(token) for name in names):
             return f"{label} (по названию/модальности; требует подтверждения публикацией)"
     if (dossier.get("modality") or "") == "cell_therapy":
         return "клеточный продукт (по модальности; механизм требует подтверждения)"
@@ -142,7 +142,7 @@ def build_card(
         str(scenarios.get(key, {}).get("revenue_mln_rub", "—")) for key in ("low", "base", "high")
     )
     if sales.replace("—", "").strip(" –"):
-        sales += " млн RUB (пессим./базовый/оптим.)"
+        sales += " млн руб. (пессимистичный / базовый / оптимистичный)"
     else:
         sales = "нет данных"
 
@@ -163,10 +163,11 @@ def build_card(
     launch = assumptions.get("launch_year") or "нет данных"
     verdict = ""
     if validation:
-        verdict = f" Сопоставимость: {validation.get('verdict')}."
+        verdict = f" Сопоставимость: {ru_label(validation.get('verdict'))}."
 
-    phases = sorted({str(t.get("phase")) for t in (dossier.get("trials") or []) if t.get("phase")})
-    countries = sorted({c for t in (dossier.get("trials") or []) for c in (t.get("countries") or [])})
+    phases = sorted({ru_label(str(t.get("phase"))) for t in (dossier.get("trials") or []) if t.get("phase")})
+    countries = sorted({ru_label(c) for t in (dossier.get("trials") or []) for c in (t.get("countries") or [])})
+    endpoints = [ru_label(e) for e in endpoints]
     rare = dossier.get("area_code") == "rare_genetic" or "rare" in " ".join(
         str(c).lower() for c in (dossier.get("cohort") or {}).get("conditions", [])
     )
@@ -175,7 +176,7 @@ def build_card(
         {
             "n": 1,
             "label": "1) Преимущество МоД",
-            "value": f"Механизм: {_mechanism(dossier)}. Модальность: {dossier.get('modality') or 'нет данных'}.",
+            "value": f"Механизм: {_mechanism(dossier)}. Модальность: {ru_label(dossier.get('modality') or 'нет данных')}.",
         },
         {
             "n": 2,
@@ -198,7 +199,7 @@ def build_card(
         {
             "n": 5,
             "label": "5) Особенности формуляции",
-            "value": f"Форма: {_formulation(dossier)}. Модальность: {dossier.get('modality') or 'нет данных'}.",
+            "value": f"Форма: {_formulation(dossier)}. Модальность: {ru_label(dossier.get('modality') or 'нет данных')}.",
         },
         {
             "n": 6,
@@ -213,7 +214,7 @@ def build_card(
         {
             "n": 8,
             "label": "8) Расчетное конкурентное окружение",
-            "value": f"Конкурентов в досье: {len(competitors)}; направление: {dossier.get('area')}.",
+            "value": f"Конкурентов в досье: {len(competitors)}; направление: {ru_label(dossier.get('area'))}.",
         },
         {
             "n": 9,
@@ -237,7 +238,7 @@ def build_card(
         },
         {
             "n": 13,
-            "label": "13) Справедливая цена (дженерик), RUB/уп.",
+            "label": "13) Справедливая цена (дженерик), руб./уп.",
             "value": _rub(assumptions.get("price_per_pack_rub")),
         },
         {"n": "14а", "label": "14а) Орфанный перечень",
@@ -246,7 +247,7 @@ def build_card(
         {"n": "14в", "label": "14в) Каналы закупок", "value": "не проверено: требуется выгрузка ЕИС/ОМС"},
         {
             "n": 15,
-            "label": "15) Диапазон пиковых продаж, млн RUB",
+            "label": "15) Диапазон пиковых продаж, млн руб.",
             "value": sales,
         },
         {"n": 16, "label": "16) Жизненный цикл",
@@ -260,17 +261,21 @@ def build_card(
         f"{recommendation.get('action', 'нет решения').upper()}. "
         f"{recommendation.get('rationale', '')} "
         f"Основной риск: {recommendation.get('main_risk', 'не определён')}."
+        f" Путь: {recommendation.get('path') or 'недостаточно данных для выбора пути'}."
+        f" Уверенность: {recommendation.get('confidence', 'низкая')}."
+        f" {recommendation.get('confidence_reason', '')} "
+        f"{recommendation.get('warning', 'Эвристическая рекомендация для экспертного рассмотрения, не автоматическое решение компании')}"
     ).strip()
 
     sources = []
     for item in dossier.get("sources") or []:
         if isinstance(item, (list, tuple)) and len(item) >= 3:
-            sources.append({"source": item[0], "url": item[1], "event_date": item[2]})
+            sources.append({"source": ru_label(item[0]), "url": item[1], "event_date": item[2]})
 
     return {
         "title": "КАРТОЧКА ПРЕПАРАТА",
         "name": dossier.get("name"),
-        "subtitle": f"Нозология: {dossier.get('area')}   |   Старт продаж в РФ: {launch}",
+        "subtitle": f"Нозология: {ru_label(dossier.get('area'))}   |   Старт продаж в РФ: {launch}",
         "patent": patent,
         "sections": [
             {"title": SECTION_TITLES[1], "rows": rows[0:3]},
@@ -279,10 +284,10 @@ def build_card(
             {"title": SECTION_TITLES[4], "rows": rows[12:18]},
         ],
         "conclusion_title": SECTION_TITLES[5],
-        "conclusion": conclusion,
-        "gaps": dossier.get("data_gaps") or [],
+        "conclusion": ru_text(conclusion),
+        "gaps": [ru_text(g) for g in (dossier.get("data_gaps") or [])],
         "notes": [
-            "Цена, доля назначений и когорта — демонстрационные допущения market_seed.",
+            "Цена, доля назначений и когорта — демонстрационные допущения исходной рыночной модели.",
             "«Не проверено» означает отсутствие источника, а не нулевое значение.",
         ],
         "sources": sources[:8],

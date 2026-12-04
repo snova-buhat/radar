@@ -2,68 +2,58 @@
 
 Когорта для каждой молекулы определяется автоматически по её же исследованиям. Это проверка внутренней согласованности, а не замена клинической экспертизы.
 
-## Visugromab RDE — comparable
-Есть сопоставимые исследования. Когорта: Visugromab RDE: автоопределение по исследованиям.
+## Glumetinib — comparable
+Есть сопоставимые исследования. Когорта: Glumetinib: автоопределение по исследованиям.
 
 | Исследование | Фаза | N | Вердикт | Причины и предупреждения |
 |---|---|---|---|---|
-| NCT07219459 | 2 | 104 | partial | BIOMARKER_NOT_REPORTED |
-| NCT07098988 | 2 | 107 | comparable | — |
-| NCT07112196 | 2/3 | 518 | partial | LINE_NOT_REPORTED; BIOMARKER_NOT_REPORTED; ENDPOINT_NOT_STANDARD |
-| NCT07246863 | 2 | 131 | comparable | — |
+| NCT06908772 | 2/3 | 390 | comparable | — |
+| NCT06947291 | 2 | 350 | partial | LINE_NOT_REPORTED |
+| NCT06525350 | 2 | 256 | partial | LINE_NOT_REPORTED |
 
 Конкуренты в той же линии:
-- JS207 (фаза 2, нозологии: cell, hepatocellular, lung, small, биомаркеры: ALK, EGFR, PD-L1, та же линия: да)
-- SSGJ-707 (фаза 2/3, нозологии: cell, lung, small, биомаркеры: ALK, EGFR, PD-L1, та же линия: да)
-- Uliledlimab (фаза 2, нозологии: cell, lung, small, биомаркеры: ALK, EGFR, PD-L1, та же линия: да)
-- Cemiplimab (фаза 2/3, нозологии: cell, lung, squamous, биомаркеры: ALK, EGFR, PD-L1, та же линия: да)
-- ILKN421H (фаза 2, нозологии: cell, lung, small, биомаркеры: ALK, EGFR, PD-L1, та же линия: да)
+- MCLA-129 (фаза 2, нозологии: cell, lung, small, биомаркеры: ALK, EGFR, MET, та же линия: да)
+- Gemcitabine + Ivonescimab (фаза 2, нозологии: cell, lung, nsclc, small, биомаркеры: ALK, EGFR, та же линия: да)
+- RC108 (фаза 2, нозологии: cell, lung, small, биомаркеры: EGFR, MET, та же линия: да)
+- Tarlatamab (фаза 2, нозологии: cell, lung, small, биомаркеры: EGFR, MET, та же линия: да)
+- Volrustomig (фаза 2, нозологии: cell, lung, small, биомаркеры: EGFR, MET, та же линия: да)
 
-## SYH2062 — partial
-Сопоставимость ограничена: не хватает данных. Когорта: SYH2062: автоопределение по исследованиям.
+## linvemastat — partial
+Сопоставимость ограничена: не хватает данных. Когорта: linvemastat: автоопределение по исследованиям.
 
 | Исследование | Фаза | N | Вердикт | Причины и предупреждения |
 |---|---|---|---|---|
-| NCT07940075 | 2 | 360 | partial | ENDPOINT_NOT_STANDARD |
-| NCT06842537 | 1 | 46 | partial | BIOMARKER_NOT_REPORTED; ENDPOINT_NOT_STANDARD |
+| NCT07191535 | 2 | 237 | partial | ENDPOINT_NOT_STANDARD |
+
+## delgocitinib — partial
+Сопоставимость ограничена: не хватает данных. Когорта: delgocitinib: автоопределение по исследованиям.
+
+| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
+|---|---|---|---|---|
+| NCT07781449 | 2 | 15 | partial | ENDPOINT_NOT_STANDARD |
+| NCT07013201 | 2 | 135 | partial | ENDPOINT_NOT_STANDARD |
+| NCT07487948 | 2 | 30 | partial | ENDPOINT_NOT_STANDARD |
+| NCT07671157 | 2 | 30 | partial | ENDPOINT_NOT_STANDARD |
+| NCT07820098 | 2 | 12 | partial | ENDPOINT_NOT_STANDARD |
+
+## zelicapavir — partial
+Сопоставимость ограничена: не хватает данных. Когорта: zelicapavir: автоопределение по исследованиям.
+
+| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
+|---|---|---|---|---|
+| NCT06601192 | 1 | 72 | partial | ENDPOINT_NOT_STANDARD |
+| NCT07908381 | 2/3 | 860 | partial | ENDPOINT_NOT_STANDARD |
+
+## Baxdrostat/dapagliflozin — partial
+Сопоставимость ограничена: не хватает данных. Когорта: Baxdrostat/dapagliflozin: автоопределение по исследованиям.
+
+| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
+|---|---|---|---|---|
+| NCT07222917 | 2 | 222 | partial | ENDPOINT_NOT_STANDARD |
 
 Конкуренты в той же линии:
-- QLS1410 (фаза 2, нозологии: hypertension, primary, биомаркеры: EGFR, та же линия: нет)
-- BEBT-701 (фаза 1/2, нозологии: hypertension, mild, moderate, биомаркеры: EGFR, та же линия: нет)
-- GW906 (фаза 2, нозологии: hypertension, биомаркеры: EGFR, та же линия: нет)
-- IBI3016 (фаза 2, нозологии: hypertension, биомаркеры: EGFR, та же линия: нет)
-- Eplerenone daily (фаза 2, нозологии: hypertension, биомаркеры: EGFR, та же линия: нет)
-
-## TL-925 — partial
-Сопоставимость ограничена: не хватает данных. Когорта: TL-925: автоопределение по исследованиям.
-
-| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
-|---|---|---|---|---|
-| NCT06686472 | 2 | 66 | partial | ENDPOINT_NOT_STANDARD |
-| NCT07220408 | 2 | 60 | partial | ENDPOINT_NOT_STANDARD |
-| NCT07938632 | 2 | 100 | partial | ENDPOINT_NOT_STANDARD |
-
-## RC1416 — partial
-Сопоставимость ограничена: не хватает данных. Когорта: RC1416: автоопределение по исследованиям.
-
-| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
-|---|---|---|---|---|
-| NCT06911866 | 1 | 40 | partial | ENDPOINT_NOT_STANDARD |
-| NCT07403487 | 2 | 195 | partial | ENDPOINT_NOT_STANDARD |
-| NCT07402551 | 2 | 180 | partial | ENDPOINT_NOT_STANDARD |
-
-## RSS0393 — partial
-Сопоставимость ограничена: не хватает данных. Когорта: RSS0393: автоопределение по исследованиям.
-
-| Исследование | Фаза | N | Вердикт | Причины и предупреждения |
-|---|---|---|---|---|
-| NCT07102888 | 2 | 20 | partial | BIOMARKER_NOT_REPORTED; ENDPOINT_NOT_STANDARD |
-| NCT06918743 | 2 | 147 | partial | ENDPOINT_NOT_STANDARD |
-| NCT07158151 | 2 | 168 | partial | BIOMARKER_NOT_REPORTED; ENDPOINT_NOT_STANDARD |
-
-Конкуренты в той же линии:
-- LT-002-158 (фаза 2, нозологии: atopic, dermatitis, биомаркеры: EGFR, та же линия: нет)
-- EC-18 (фаза 2, нозологии: atopic, dermatitis, биомаркеры: EGFR, та же линия: нет)
-- CS32582 (фаза 1/2, нозологии: plaque, psoriasis, биомаркеры: EGFR, та же линия: нет)
-- INT-1868 (фаза 1, нозологии: atopic, dermatitis, биомаркеры: EGFR, та же линия: нет)
-- SG301 (фаза 2, нозологии: children, биомаркеры: EGFR, та же линия: нет)
+- Volenrelaxin (фаза 2, нозологии: chronic, kidney, биомаркеры: EGFR, та же линия: нет)
+- Camostat Mesylate (фаза 2, нозологии: chronic, kidney, биомаркеры: EGFR, та же линия: нет)
+- SAL0120 (фаза 2, нозологии: chronic, kidney, биомаркеры: EGFR, та же линия: нет)
+- IGT-303 (фаза 1/2, нозологии: chronic, kidney, биомаркеры: EGFR, та же линия: нет)
+- AZD4248 (фаза 1, нозологии: chronic, kidney, биомаркеры: EGFR, та же линия: нет)
